@@ -1,0 +1,54 @@
+{
+  "features": [
+    {
+      "feature": "Digital visitor check-in (kiosk / QR-based)",
+      "your_product": true,
+      "others": true
+    },
+    {
+      "feature": "Pre-registration & visitor invites",
+      "your_product": true,
+      "others": true
+    },
+    {
+      "feature": "Real-time host notifications",
+      "your_product": true,
+      "others": true
+    },
+    {
+      "feature": "Visitor-only focused system (no employee clutter)",
+      "your_product": true,
+      "others": false
+    },
+    {
+      "feature": "Instant visitor logs & history",
+      "your_product": true,
+      "others": true
+    },
+    {
+      "feature": "ID verification & visitor screening",
+      "your_product": true,
+      "others": true
+    },
+    {
+      "feature": "Secure data handling & access control",
+      "your_product": true,
+      "others": true
+    },
+    {
+      "feature": "Fast setup with minimal configuration",
+      "your_product": true,
+      "others": false
+    },
+    {
+      "feature": "Custom visitor workflows",
+      "your_product": "Coming soon",
+      "others": true
+    },
+    {
+      "feature": "Analytics & visitor insights",
+      "your_product": "Coming soon",
+      "others": true
+    }
+  ]
+}

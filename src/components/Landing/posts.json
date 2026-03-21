@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "title": "Digital vs Manual Visitor Management",
+    "href": "#",
+    "description": "Explore how digital visitor management systems replace outdated paper logs, improving security, efficiency, and the overall visitor experience.",
+    "imageUrl": "https://images.unsplash.com/photo-1556740738-b6a63e27c4df",
+    "date": "Jan 10, 2026",
+    "datetime": "2026-01-10",
+    "category": { "title": "Comparison", "href": "#" },
+    "author": {
+      "name": "Your Team",
+      "role": "Product Team",
+      "href": "#",
+      "imageUrl": "https://ui-avatars.com/api/?name=Team"
+    }
+  },
+  {
+    "id": 2,
+    "title": "How to Streamline Visitor Check-ins",
+    "href": "#",
+    "description": "Learn how modern systems enable faster check-ins using QR codes, kiosks, and automated workflows to reduce wait times and improve efficiency.",
+    "imageUrl": "https://images.unsplash.com/photo-1521791136064-7986c2920216",
+    "date": "Jan 18, 2026",
+    "datetime": "2026-01-18",
+    "category": { "title": "Guide", "href": "#" },
+    "author": {
+      "name": "Your Team",
+      "role": "Product Team",
+      "href": "#",
+      "imageUrl": "https://ui-avatars.com/api/?name=Team"
+    }
+  },
+  {
+    "id": 3,
+    "title": "Improving Workplace Security with Visitor Tracking",
+    "href": "#",
+    "description": "Understand how real-time visitor tracking and access control can enhance workplace safety and provide complete visibility over who is on-site.",
+    "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c",
+    "date": "Jan 25, 2026",
+    "datetime": "2026-01-25",
+    "category": { "title": "Security", "href": "#" },
+    "author": {
+      "name": "Your Team",
+      "role": "Product Team",
+      "href": "#",
+      "imageUrl": "https://ui-avatars.com/api/?name=Team"
+    }
+  }
+]
