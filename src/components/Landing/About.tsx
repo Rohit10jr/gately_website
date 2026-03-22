@@ -1,5 +1,3 @@
-import anthony from "../../assets/images/anthony.jpg";
-import rami from "../../assets/images/rami.jpeg";
 import {
   LockClosedIcon,
   SparklesIcon,

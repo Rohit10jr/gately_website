@@ -1,7 +1,6 @@
 import { BackgroundLayout } from "@components/Layouts/BackgroundLayout";
 
 import headline_image from "@/assets/images/gately_overview5.png";
-import devhunt_orange from "@/assets/images/gately2.png";
 import demo_gif from "@/assets/images/demo.gif";
 import data_security_image from "@/assets/images/gately2.png";
 
