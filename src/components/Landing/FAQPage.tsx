@@ -5,7 +5,7 @@ import Header from "@components/Layouts/Header";
 import { ChevronDownIcon } from "@heroicons/react/24/outline";
 
 const FAQPage = () => {
-  const [openIndex, setOpenIndex] = useState(0); // first open by default
+  const [openIndex, setOpenIndex] = useState<number | null>(0); // first open by default
 
   const faqs = [
     {
@@ -30,7 +30,7 @@ const FAQPage = () => {
     },
   ];
 
-  const toggleFAQ = (index) => {
+  const toggleFAQ = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);
   };
 

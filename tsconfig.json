@@ -39,6 +39,9 @@
     "src",
     "tailwind.config.js"
   ],
+  "exclude": [
+    "src/components/Layouts/Header copy.tsx"
+  ],
   "references": [
     {
       "path": "./tsconfig.node.json"
