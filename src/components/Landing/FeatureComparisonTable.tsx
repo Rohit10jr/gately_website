@@ -30,7 +30,7 @@ const FeatureComparisonTable = () => {
 
   return (
     <div className="flex justify-center">
-      <div className="bg-gray-800 rounded-xl border border-gray-700 overflow-x-auto grow">
+      <div className="bg-gray-800 rounded-xl border border-gray-700 overflow-x-scroll sm:overflow-hidden grow">
         <Table
           dense
           bleed
@@ -57,11 +57,12 @@ const FeatureComparisonTable = () => {
                   {feature}
                 </TableCell>
 
-                <TableCell className="text-center">
+                {/* <TableCell className="text-center"> */}
+                <TableCell className="text-zinc-400 text-center">
                   {renderEntry(your_product)}
                 </TableCell>
 
-                <TableCell className="text-center">
+                <TableCell className="text-zinc-400 text-center">
                   {renderEntry(others)}
                 </TableCell>
               </TableRow>
