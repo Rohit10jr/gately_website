@@ -1,9 +1,9 @@
 import { BackgroundLayout } from "@components/Layouts/BackgroundLayout";
 
-import headline_image from "@/assets/images/gately_overview2.png";
+import headline_image from "@/assets/images/gately_overview5.png";
 import devhunt_orange from "@/assets/images/gately2.png";
 import demo_gif from "@/assets/images/demo.gif";
-import data_security_image from "@/assets/images/data_security.avif";
+import data_security_image from "@/assets/images/gately2.png";
 
 import "./Landing.css";
 import { EmailSignupForm } from "@/components/Landing/EmailSignupForm";
@@ -15,6 +15,10 @@ import { InstallSection } from "@components/Landing/InstallSection";
 import Header from "@components/Layouts/Header";
 import { Element } from "react-scroll";
 import Footer from "./Footer";
+import {
+  ShieldCheckIcon,
+  LockClosedIcon,
+} from "@heroicons/react/24/outline";
 
 // Randomly select cohort
 const selectedCohort = "ab-test-1-landing";
@@ -73,28 +77,16 @@ export const Landing = () => {
               <div className="pb-6 sm:pb-12">
                 <div className="mx-auto max-w-7xl px-6 lg:px-8 flex gap-4 sm:gap-8 justify-center">
                   {/* <div className="mx-auto grid max-w-lg grid-cols-4 items-center gap-x-8 gap-y-12 sm:max-w-xl sm:grid-cols-6 sm:gap-x-10 sm:gap-y-14 lg:mx-0 lg:max-w-none lg:grid-cols-5"> */}
-                  <div className="shrink">
-                    <a href="https://devhunt.org/tool/dataline">
-                      <img
-                        className="mx-auto col-span-2 max-h-12 w-full object-contain lg:col-span-1"
-                        src={devhunt_orange}
-                        alt="Reform"
-                        width="158"
-                        height="48"
-                      />
-                    </a>
-                  </div>
-                  <div className="shrink">
-                    <a
-                      href="https://theresanaiforthat.com/ai/dataline/?ref=featured&v=1901847"
-                      target="_blank"
-                      rel="nofollow"
-                    >
-                      <img
-                        className="max-h-12"
-                        src="https://media.theresanaiforthat.com/featured-on-taaft.png?width=600"
-                      />
-                    </a>
+                  <div className="flex gap-6">
+                    <div className="flex items-center gap-2 text-gray-400 text-sm border border-gray-700 px-4 py-2 rounded-lg">
+                      <ShieldCheckIcon className="w-5 h-5 text-emerald-400" />
+                      Secure by Design
+                    </div>
+
+                    <div className="flex items-center gap-2 text-gray-400 text-sm border border-gray-700 px-4 py-2 rounded-lg">
+                      <LockClosedIcon className="w-5 h-5 text-emerald-400" />
+                      Privacy Focused
+                    </div>
                   </div>
                   {/* </div> */}
                 </div>

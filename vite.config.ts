@@ -9,6 +9,7 @@ export default defineConfig({
   clearScreen: false,
   // Tauri expects a fixed port, fail if that port is not available
   server: {
+    // port: 3000,
     strictPort: true,
     host: true,
     // open: true,  // opens default system browser
