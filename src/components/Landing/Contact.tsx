@@ -8,34 +8,40 @@ import {
   BuildingOffice2Icon,
   PlayCircleIcon,
   EnvelopeIcon,
+  BookOpenIcon,
+  ArrowRightIcon,
 } from "@heroicons/react/24/outline";
 import "./Contact.css";
 
 const helpOptions = [
   {
-    icon: ChatBubbleLeftRightIcon,
-    title: "Get technical support",
-    link: "Contact support",
-    href: "mailto:support@gately.app",
+    icon: PlayCircleIcon,
+    title: "Book a live demo",
+    description: "See Gately in action with a personalised 20-min walkthrough.",
+    link: "Schedule a demo",
+    href: "https://github.com/RamiAwar/dataline",
   },
   {
-    icon: EnvelopeIcon,
-    title: "Send us an email",
-    link: "support@gately.app",
+    icon: ChatBubbleLeftRightIcon,
+    title: "Chat with support",
+    description: "Our team is on hand. Average first response under 4 hours.",
+    link: "Open a support ticket",
     href: "mailto:support@gately.app",
   },
   {
     icon: BuildingOffice2Icon,
-    title: "Join our community",
-    link: "Visit Discord",
+    title: "Join the community",
+    description: "Connect with 500+ teams using Gately on our Discord server.",
+    link: "Join Discord",
     href: "https://discord.gg/f2dC4CJK8d",
   },
-  {
-    icon: PlayCircleIcon,
-    title: "See Gately in action",
-    link: "Get a demo",
-    href: "https://github.com/RamiAwar/dataline",
-  },
+  // {
+  //   icon: BookOpenIcon,
+  //   title: "Browse the docs",
+  //   description: "Setup guides, integration walkthroughs, and FAQs — all in one place.",
+  //   link: "View documentation",
+  //   href: "/faq",
+  // },
 ];
 
 const fieldCls =
@@ -77,7 +83,7 @@ export default function Contact() {
               </div>
 
               {/* Two-column layout */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
 
                 {/* Left — Contact form */}
                 <div className="bg-gray-800/50 border border-white/10 rounded-2xl p-8">
@@ -176,33 +182,62 @@ export default function Contact() {
                 </div>
 
                 {/* Right — Help panel */}
-                <div className="bg-gray-800/30 border border-white/10 rounded-2xl p-8">
-                  <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl mb-8">
-                    Get the help you need
-                  </h2>
+                <div className="relative rounded-2xl overflow-hidden flex flex-col bg-gradient-to-br from-emerald-950/70 via-gray-900 to-gray-900 border border-emerald-900/40">
+                  {/* Decorative glow */}
+                  <div className="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-emerald-500/10 blur-3xl" />
+                  <div className="pointer-events-none absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-emerald-700/10 blur-2xl" />
 
-                  <div className="space-y-4">
-                    {helpOptions.map((option) => (
-                      <a
-                        key={option.title}
-                        href={option.href}
-                        target={option.href.startsWith("http") ? "_blank" : undefined}
-                        rel={option.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                        className="flex items-start gap-4 p-4 rounded-xl bg-gray-900/60 border border-white/5 hover:border-emerald-500/30 hover:bg-gray-900 transition-all duration-200 group"
-                      >
-                        <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center group-hover:bg-emerald-500/20 transition-colors">
-                          <option.icon className="w-5 h-5 text-emerald-400" />
-                        </div>
-                        <div>
-                          <p className="text-sm font-semibold text-white">
-                            {option.title}
-                          </p>
-                          <p className="text-sm text-emerald-400 group-hover:text-emerald-300 transition-colors mt-0.5">
-                            {option.link}
-                          </p>
-                        </div>
-                      </a>
-                    ))}
+                  <div className="relative z-10 flex flex-col flex-1 p-8">
+                    {/* Header */}
+                    <div className="mb-8">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-emerald-400 mb-3">
+                        <EnvelopeIcon className="w-3.5 h-3.5" />
+                        Support
+                      </span>
+                      <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl leading-snug">
+                        We're here whenever<br />you need us.
+                      </h2>
+                      <p className="mt-3 text-sm text-gray-400 leading-relaxed">
+                        Whether you're setting up for the first time or scaling across locations — our team and resources have you covered.
+                      </p>
+                    </div>
+
+                    {/* Help options */}
+                    <div className="flex flex-col gap-3 flex-1">
+                      {helpOptions.map((option) => (
+                        <a
+                          key={option.title}
+                          href={option.href}
+                          target={option.href.startsWith("http") ? "_blank" : undefined}
+                          rel={option.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                          className="group flex items-start gap-4 p-4 rounded-xl border border-white/5 bg-white/[0.03] hover:bg-emerald-950/60 hover:border-emerald-800/50 transition-all duration-200"
+                        >
+                          <div className="flex-shrink-0 mt-0.5 w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center group-hover:bg-emerald-500/20 transition-colors">
+                            <option.icon className="w-4.5 h-4.5 w-[18px] h-[18px] text-emerald-400" />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <p className="text-sm font-semibold text-white">
+                              {option.title}
+                            </p>
+                            <p className="text-xs text-gray-400 mt-0.5 leading-relaxed">
+                              {option.description}
+                            </p>
+                            <span className="inline-flex items-center gap-1 mt-2 text-xs font-medium text-emerald-400 group-hover:text-emerald-300 transition-colors">
+                              {option.link}
+                              <ArrowRightIcon className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
+                            </span>
+                          </div>
+                        </a>
+                      ))}
+                    </div>
+
+                    {/* Bottom trust strip */}
+                    <div className="mt-6 pt-6 border-t border-white/5 flex items-center gap-3">
+                      <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                      <p className="text-xs text-gray-500">
+                        Average response time <span className="text-gray-300 font-medium">under 4 hours</span> · Mon – Fri
+                      </p>
+                    </div>
                   </div>
                 </div>
 
