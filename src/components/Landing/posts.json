@@ -1,50 +1,50 @@
 [
   {
     "id": 1,
-    "title": "Digital vs Manual Visitor Management",
+    "title": "Why Digital Visitor Management is Better than Paper Logs",
     "href": "#",
-    "description": "Explore how digital visitor management systems replace outdated paper logs, improving security, efficiency, and the overall visitor experience.",
-    "imageUrl": "https://images.unsplash.com/photo-1556740738-b6a63e27c4df",
+    "description": "Discover how switching from manual logbooks to digital visitor management improves security, efficiency, and visitor experience.",
+    "imageUrl": "",
     "date": "Jan 10, 2026",
     "datetime": "2026-01-10",
     "category": { "title": "Comparison", "href": "#" },
     "author": {
-      "name": "Your Team",
+      "name": "Gately Team",
       "role": "Product Team",
       "href": "#",
-      "imageUrl": "https://ui-avatars.com/api/?name=Team"
+      "imageUrl": "https://ui-avatars.com/api/?name=Gately+Team&background=10b981&color=fff"
     }
   },
   {
     "id": 2,
-    "title": "How to Streamline Visitor Check-ins",
+    "title": "How to Speed Up Visitor Check-ins with Smart Systems",
     "href": "#",
-    "description": "Learn how modern systems enable faster check-ins using QR codes, kiosks, and automated workflows to reduce wait times and improve efficiency.",
-    "imageUrl": "https://images.unsplash.com/photo-1521791136064-7986c2920216",
+    "description": "Learn how QR codes, self-service kiosks, and automated workflows reduce wait times and streamline front desk operations.",
+    "imageUrl": "",
     "date": "Jan 18, 2026",
     "datetime": "2026-01-18",
     "category": { "title": "Guide", "href": "#" },
     "author": {
-      "name": "Your Team",
+      "name": "Gately Team",
       "role": "Product Team",
       "href": "#",
-      "imageUrl": "https://ui-avatars.com/api/?name=Team"
+      "imageUrl": "https://ui-avatars.com/api/?name=Gately+Team&background=10b981&color=fff"
     }
   },
   {
     "id": 3,
-    "title": "Improving Workplace Security with Visitor Tracking",
+    "title": "Enhancing Workplace Security with Visitor Tracking",
     "href": "#",
-    "description": "Understand how real-time visitor tracking and access control can enhance workplace safety and provide complete visibility over who is on-site.",
-    "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c",
+    "description": "See how real-time visitor tracking, notifications, and access control help create a safer and more secure workplace.",
+    "imageUrl": "",
     "date": "Jan 25, 2026",
     "datetime": "2026-01-25",
     "category": { "title": "Security", "href": "#" },
     "author": {
-      "name": "Your Team",
+      "name": "Gately Team",
       "role": "Product Team",
       "href": "#",
-      "imageUrl": "https://ui-avatars.com/api/?name=Team"
+      "imageUrl": "https://ui-avatars.com/api/?name=Gately+Team&background=10b981&color=fff"
     }
   }
 ]

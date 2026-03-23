@@ -1,6 +1,16 @@
+import { Link } from "@tanstack/react-router";
 import { BackgroundLayout } from "../Layouts/BackgroundLayout";
 import Header from "../Layouts/Header";
-import posts from "@components/Landing/posts.json";
+import { blogPosts } from "./blogData";
+import blogHandshake from "@/assets/images/blog_Handshake.jpg";
+import blogKiosk from "@/assets/images/blog_Kiosk.jpg";
+import blogEntrance from "@/assets/images/blog_EntranceSketch.jpg";
+
+const blogImages: Record<number, string> = {
+  1: blogHandshake,
+  2: blogKiosk,
+  3: blogEntrance,
+};
 
 export default function Blog() {
   return (
@@ -22,17 +32,18 @@ export default function Blog() {
                 </p>
               </div>
               <div className="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-x-8 gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-3">
-                {posts.map((post) => (
-                  <a href={post.href}>
-                    <article
-                      key={post.id}
-                      className="group flex flex-col items-start justify-between bg-gray-500/10 transition-colors duration-300 hover:bg-gray-200/10 rounded-2xl backdrop-blur-xs p-4"
-                    >
+                {blogPosts.map((post) => (
+                  <Link
+                    key={post.id}
+                    to="/blog/$slug"
+                    params={{ slug: post.slug }}
+                  >
+                    <article className="group flex flex-col items-start justify-between bg-gray-500/10 transition-colors duration-300 hover:bg-gray-200/10 rounded-2xl backdrop-blur-xs p-4">
                       <div className="relative w-full">
                         <img
-                          src={post.imageUrl}
-                          alt=""
-                          className="aspect-[16/9] w-full rounded-2xl bg-gray-100 object-cover sm:aspect-[2/1] lg:aspect-[3/2]"
+                          src={blogImages[post.id]}
+                          alt={post.title}
+                          className="aspect-[16/9] w-full rounded-2xl bg-gray-800 object-cover sm:aspect-[2/1] lg:aspect-[3/2]"
                         />
                         <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-gray-900/10" />
                       </div>
@@ -44,16 +55,10 @@ export default function Blog() {
                           >
                             {post.date}
                           </time>
-                          {/* <div className="bg-gray-300 rounded-full p-2">
-                            {post.category.title}
-                          </div> */}
                         </div>
-                        <div className=" relative">
-                          <h3 className="mt-3 text-lg font-semibold leading-6 text-white">
-                            <a href={post.href}>
-                              <span className="absolute inset-0" />
-                              {post.title}
-                            </a>
+                        <div className="relative">
+                          <h3 className="mt-3 text-lg font-semibold leading-6 text-white group-hover:text-emerald-300 transition-colors">
+                            {post.title}
                           </h3>
                           <p className="mt-5 line-clamp-3 text-sm leading-6 text-gray-300">
                             {post.description}
@@ -62,22 +67,19 @@ export default function Blog() {
                         <div className="relative mt-8 flex items-center gap-x-4">
                           <img
                             src={post.author.imageUrl}
-                            alt=""
+                            alt={post.author.name}
                             className="h-10 w-10 rounded-full bg-gray-100"
                           />
                           <div className="text-sm leading-6">
                             <p className="font-semibold text-gray-300">
-                              <a href={post.author.href}>
-                                <span className="absolute inset-0" />
-                                {post.author.name}
-                              </a>
+                              {post.author.name}
                             </p>
                             <p className="text-gray-400">{post.author.role}</p>
                           </div>
                         </div>
                       </div>
                     </article>
-                  </a>
+                  </Link>
                 ))}
               </div>
             </div>
