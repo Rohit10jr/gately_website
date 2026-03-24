@@ -10,7 +10,10 @@ import SquareBackground from "@components/Layouts/SquareBackground";
 import SquareBackgroundInverted from "@components/Layouts/SquareBackgroundInverted";
 import BackgroundHighlight from "@components/Layouts/BackgroundHighlight";
 import FeatureComparisonTable from "./FeatureComparisonTable";
+import WorkflowSection from "./WorkflowSection";
+import { LogoCarousel } from "./LogoCarousel";
 import { InstallSection } from "@components/Landing/InstallSection";
+import TestimonialSection from "./TestimonialSection";
 import Header from "@components/Layouts/Header";
 import { Element } from "react-scroll";
 import Footer from "./Footer";
@@ -102,6 +105,8 @@ export const Landing = () => {
           </div>
         </div>
 
+        <LogoCarousel />
+
         <BackgroundHighlight>
           <div className="overflow-hidden pt-32">
             <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -130,6 +135,8 @@ export const Landing = () => {
             </div>
           </div>
         </BackgroundHighlight>
+
+        <WorkflowSection />
 
         <SquareBackground>
           <div className="pt-16 lg:pt-8">
@@ -161,6 +168,8 @@ export const Landing = () => {
           </div>
         </SquareBackground>
 
+
+
         <BackgroundHighlight>
           <div className="pt-48">
             <div className="mx-auto max-w-6xl px-6 lg:px-8">
@@ -181,6 +190,8 @@ export const Landing = () => {
             </div>
           </div>
         </BackgroundHighlight>
+
+        <TestimonialSection />
 
         {/* CTA section */}
         <Element name="install">
@@ -217,7 +228,7 @@ export const Landing = () => {
             </div>
           </div> */}
 
-          <div className="pt-36 pb-36">
+          <div className="pt-24 pb-24">
             <div className="mx-auto max-w-7xl px-6 lg:px-8">
               <div className="mx-auto max-w-2xl sm:text-center">
                 <EmailSignupForm

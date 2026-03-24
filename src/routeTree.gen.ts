@@ -11,10 +11,15 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as LandingRouteImport } from './routes/_landing'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as LandingTermsRouteImport } from './routes/_landing/terms'
 import { Route as LandingPrivacyRouteImport } from './routes/_landing/privacy'
+import { Route as LandingPricingRouteImport } from './routes/_landing/pricing'
 import { Route as LandingFaqRouteImport } from './routes/_landing/faq'
+import { Route as LandingContactRouteImport } from './routes/_landing/contact'
 import { Route as LandingBlogRouteImport } from './routes/_landing/blog'
 import { Route as LandingAboutRouteImport } from './routes/_landing/about'
+import { Route as LandingBlogIndexRouteImport } from './routes/_landing/blog/index'
+import { Route as LandingBlogSlugRouteImport } from './routes/_landing/blog.$slug'
 
 const LandingRoute = LandingRouteImport.update({
   id: '/_landing',
@@ -25,14 +30,29 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LandingTermsRoute = LandingTermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => LandingRoute,
+} as any)
 const LandingPrivacyRoute = LandingPrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
   getParentRoute: () => LandingRoute,
 } as any)
+const LandingPricingRoute = LandingPricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => LandingRoute,
+} as any)
 const LandingFaqRoute = LandingFaqRouteImport.update({
   id: '/faq',
   path: '/faq',
+  getParentRoute: () => LandingRoute,
+} as any)
+const LandingContactRoute = LandingContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => LandingRoute,
 } as any)
 const LandingBlogRoute = LandingBlogRouteImport.update({
@@ -45,43 +65,91 @@ const LandingAboutRoute = LandingAboutRouteImport.update({
   path: '/about',
   getParentRoute: () => LandingRoute,
 } as any)
+const LandingBlogIndexRoute = LandingBlogIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LandingBlogRoute,
+} as any)
+const LandingBlogSlugRoute = LandingBlogSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => LandingBlogRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof LandingAboutRoute
-  '/blog': typeof LandingBlogRoute
+  '/blog': typeof LandingBlogRouteWithChildren
+  '/contact': typeof LandingContactRoute
   '/faq': typeof LandingFaqRoute
+  '/pricing': typeof LandingPricingRoute
   '/privacy': typeof LandingPrivacyRoute
+  '/terms': typeof LandingTermsRoute
+  '/blog/$slug': typeof LandingBlogSlugRoute
+  '/blog/': typeof LandingBlogIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof LandingAboutRoute
-  '/blog': typeof LandingBlogRoute
+  '/contact': typeof LandingContactRoute
   '/faq': typeof LandingFaqRoute
+  '/pricing': typeof LandingPricingRoute
   '/privacy': typeof LandingPrivacyRoute
+  '/terms': typeof LandingTermsRoute
+  '/blog/$slug': typeof LandingBlogSlugRoute
+  '/blog': typeof LandingBlogIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_landing': typeof LandingRouteWithChildren
   '/_landing/about': typeof LandingAboutRoute
-  '/_landing/blog': typeof LandingBlogRoute
+  '/_landing/blog': typeof LandingBlogRouteWithChildren
+  '/_landing/contact': typeof LandingContactRoute
   '/_landing/faq': typeof LandingFaqRoute
+  '/_landing/pricing': typeof LandingPricingRoute
   '/_landing/privacy': typeof LandingPrivacyRoute
+  '/_landing/terms': typeof LandingTermsRoute
+  '/_landing/blog/$slug': typeof LandingBlogSlugRoute
+  '/_landing/blog/': typeof LandingBlogIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/blog' | '/faq' | '/privacy'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/blog'
+    | '/contact'
+    | '/faq'
+    | '/pricing'
+    | '/privacy'
+    | '/terms'
+    | '/blog/$slug'
+    | '/blog/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/blog' | '/faq' | '/privacy'
+  to:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/faq'
+    | '/pricing'
+    | '/privacy'
+    | '/terms'
+    | '/blog/$slug'
+    | '/blog'
   id:
     | '__root__'
     | '/'
     | '/_landing'
     | '/_landing/about'
     | '/_landing/blog'
+    | '/_landing/contact'
     | '/_landing/faq'
+    | '/_landing/pricing'
     | '/_landing/privacy'
+    | '/_landing/terms'
+    | '/_landing/blog/$slug'
+    | '/_landing/blog/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -105,6 +173,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_landing/terms': {
+      id: '/_landing/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof LandingTermsRouteImport
+      parentRoute: typeof LandingRoute
+    }
     '/_landing/privacy': {
       id: '/_landing/privacy'
       path: '/privacy'
@@ -112,11 +187,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LandingPrivacyRouteImport
       parentRoute: typeof LandingRoute
     }
+    '/_landing/pricing': {
+      id: '/_landing/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof LandingPricingRouteImport
+      parentRoute: typeof LandingRoute
+    }
     '/_landing/faq': {
       id: '/_landing/faq'
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof LandingFaqRouteImport
+      parentRoute: typeof LandingRoute
+    }
+    '/_landing/contact': {
+      id: '/_landing/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof LandingContactRouteImport
       parentRoute: typeof LandingRoute
     }
     '/_landing/blog': {
@@ -133,21 +222,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LandingAboutRouteImport
       parentRoute: typeof LandingRoute
     }
+    '/_landing/blog/': {
+      id: '/_landing/blog/'
+      path: '/'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof LandingBlogIndexRouteImport
+      parentRoute: typeof LandingBlogRoute
+    }
+    '/_landing/blog/$slug': {
+      id: '/_landing/blog/$slug'
+      path: '/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof LandingBlogSlugRouteImport
+      parentRoute: typeof LandingBlogRoute
+    }
   }
 }
 
+interface LandingBlogRouteChildren {
+  LandingBlogSlugRoute: typeof LandingBlogSlugRoute
+  LandingBlogIndexRoute: typeof LandingBlogIndexRoute
+}
+
+const LandingBlogRouteChildren: LandingBlogRouteChildren = {
+  LandingBlogSlugRoute: LandingBlogSlugRoute,
+  LandingBlogIndexRoute: LandingBlogIndexRoute,
+}
+
+const LandingBlogRouteWithChildren = LandingBlogRoute._addFileChildren(
+  LandingBlogRouteChildren,
+)
+
 interface LandingRouteChildren {
   LandingAboutRoute: typeof LandingAboutRoute
-  LandingBlogRoute: typeof LandingBlogRoute
+  LandingBlogRoute: typeof LandingBlogRouteWithChildren
+  LandingContactRoute: typeof LandingContactRoute
   LandingFaqRoute: typeof LandingFaqRoute
+  LandingPricingRoute: typeof LandingPricingRoute
   LandingPrivacyRoute: typeof LandingPrivacyRoute
+  LandingTermsRoute: typeof LandingTermsRoute
 }
 
 const LandingRouteChildren: LandingRouteChildren = {
   LandingAboutRoute: LandingAboutRoute,
-  LandingBlogRoute: LandingBlogRoute,
+  LandingBlogRoute: LandingBlogRouteWithChildren,
+  LandingContactRoute: LandingContactRoute,
   LandingFaqRoute: LandingFaqRoute,
+  LandingPricingRoute: LandingPricingRoute,
   LandingPrivacyRoute: LandingPrivacyRoute,
+  LandingTermsRoute: LandingTermsRoute,
 }
 
 const LandingRouteWithChildren =

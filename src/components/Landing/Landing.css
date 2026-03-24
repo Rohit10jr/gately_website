@@ -37,3 +37,12 @@
 .complex-animation {
   animation: smoothAnimation 32s infinite ease-in-out;
 }
+
+@keyframes logo-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
