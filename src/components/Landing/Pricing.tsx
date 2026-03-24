@@ -14,7 +14,7 @@ const plans = [
     yearlyPrice: 23,
     description: "Perfect for small offices and single-location teams getting started with digital check-ins.",
     cta: "Get Started",
-    ctaHref: "/contact",
+    ctaHref: "/signup",
     featured: false,
     features: [
       "Up to 100 visitors / month",
@@ -33,7 +33,7 @@ const plans = [
     yearlyPrice: 63,
     description: "Designed for growing businesses that need advanced workflows, integrations, and multi-location support.",
     cta: "Get Started",
-    ctaHref: "/contact",
+    ctaHref: "/signup",
     featured: true,
     features: [
       "Unlimited visitors",

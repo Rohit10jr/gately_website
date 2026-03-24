@@ -57,7 +57,7 @@ export const InstallSection = () => {
             {/* CTAs */}
             <div className="mt-8 flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
               <Link
-                to="/contact"
+                to="/signup"
                 className="rounded-lg bg-emerald-600 hover:bg-emerald-500 px-6 py-3 text-sm font-semibold text-white text-center transition-colors duration-200 shadow-lg shadow-emerald-600/20"
               >
                 Start Free Trial

@@ -62,13 +62,11 @@ const Header = () => {
 
         <div className="flex lg:hidden">
           <div className="text-md mx-3 px-3 py-2 text-base font-semibold leading-7">
-            <a
-              href="https://github.com/RamiAwar/dataline"
-              data-umami-event="go_to_github"
+            <Link
+              to="/signup"
               className="flex group border rounded-xl transition-colors w-fit p-1 hover:bg-gray-700 duration-150"
             >
               <div className="flex items-center">
-                {/* <div className="h-4 w-4 border-y-8 border-l-0 border-r-8 border-solid border-gray-700 group-hover:border-gray-600 border-y-transparent group-hover:border-y-transparent transition-colors"></div> */}
                 <div className="flex h-10 items-center rounded-md font-medium text-white px-2">
                    Get Started Free
                 </div>
@@ -89,7 +87,7 @@ const Header = () => {
                   />
                 </svg>
               </div>
-            </a>
+            </Link>
           </div>
           <button
             type="button"
@@ -115,13 +113,11 @@ const Header = () => {
             );
           })}
           
-          <a
-            data-umami-event="go_to_github"
-            href="https://github.com/RamiAwar/dataline"
+          <Link
+            to="/signup"
             className="flex group border rounded-xl transition-colors w-fit shrink-0 p-1 hover:bg-gray-700 duration-150"
           >
             <div className="flex items-center">
-              {/* <div className="h-4 w-4 border-y-8 border-l-0 border-r-8 border-solid border-gray-700 group-hover:border-gray-600 border-y-transparent group-hover:border-y-transparent transition-colors"></div> */}
               <div className="flex h-10 items-center rounded-md font-medium text-white px-2">
                 Get Started Free
               </div>
@@ -142,7 +138,7 @@ const Header = () => {
                   />
                 </svg>
             </div>
-          </a>
+          </Link>
 
 
         </div>
@@ -162,15 +158,12 @@ const Header = () => {
               <img className="h-8 w-auto" src={logomd} alt="" />
             </a>
             <div className="text-md -mx-3 px-3 py-2 text-base font-semibold leading-7">
-              <a
-                data-umami-event="go_to_github"
-                href="https://github.com/RamiAwar/dataline"
+              <Link
+                to="/signup"
                 className="flex group border rounded-xl transition-colors w-fit p-1 hover:bg-gray-700 duration-150"
               >
                 <div className="flex items-center">
-                  {/* <div className="h-4 w-4 border-y-8 border-l-0 border-r-8 border-solid border-gray-700 group-hover:border-gray-600 border-y-transparent group-hover:border-y-transparent transition-colors"></div> */}
                   <div className="flex h-10 items-center rounded-md font-medium text-white px-2">
-                    {/* ⭐️  Get Started Free */}
                       Get Started Free
                   </div>
                 </div>
@@ -190,7 +183,7 @@ const Header = () => {
                   />
                 </svg>
                 </div>
-              </a>
+              </Link>
             </div>
             <button
               type="button"
