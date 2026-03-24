@@ -1,6 +1,6 @@
 const SquareBackgroundInverted = ({ children }: { children: React.ReactNode }) => {
     return (
-        <div className="relative isolate px-6 sm:pt-8 lg:px-8 border border-green-500">
+        <div className="relative isolate px-6 sm:pt-8 lg:px-8">
             <svg
                 className="absolute inset-0 -z-10 h-full w-full stroke-white/5 [mask-image:radial-gradient(100%_100%_at_bottom_right,white,transparent)]"
                 aria-hidden="true"

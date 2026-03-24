@@ -62,12 +62,12 @@ export const InstallSection = () => {
               >
                 Start Free Trial
               </Link>
-              <Link
+              {/* <Link
                 to="/contact"
                 className="rounded-lg border border-white/10 hover:border-white/20 bg-white/5 hover:bg-white/10 px-6 py-3 text-sm font-semibold text-white text-center transition-all duration-200"
               >
                 Book a Demo
-              </Link>
+              </Link> */}
             </div>
 
             <p className="mt-4 text-xs text-gray-500">

@@ -28,7 +28,7 @@ const testimonials = [
   },
 ];
 
-const AUTO_PLAY_MS = 6000;
+const AUTO_PLAY_MS = 5000;
 
 export default function TestimonialSection() {
   const [active, setActive] = useState(0);

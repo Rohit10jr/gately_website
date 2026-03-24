@@ -1,6 +1,6 @@
 const BackgroundHighlight = ({ children }: { children: React.ReactNode }) => {
     return (
-        <div className="relative isolate sm:pt-35 border border-red-500">
+        <div className="relative isolate sm:pt-35">
 
             <div
                 className="absolute inset-x-0 top-10 -z-10 flex transform-gpu justify-center blur-3xl pt-64"

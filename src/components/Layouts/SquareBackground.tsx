@@ -1,6 +1,6 @@
 const SquareBackground = ({ children }: { children: React.ReactNode }) => {
     return (
-        <div className="relative isolate sm:mt-24  border border-yellow-500">
+        <div className="relative isolate sm:mt-24">
             <svg
                 className="absolute inset-0 -z-10 h-full w-full stroke-white/5 [mask-image:radial-gradient(100%_100%_at_top_right,white,transparent)]"
                 aria-hidden="true"

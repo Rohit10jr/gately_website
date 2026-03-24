@@ -43,7 +43,7 @@ const steps = [
 
 export default function WorkflowSection() {
   return (
-    <div className="sm:pt-24 border border-green-500">
+    <div className="sm:pt-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         {/* Header */}
         <div className="mx-auto max-w-2xl text-center">
