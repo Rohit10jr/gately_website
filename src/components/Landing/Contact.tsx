@@ -8,7 +8,7 @@ import {
   BuildingOffice2Icon,
   PlayCircleIcon,
   EnvelopeIcon,
-  BookOpenIcon,
+  // BookOpenIcon,
   ArrowRightIcon,
 } from "@heroicons/react/24/outline";
 import "./Contact.css";
