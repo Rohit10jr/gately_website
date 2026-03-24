@@ -20,6 +20,18 @@ export default {
       animation: {
         bounce200: "bounce 1s infinite 100ms",
         bounce400: "bounce 1s infinite 200ms",
+        "logo-scroll": "logo-scroll 30s linear infinite",
+        "fade-in": "fade-in 0.5s ease-out",
+      },
+      keyframes: {
+        "logo-scroll": {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-50%)" },
+        },
+        "fade-in": {
+          "0%": { opacity: "0", transform: "translateY(8px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
       },
       transitionDuration: {
         2000: "2000ms", // 2000ms is equivalent to 2 seconds

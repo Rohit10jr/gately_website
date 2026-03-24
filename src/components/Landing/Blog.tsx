@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { BackgroundLayout } from "../Layouts/BackgroundLayout";
 import Header from "../Layouts/Header";
+import Footer from "./Footer";
 import { blogPosts } from "./blogData";
 import blogHandshake from "@/assets/images/blog_Handshake.jpg";
 import blogKiosk from "@/assets/images/blog_Kiosk.jpg";
@@ -17,8 +18,8 @@ export default function Blog() {
     <>
       <Header />
 
-      <div className="bg-gray-900 overflow-hidden border-r border-white/5">
-        <div className="relative isolate pt-12">
+      <div className="bg-gray-900 overflow-hidden border-r border-white/5 flex flex-col min-h-screen">
+        <div className="relative isolate pt-12 flex-1">
           <BackgroundLayout />
 
           <div className="py-24 sm:py-32">
@@ -85,6 +86,7 @@ export default function Blog() {
             </div>
           </div>
         </div>
+        <Footer />
       </div>
     </>
   );

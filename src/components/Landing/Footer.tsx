@@ -32,64 +32,63 @@ export default function Footer() {
             </p>
           </div>
           <div className="mt-16 xl:col-span-2 xl:mt-0">
-            <div className="grid grid-cols-3 gap-8 ">
-              <div className="text-left">
-
-                <ul role="list" className=" space-y-4">
-                  <h3 className="text-sm font-semibold leading-6 text-white ">
-                  Support
+            <div className="grid grid-cols-3 gap-8">
+              <div>
+                <div>
+                  <h3 className="text-sm font-semibold leading-6 text-white">
+                    Support
                   </h3>
-                  {navigation.support.map((item) => (
-                    <li key={item.name}>
-                      <a
-                        href={item.href}
-                        className="text-sm leading-6 text-gray-300 hover:text-white"
-                      >
-                        {item.name}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+                  <ul role="list" className="mt-6 space-y-4">
+                    {navigation.support.map((item) => (
+                      <li key={item.name}>
+                        <a
+                          href={item.href}
+                          className="text-sm leading-6 text-gray-300 hover:text-white"
+                        >
+                          {item.name}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-              <div className="flex flex-col items-center">
-                {/* <h3 className="text-sm font-semibold leading-6 text-white text-left w-auto  border border-yellow-500">
-                  Company
-                </h3> */}
-                <ul role="list" className="space-y-4">
-                  <h3 className="text-sm font-semibold leading-6 text-white text-left w-auto">
-                  Company
-                </h3>
-                  {navigation.company.map((item) => (
-                    <li key={item.name}>
-                      <a
-                        href={item.href}
-                        className="text-sm leading-6 text-gray-300 hover:text-white "
-                      >
-                        {item.name}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+              <div className="flex justify-center">
+                <div>
+                  <h3 className="text-sm font-semibold leading-6 text-white">
+                    Company
+                  </h3>
+                  <ul role="list" className="mt-6 space-y-4">
+                    {navigation.company.map((item) => (
+                      <li key={item.name}>
+                        <a
+                          href={item.href}
+                          className="text-sm leading-6 text-gray-300 hover:text-white"
+                        >
+                          {item.name}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-              <div className="flex flex-col items-end">
-                {/* <h3 className="text-sm font-semibold leading-6 text-white text-left w-auto  border border-yellow-500">
-                  Legal
-                </h3> */}
-                <ul role="list" className=" space-y-4">
-                  <h3 className="text-sm font-semibold leading-6 text-white text-left w-auto ">
-                  Legal
-                </h3>
-                  {navigation.legal.map((item) => (
-                    <li key={item.name}>
-                      <a
-                        href={item.href}
-                        className="text-sm leading-6 text-gray-300 hover:text-white "
-                      >
-                        {item.name}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+              <div className="flex justify-end">
+                <div>
+                  <h3 className="text-sm font-semibold leading-6 text-white">
+                    Legal
+                  </h3>
+                  <ul role="list" className="mt-6 space-y-4">
+                    {navigation.legal.map((item) => (
+                      <li key={item.name}>
+                        <a
+                          href={item.href}
+                          className="text-sm leading-6 text-gray-300 hover:text-white"
+                        >
+                          {item.name}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
