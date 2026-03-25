@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import Signup from "@components/Landing/Signup";
+import GetStarted from "@components/Landing/GetStarted";
 
 export const Route = createFileRoute("/signup")({
-  component: Signup,
+  component: GetStarted,
 });
