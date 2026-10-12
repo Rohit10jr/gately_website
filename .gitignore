@@ -33,4 +33,3 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
-vite_old.config.ts
