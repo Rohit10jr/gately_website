@@ -9,7 +9,8 @@
     "tsc": "tsc",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "lint": "eslint src vite.config.ts --ext .ts,.tsx"
   },
   "dependencies": {
     "@formkit/auto-animate": "^0.8.0",
