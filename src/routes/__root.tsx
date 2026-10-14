@@ -1,5 +1,4 @@
-import { createRootRouteWithContext, Outlet } from "@tanstack/react-router";
-import { QueryClient } from "@tanstack/react-query";
+import { createRootRoute, Outlet } from "@tanstack/react-router";
 import { AppLayout } from "@/components/Home/Main";
 import UmamiScript from "@/components/Landing/Umami";
 
@@ -12,9 +11,7 @@ const rootComponent =
           <Outlet />
         </>
       );
-export const Route = createRootRouteWithContext<{
-  queryClient: QueryClient;
-}>()({
+export const Route = createRootRoute({
   component: rootComponent,
   notFoundComponent: () => (
     <div className="flex flex-col items-center mt-8" id="error-page">
