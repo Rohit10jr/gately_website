@@ -35,8 +35,6 @@ const Header = () => {
           smooth: "easeInOutQuart",
         });
       }, 100);
-    } else {
-      window.scrollTo(0, 0);
     }
   }, [location]);
 
