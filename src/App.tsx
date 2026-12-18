@@ -2,9 +2,7 @@ import { RouterProvider, createRouter } from "@tanstack/react-router";
 // Import the generated route tree
 import { routeTree } from "./routeTree.gen";
 
-import { QueryClientProvider } from "@tanstack/react-query";
 import { closeSnackbar, SnackbarKey, SnackbarProvider } from "notistack";
-import { queryClient } from "./queryClient";
 
 const action = (snackbarId: SnackbarKey | undefined) => (
   <>
@@ -17,7 +15,6 @@ const action = (snackbarId: SnackbarKey | undefined) => (
 // Create a new router instance
 const router = createRouter({
   routeTree,
-  context: { queryClient },
   scrollRestoration: true,
 });
 
@@ -30,15 +27,13 @@ declare module "@tanstack/react-router" {
 
 export const App = () => {
   return (
-    <QueryClientProvider client={queryClient}>
-      <SnackbarProvider
-        autoHideDuration={5000}
-        maxSnack={5}
-        anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
-        action={action}
-      >
-        <RouterProvider router={router} />
-      </SnackbarProvider>
-    </QueryClientProvider>
+    <SnackbarProvider
+      autoHideDuration={5000}
+      maxSnack={5}
+      anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
+      action={action}
+    >
+      <RouterProvider router={router} />
+    </SnackbarProvider>
   );
 };

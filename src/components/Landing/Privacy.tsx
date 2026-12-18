@@ -18,9 +18,8 @@ export default function Privacy() {
               Privacy Policy explains how we collect, use, and protect
               information in connection with our visitor management platform and
               related services ("Services"). gately is designed with
-              privacy-first principles — visitor data is processed locally or on
-              your self-hosted infrastructure, and we do not access or store it
-              on our servers.
+              privacy-first principles — we collect only the data needed to
+              provide the Services, and we never sell it.
               <br />
               <br />
               <strong className="font-bold">Data Controller:</strong> Your
@@ -41,16 +40,13 @@ export default function Privacy() {
               <strong className="font-bold">Visitor Check-In Data:</strong> When
               your organisation uses gately to manage visitor check-ins, the
               information collected from visitors (such as name, contact details,
-              host name, and visit purpose) is stored on your own
-              infrastructure. gately does not have access to this visitor data
-              in self-hosted deployments.
+              host name, and visit purpose) is stored by gately on your
+              organisation's behalf and used only to provide the Services to
+              your organisation.
               <br />
               <br />
-              <strong className="font-bold">Usage and Analytics:</strong> We use
-              Umami, a privacy-preserving analytics tool, to collect anonymous
-              usage information about interactions with our marketing website.
-              No personally identifiable information is collected through this
-              tool.
+              <strong className="font-bold">Usage and Analytics:</strong> Our
+              marketing website does not use analytics or tracking tools.
               <br />
               <br />
               <strong className="font-bold">Error Reporting:</strong> If
@@ -122,11 +118,9 @@ export default function Privacy() {
 
               <h2 className="text-2xl font-bold">Data Security</h2>
               <br />
-              We employ industry-standard security measures to protect
-              information in our control. For self-hosted deployments, the
-              security of visitor data depends on the security practices of your
-              own infrastructure. We encourage you to follow security best
-              practices and keep your installation up to date.
+              We employ industry-standard security measures to protect the
+              information we hold, including visitor data stored on your
+              organisation's behalf.
               <br />
               <br />
 

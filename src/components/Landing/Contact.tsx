@@ -5,10 +5,8 @@ import Header from "../Layouts/Header";
 import Footer from "./Footer";
 import {
   ChatBubbleLeftRightIcon,
-  BuildingOffice2Icon,
   PlayCircleIcon,
   EnvelopeIcon,
-  // BookOpenIcon,
   ArrowRightIcon,
 } from "@heroicons/react/24/outline";
 import "./Contact.css";
@@ -19,7 +17,7 @@ const helpOptions = [
     title: "Book a live demo",
     description: "See Gately in action with a personalised 20-min walkthrough.",
     link: "Schedule a demo",
-    href: "https://github.com/RamiAwar/dataline",
+    href: "mailto:support@gately.app?subject=Demo%20request",
   },
   {
     icon: ChatBubbleLeftRightIcon,
@@ -28,20 +26,6 @@ const helpOptions = [
     link: "Open a support ticket",
     href: "mailto:support@gately.app",
   },
-  {
-    icon: BuildingOffice2Icon,
-    title: "Join the community",
-    description: "Connect with 500+ teams using Gately on our Discord server.",
-    link: "Join Discord",
-    href: "https://discord.gg/f2dC4CJK8d",
-  },
-  // {
-  //   icon: BookOpenIcon,
-  //   title: "Browse the docs",
-  //   description: "Setup guides, integration walkthroughs, and FAQs — all in one place.",
-  //   link: "View documentation",
-  //   href: "/faq",
-  // },
 ];
 
 const fieldCls =

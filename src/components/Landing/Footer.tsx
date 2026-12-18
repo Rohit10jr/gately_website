@@ -1,4 +1,4 @@
-import logomd from "../../assets/images/logo_md.png";
+import { Logo } from "@components/Layouts/Logo";
 
 const navigation = {
   support: [
@@ -26,7 +26,7 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-6 pb-8 pt-4 sm:pt-24 lg:px-8 lg:pt-8">
         <div className="xl:grid xl:grid-cols-3 xl:gap-8">
           <div className="space-y-8">
-            <img className="h-7 rounded-md" src={logomd} alt="Gately" />
+            <Logo />
             <p className="text-sm leading-6 text-gray-300">
               Simplifying every visitor experience.
             </p>
