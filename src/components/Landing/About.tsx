@@ -43,37 +43,7 @@ const values = [
       "We continuously refine and evolve the product based on real usage, ensuring it adapts to your needs as they grow.",
     icon: ArrowPathIcon,
   },
-  // {
-  //   name: "Always learning.",
-  //   description:
-  //     "Iure sed ab. Aperiam optio placeat dolor facere. Officiis pariatur eveniet atque et dolor.",
-  //   icon: AcademicCapIcon,
-  // },
-  // {
-  //   name: "Share everything you know.",
-  //   description:
-  //     "Laudantium tempora sint ut consectetur ratione. Ut illum ut rem numquam fuga delectus.",
-  //   icon: SparklesIcon,
-  // },
-  // {
-  //   name: "Enjoy downtime.",
-  //   description:
-  //     "Culpa dolorem voluptatem velit autem rerum qui et corrupti. Quibusdam quo placeat.",
-  //   icon: SunIcon,
-  // },
 ];
-// const team = [
-//   {
-//     name: "Rami Awar",
-//     // role: "Founder",
-//     imageUrl: rami,
-//   },
-//   {
-//     name: "Anthony Malkoun",
-//     // role: "Founder",
-//     imageUrl: anthony,
-//   },
-// ];
 
 export default function About() {
   return (
@@ -175,15 +145,6 @@ export default function About() {
             </dl>
           </div>
         </div>
-
-        {/* Image section */}
-        {/* <div className="mt-32 sm:mt-40 xl:mx-auto xl:max-w-7xl xl:px-8">
-          <img
-            src="https://images.unsplash.com/photo-1521737852567-6949f3f9f2b5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2894&q=80"
-            alt=""
-            className="aspect-[9/4] w-full object-cover xl:rounded-3xl"
-          />
-        </div> */}
 
         {/* Values section */}
         <div className="mx-auto mt-32 max-w-7xl px-6 sm:mt-40 lg:px-8">
