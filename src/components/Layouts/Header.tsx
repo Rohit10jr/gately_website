@@ -60,7 +60,8 @@ const Header = () => {
 
   useEffect(() => {
     if (location.hash) {
-      const elemId = location.hash.substring(1);
+      // TanStack's location.hash has no leading "#"
+      const elemId = location.hash;
       setTimeout(() => {
         scroller.scrollTo(elemId, {
           duration: 500,
