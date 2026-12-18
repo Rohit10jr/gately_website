@@ -1,21 +1,37 @@
+import { Link } from "@tanstack/react-router";
 import { Logo } from "@components/Layouts/Logo";
 
-const navigation = {
-  support: [
-    { name: "FAQ", href: "/faq" },
-    { name: "Contact", href: "/contact" },
-    { name: "Email: support@gately.app", href: "mailto:support@gately.app" },
-  ],
-  company: [
-    { name: "About", href: "/about" },
-    { name: "Blog", href: "/blog" },
-    { name: "Pricing", href: "/pricing" },
-  ],
-  legal: [
-    { name: "Privacy", href: "/privacy" },
-    { name: "Terms", href: "/terms" },
-  ],
-};
+type FooterLink = { name: string; href: string };
+
+const columns: { title: string; className?: string; links: FooterLink[] }[] = [
+  {
+    title: "Support",
+    links: [
+      { name: "FAQ", href: "/faq" },
+      { name: "Contact", href: "/contact" },
+      { name: "Email: support@gately.app", href: "mailto:support@gately.app" },
+    ],
+  },
+  {
+    title: "Company",
+    className: "flex justify-center",
+    links: [
+      { name: "About", href: "/about" },
+      { name: "Blog", href: "/blog" },
+      { name: "Pricing", href: "/pricing" },
+    ],
+  },
+  {
+    title: "Legal",
+    className: "flex justify-end",
+    links: [
+      { name: "Privacy", href: "/privacy" },
+      { name: "Terms", href: "/terms" },
+    ],
+  },
+];
+
+const linkClassName = "text-sm leading-6 text-gray-300 hover:text-white";
 
 export default function Footer() {
   return (
@@ -33,69 +49,36 @@ export default function Footer() {
           </div>
           <div className="mt-16 xl:col-span-2 xl:mt-0">
             <div className="grid grid-cols-3 gap-8">
-              <div>
-                <div>
-                  <h3 className="text-sm font-semibold leading-6 text-white">
-                    Support
-                  </h3>
-                  <ul role="list" className="mt-6 space-y-4">
-                    {navigation.support.map((item) => (
-                      <li key={item.name}>
-                        <a
-                          href={item.href}
-                          className="text-sm leading-6 text-gray-300 hover:text-white"
-                        >
-                          {item.name}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
+              {columns.map((column) => (
+                <div key={column.title} className={column.className}>
+                  <div>
+                    <h3 className="text-sm font-semibold leading-6 text-white">
+                      {column.title}
+                    </h3>
+                    <ul role="list" className="mt-6 space-y-4">
+                      {column.links.map((item) => (
+                        <li key={item.name}>
+                          {item.href.startsWith("mailto:") ? (
+                            <a href={item.href} className={linkClassName}>
+                              {item.name}
+                            </a>
+                          ) : (
+                            <Link to={item.href} className={linkClassName}>
+                              {item.name}
+                            </Link>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
-              </div>
-              <div className="flex justify-center">
-                <div>
-                  <h3 className="text-sm font-semibold leading-6 text-white">
-                    Company
-                  </h3>
-                  <ul role="list" className="mt-6 space-y-4">
-                    {navigation.company.map((item) => (
-                      <li key={item.name}>
-                        <a
-                          href={item.href}
-                          className="text-sm leading-6 text-gray-300 hover:text-white"
-                        >
-                          {item.name}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-              <div className="flex justify-end">
-                <div>
-                  <h3 className="text-sm font-semibold leading-6 text-white">
-                    Legal
-                  </h3>
-                  <ul role="list" className="mt-6 space-y-4">
-                    {navigation.legal.map((item) => (
-                      <li key={item.name}>
-                        <a
-                          href={item.href}
-                          className="text-sm leading-6 text-gray-300 hover:text-white"
-                        >
-                          {item.name}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>
         <div className="mt-16 border-t border-white/10 pt-8 sm:mt-20 lg:mt-24">
           <p className="text-sm leading-5 text-gray-400">
-            &copy; 2026 Gately I.N All rights reserved.
+            &copy; {new Date().getFullYear()} Gately I.N All rights reserved.
           </p>
         </div>
       </div>
