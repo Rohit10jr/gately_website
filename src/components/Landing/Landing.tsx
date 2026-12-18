@@ -1,7 +1,7 @@
 import { BackgroundLayout } from "@components/Layouts/BackgroundLayout";
 
 import headline_image from "@/assets/images/gately_overview5.png";
-import demo_gif from "@/assets/images/demo.gif";
+import kiosk_image from "@/assets/images/kiosk.png";
 import data_security_image from "@/assets/images/gately2.png";
 
 import "./Landing.css";
@@ -47,10 +47,6 @@ const CohortData = {
     },
     cta_title: "Stay informed.",
     cta_description: "We’ll only share updates that truly matter, nothing more.",
-    demo: {
-      title: "Want to see it in action?",
-      description: "Watch a quick 3-minute demo covering the core features.",
-    },
   },
 };
 
@@ -96,7 +92,7 @@ export const Landing = () => {
 
               <img
                 src={headline_image}
-                alt="DataLine platform screenshot"
+                alt="Gately dashboard screenshot"
                 width={2432}
                 height={1442}
                 className="mt-4 bg-white/5 ring-1 ring-white/10 rounded-xl shadow-2xl"
@@ -159,9 +155,9 @@ export const Landing = () => {
               <div className="mx-auto max-w-4xl px-6 lg:px-8 flex justify-center">
                 <img
                   loading="lazy"
-                  src={demo_gif}
-                  alt="Platform demo gif"
-                  className="mb-[-12%] max-h-[60vh] rounded-xl shadow-2xl ring-1 ring-white/10"
+                  src={kiosk_image}
+                  alt="Gately check-in kiosk showing a QR code"
+                  className="max-h-[60vh] w-auto"
                 />
               </div>
             </div>
@@ -199,35 +195,6 @@ export const Landing = () => {
         </Element>
 
         <SquareBackgroundInverted>
-          {/* Removed until we update the demo video */}
-          {/* <div className="overflow-hidden pt-20">
-            <div className="mx-auto max-w-7xl px-6 lg:px-8">
-              <div className="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-2">
-                <div className="lg:pr-8 lg:pt-4">
-                  <div className="lg:max-w-lg">
-                    <p className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                      {CohortData[selectedCohort].demo.title}
-                    </p>
-                    <p
-                      className="mt-6 text-lg leading-8 text-gray-300"
-                      dangerouslySetInnerHTML={{
-                        __html: CohortData[selectedCohort].demo.description,
-                      }}
-                    ></p>
-                  </div>
-                </div>
-                <iframe
-                  loading="lazy"
-                  className="rounded-xl shadow-xl ring-1 ring-white/10 md:-ml-4 lg:-ml-0 w-full h-[20rem] s:w-["
-                  src="https://www.youtube.com/embed/3sKIoVp8QRw?si=e4CJ4X3xdLAMBRke"
-                  title="YouTube video player"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                  allowFullScreen
-                />
-              </div>
-            </div>
-          </div> */}
-
           <div className="pt-24 pb-24">
             <div className="mx-auto max-w-7xl px-6 lg:px-8">
               <div className="mx-auto max-w-2xl sm:text-center">
