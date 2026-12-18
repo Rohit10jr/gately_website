@@ -6,6 +6,7 @@ import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { Link } from "./link";
 import autoAnimate from "@formkit/auto-animate";
 import SimpleBar from "simplebar-react";
+import "simplebar-react/dist/simplebar.min.css";
 
 const TableContext = createContext<{
   bleed: boolean;
