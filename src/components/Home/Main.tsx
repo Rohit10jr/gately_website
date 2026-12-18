@@ -7,7 +7,7 @@ export const AppLayout: FC = () => {
   return <Main />;
 };
 
-export const Main = () => {
+const Main = () => {
   return (
     <div className="w-full bg-gray-900">
       <main className="lg:pl-72 w-full mt-16 lg:mt-0">

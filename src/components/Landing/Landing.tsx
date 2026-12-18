@@ -43,7 +43,7 @@ const CohortData = {
     comparison: {
       title: "How do we compare?",
       description:
-        'Choosing the right visitor management solution matters, so we’ve made the comparison simple.<br>For more details, <a style=\"text-decoration-line: underline;\" href=\"/faq\">explore our FAQ page</a>.',
+        'Choosing the right visitor management solution matters, so we’ve made the comparison simple.<br>For more details, <a style="text-decoration-line: underline;" href="/faq">explore our FAQ page</a>.',
     },
     cta_title: "Stay informed.",
     cta_description: "We’ll only share updates that truly matter, nothing more.",
