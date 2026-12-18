@@ -42,7 +42,7 @@ const FeatureComparisonTable = () => {
             <TableRow>
               <TableHeader className="text-center">Feature</TableHeader>
               <TableHeader className="text-center">
-                Your Product
+                Gately
               </TableHeader>
               <TableHeader className="text-center">
                 Other Systems
