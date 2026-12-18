@@ -22,7 +22,6 @@
     "@tanstack/react-router": "^1.120.5",
     "@tanstack/router-plugin": "^1.120.11",
     "clsx": "^2.1.1",
-    "flowbite": "^1.6.5",
     "lucide-react": "^1.6.0",
     "motion": "^12.38.0",
     "notistack": "^3.0.2",
