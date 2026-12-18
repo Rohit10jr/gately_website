@@ -31,6 +31,24 @@ Optional: set `$env:NODE_ENV="local"` before `npm run dev` to wrap pages in the
 If `npm run knip` fails with "Array buffer allocation failed" (low memory), run
 it with `KNIP_DISABLE_RAW_TRANSFER=1` set.
 
+To map which components each page uses, run `node docs/scripts/route-map.mjs`.
+It writes the map to `docs/ROUTE_MAP.md`.
+
+## Inspecting components
+
+With the React Developer Tools extension, run `npm run dev`, open the page and
+use the **Components** tab in Chrome DevTools (F12). Production builds minify
+component names, so use the dev server.
+
+- **Find the component behind something on screen:** click the pointer icon at
+  the top-left of the Components tab, then click anything on the page.
+- **Search:** type a name like `Logo` to find every place it's rendered.
+- **Jump to the code:** select a component and click the `<>` (view source) icon.
+- **Hide router clutter:** ⚙ → Components → "Hide components where…", add a name
+  filter such as `Match|Outlet|Transitioner`.
+- **See what re-renders:** ⚙ → General → "Highlight updates when components
+  render", then type in the Contact form and watch which parts flash.
+
 ## Structure
 
 ```
