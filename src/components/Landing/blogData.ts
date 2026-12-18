@@ -1,4 +1,4 @@
-export interface BlogContentBlock {
+interface BlogContentBlock {
   type: "paragraph" | "heading" | "list";
   text?: string;
   items?: string[];
