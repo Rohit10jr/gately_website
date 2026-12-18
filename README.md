@@ -15,9 +15,6 @@ npm install
 npm run dev             # http://localhost:3000
 ```
 
-Optional: set `$env:NODE_ENV="local"` before `npm run dev` to wrap pages in the
-`AppLayout` from `src/components/Home/Main.tsx`.
-
 ## Scripts
 
 | Command           | Description                                       |
