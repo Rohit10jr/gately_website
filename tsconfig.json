@@ -25,9 +25,6 @@
       "@components/*": [
         "./src/components/*"
       ],
-      "@catalyst/*": [
-        "./src/components/Catalyst/*"
-      ],
     },
     /* Linting */
     "strict": true,

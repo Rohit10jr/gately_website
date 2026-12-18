@@ -1,13 +1,11 @@
 import features from "@components/Landing/features.json";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@catalyst/table";
 import { CheckCircleIcon } from "@heroicons/react/24/solid";
+
+const headerCellClassName =
+  "border-b border-b-white/10 border-l border-l-white/5 px-4 py-2 text-center font-medium first:border-l-0 first:pl-6 last:pr-6";
+
+const cellClassName =
+  "border-l border-l-white/5 px-4 py-2.5 text-zinc-400 first:border-l-0 first:pl-6 last:pr-6";
 
 const FeatureComparisonTable = () => {
   const renderEntry = (input: boolean | string | undefined) => {
@@ -30,45 +28,30 @@ const FeatureComparisonTable = () => {
 
   return (
     <div className="flex justify-center">
-      <div className="bg-gray-800 rounded-xl border border-gray-700 overflow-x-scroll sm:overflow-hidden grow">
-        <Table
-          dense
-          bleed
-          grid
-          striped
-          className="ml-0 mr-0 [--gutter:theme(spacing.6)]"
-        >
-          <TableHead>
-            <TableRow>
-              <TableHeader className="text-center">Feature</TableHeader>
-              <TableHeader className="text-center">
-                Gately
-              </TableHeader>
-              <TableHeader className="text-center">
-                Other Systems
-              </TableHeader>
-            </TableRow>
-          </TableHead>
+      <div className="bg-gray-800 rounded-xl border border-gray-700 overflow-x-auto grow">
+        <table className="min-w-full whitespace-nowrap text-left text-sm/6">
+          <thead className="text-gray-400">
+            <tr>
+              <th className={headerCellClassName}>Feature</th>
+              <th className={headerCellClassName}>Gately</th>
+              <th className={headerCellClassName}>Other Systems</th>
+            </tr>
+          </thead>
 
-          <TableBody>
+          <tbody>
             {features.features.map(({ feature, your_product, others }) => (
-              <TableRow key={feature}>
-                <TableCell className="text-zinc-400 text-wrap">
-                  {feature}
-                </TableCell>
-
-                {/* <TableCell className="text-center"> */}
-                <TableCell className="text-zinc-400 text-center">
+              <tr key={feature} className="even:bg-white/[2.5%]">
+                <td className={`${cellClassName} text-wrap`}>{feature}</td>
+                <td className={`${cellClassName} text-center`}>
                   {renderEntry(your_product)}
-                </TableCell>
-
-                <TableCell className="text-zinc-400 text-center">
+                </td>
+                <td className={`${cellClassName} text-center`}>
                   {renderEntry(others)}
-                </TableCell>
-              </TableRow>
+                </td>
+              </tr>
             ))}
-          </TableBody>
-        </Table>
+          </tbody>
+        </table>
       </div>
     </div>
   );
