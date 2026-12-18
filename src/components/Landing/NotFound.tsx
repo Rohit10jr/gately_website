@@ -12,10 +12,10 @@ export default function NotFound() {
         <div className="relative isolate flex flex-1 items-center justify-center px-6 pt-32 pb-24">
           <BackgroundLayout />
           <div className="text-center">
-            <p className="text-sm font-semibold uppercase tracking-widest text-emerald-400">
+            <p className="text-7xl font-bold tracking-tight text-emerald-400 sm:text-9xl">
               404
             </p>
-            <h1 className="mt-4 text-4xl font-bold tracking-tight text-white sm:text-6xl">
+            <h1 className="mt-4 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
               Page not found
             </h1>
             <p className="mt-6 text-lg leading-8 text-gray-300">
