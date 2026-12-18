@@ -36,8 +36,7 @@ export default function Terms() {
               gately provides a privacy-first visitor management system that
               enables organisations to manage visitor check-ins, pre-registration,
               host notifications, access logs, and related front-desk workflows.
-              The Services are designed to be deployed locally or self-hosted on
-              your own infrastructure.
+              The Services are provided as a hosted, cloud-based platform.
               <br />
               <br />
 
@@ -82,12 +81,6 @@ export default function Terms() {
               extent gately processes visitor personal data on your behalf, we
               act as a data processor and will handle such data only in
               accordance with your instructions and applicable law.
-              <br />
-              <br />
-              <strong className="font-bold">Self-Hosted Deployments:</strong>{" "}
-              For self-hosted installations, visitor data resides entirely on
-              your own infrastructure. gately does not have access to, or store,
-              visitor personal data collected through self-hosted deployments.
               <br />
               <br />
               <strong className="font-bold">Visitor Consent:</strong> You are
