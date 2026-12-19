@@ -21,21 +21,35 @@ npm run dev             # http://localhost:3000
 
 ## Scripts
 
-| Command                | Description                                             |
-| ---------------------- | ------------------------------------------------------- |
-| `npm run dev`          | Start the dev server                                    |
-| `npm run build`        | Type-check and build to `dist`                          |
-| `npm run preview`      | Preview the production build                            |
-| `npm run lint`         | Check code with ESLint                                  |
-| `npm run knip`         | Find unused files, exports and dependencies             |
-| `npm run format`       | Format all files with Prettier (sorts Tailwind classes) |
-| `npm run format:check` | Report files that aren't formatted                      |
+| Command                   | Description                                             |
+| ------------------------- | ------------------------------------------------------- |
+| `npm run dev`             | Start the dev server                                    |
+| `npm run build`           | Type-check and build to `dist`                          |
+| `npm run preview`         | Preview the production build                            |
+| `npm run lint`            | Check code with ESLint                                  |
+| `npm run knip`            | Find unused files, exports and dependencies             |
+| `npm run format`          | Format all files with Prettier (sorts Tailwind classes) |
+| `npm run format:check`    | Report files that aren't formatted                      |
+| `npm run storybook`       | Start Storybook on http://localhost:6006                |
+| `npm run build-storybook` | Build a static Storybook to `storybook-static`          |
 
 If `npm run knip` fails with "Array buffer allocation failed" (low memory), run
 it with `KNIP_DISABLE_RAW_TRANSFER=1` set.
 
 To map which components each page uses, run `node docs/scripts/route-map.mjs`.
 It writes the map to `docs/ROUTE_MAP.md`.
+
+## Storybook
+
+Storybook shows components on their own, outside the site's pages:
+
+```powershell
+npm run storybook       # http://localhost:6006
+```
+
+Switch between the light and dark theme with the paintbrush button in the
+toolbar (dark by default). Stories live next to their component as
+`*.stories.tsx`; the setup is in `.storybook/`.
 
 ## Inspecting components
 
@@ -60,6 +74,7 @@ src/
   components/   Landing pages, layouts and shared UI
   assets/       Images and SVGs
 public/         Files served as-is (favicon)
+.storybook/     Storybook config (stories sit next to their components)
 docs/           Codebase walkthrough (EXPLANATIONS.md), page → component map (ROUTE_MAP.md)
 ```
 

@@ -63,7 +63,7 @@ Every file has been walked through, in this order: root configs → build output
 - **moduleResolution `bundler`**: modern setting; the old `Node` setting couldn't resolve package `exports` like `@tanstack/router-plugin/vite`.
 - **Autoprefixer**: adds `-webkit-` etc. prefixes for target browsers (default browserslist).
 - **ESLint vs TypeScript**: TS checks types; ESLint checks bug-prone patterns/style.
-- **Storybook**: catalogue to view components in isolation (`*.stories.tsx`, port 6006). Not set up yet; the old v8 packages were removed in the Vite 8 upgrade.
+- **Storybook**: catalogue to view components in isolation (`*.stories.tsx`, port 6006). Storybook 11, see "Storybook" below.
 - **Lint options**: (1) in the build: blocks deploys; (2) GitHub Actions CI: recommended; (3) pre-commit hook (husky): fastest, skippable.
 
 ## Windows gotcha: `D:\` vs `d:\` (drive-letter case)
@@ -78,7 +78,7 @@ Windows treats `D:\02_Personal\…` and `d:\02_Personal\…` as the same folder,
 Rule of thumb: if a tool behaves oddly, check whether the path starts `d:` or `D:` (e.g. open the terminal with `cd D:\02_Personal\…`). Vercel (Linux) is never affected.
 
 ## Packages and tools (one-liners)
-Checked against `package.json` after the Vite 8 / ESLint 10 upgrade: 11 dependencies, 19 devDependencies. Every installed package appears below exactly once.
+Checked against `package.json` after the Vite 8 / ESLint 10 upgrade and the Storybook setup: 11 dependencies, 24 devDependencies. Every installed package appears below exactly once.
 
 **App code (bundled into the site)**
 | Package | What it is / where used |
@@ -122,6 +122,15 @@ Checked against `package.json` after the Vite 8 / ESLint 10 upgrade: 11 dependen
 | `knip` | Finds unused files/exports/dependencies (`npm run knip`, config `knip.json`; low memory: `KNIP_DISABLE_RAW_TRANSFER=1`) |
 | `prettier` | Code formatter (`npm run format` / `format:check`, config `.prettierrc`) |
 | `prettier-plugin-tailwindcss` | Prettier plugin that sorts Tailwind class names into a standard order |
+| `eslint-plugin-storybook` | Storybook's lint rules for `*.stories.tsx` and `.storybook/main.ts` |
+
+**Storybook (component catalogue, never in the site build)**
+| Package | What it is |
+|---|---|
+| `storybook` | Storybook itself: the `storybook dev` / `build` commands, the UI, and `storybook/test` for play functions |
+| `@storybook/react-vite` | Framework: renders React stories and builds them with the project's own Vite config |
+| `@storybook/addon-themes` | Toolbar light/dark switch; puts the `dark` class on `<html>` (replaces `storybook-tailwind-dark-mode`) |
+| `@storybook/addon-docs` | Docs page per component (`tags: ["autodocs"]`) |
 
 **Services, hosting and developer tools (not npm packages)**
 | Name | What it is |
@@ -154,7 +163,7 @@ Checked against `package.json` after the Vite 8 / ESLint 10 upgrade: 11 dependen
 | `notistack` | Toast provider, never used | PR #2 |
 | Catalyst (copied-in Tailwind UI kit) + `clsx`, `@formkit/auto-animate`, `simplebar-react` | Only used by the comparison table | PR #5 |
 | ui-avatars.com | External service for the blog author avatar; replaced by a local "GT" badge | PR #7 |
-| Storybook 8 packages (9) + `storybook-tailwind-dark-mode` | Only accept Vite ≤ 6; blocked the Vite 8 upgrade. Storybook to be set up fresh | Vite 8 PR |
+| Storybook 8 packages (9) + `storybook-tailwind-dark-mode` | Only accept Vite ≤ 6; blocked the Vite 8 upgrade. Set up fresh on Storybook 11 (see "Storybook") | Vite 8 PR |
 | `vite-tsconfig-paths` | Vite 8 reads tsconfig aliases itself (`resolve.tsconfigPaths: true`); works from `d:\` too | Vite 8 PR |
 | `@rollup/rollup-linux-x64-gnu` | Linux Rollup binary for Vercel; Vite 8 uses Rolldown | Vite 8 PR |
 | `@typescript-eslint/parser` + `eslint-plugin`, `.eslintrc.cjs` | Replaced by `typescript-eslint` + `eslint.config.js` (ESLint 10) | Vite 8 PR |
@@ -469,6 +478,24 @@ SVG pattern ids come from `useId()` (colons stripped), so instances no longer ne
 - Checked identical with the same fingerprint script: `/pricing` and `/faq`, dark and light, 1400px and 390px, initially and after opening/closing items and switching tabs (36 states), apart from the generated ids.
 - Neither page had `prefers-reduced-motion` handling before, and none was added.
 
+## Storybook
+Storybook 11 (`npm run storybook`, port 6006; `npm run build-storybook` → `storybook-static/`, gitignored). Set up by hand rather than with `npm create storybook`, which adds example stories and an onboarding addon.
+
+| File | What it does |
+|---|---|
+| `.storybook/main.ts` | Framework `@storybook/react-vite`, stories `src/**/*.stories.@(ts\|tsx)`, addons docs + themes. Reuses `vite.config.ts` (aliases, React plugin) but drops the TanStack Router plugin in `viteFinal`, so Storybook never rewrites `routeTree.gen.ts`. Backgrounds tool off (`index.css` paints the theme background); telemetry off |
+| `.storybook/preview.tsx` | Imports `src/index.css`, adds the router and theme decorators, `layout: "fullscreen"` |
+| `.storybook/StoryRouter.tsx` | The in-memory router the router decorator wraps each story in |
+| `.storybook/preview.css` | Paints each story frame on Docs pages with the theme background (the Docs page itself stays white) |
+| `.storybook/storybook.lock` | Written by the Storybook CLI (first version that ran here); committed as it asks, never edited |
+
+- **Theme decorator:** `withThemeByClassName` from `@storybook/addon-themes` puts `dark` (or nothing, for light) on `<html>`, exactly what the site's `index.html` script and `ThemeToggle` do. Toolbar paintbrush button; dark by default. Clicking a story's own `ThemeToggle` also flips the class, but the toolbar doesn't follow it. The addon sets the class in an effect that runs only once Storybook reports the story rendered, which came ~3 s late for `Pricing/Yearly` and `TestimonialSection` (light flash in dark mode), so a tiny decorator also sets it before the story renders.
+- **Router decorator:** `<Link>` and `useLocation` (Header) need a TanStack router. Each story renders as the root route of a small router with `createMemoryHistory`, so links get real `href`s; clicking one goes nowhere visible. The router is created once per story and receives the story through React context: the first version built a new router on every render, and after a theme switch that new router never loaded, leaving the canvas empty.
+- **Props tables** on Docs pages come from Storybook 11's built-in docgen; no `react-docgen` package needed.
+- **Stories** live next to their component (`Logo.stories.tsx` beside `Logo.tsx`), CSF3 with `Meta` / `StoryObj`. Groups: Layouts (Logo, ThemeToggle, DecorativeBackground, Accordion, Header, Footer, SiteLayout), Sections (EmailSignupForm, TestimonialSection, FeatureComparisonTable), Pages (NotFound, Pricing, FAQPage). `EmailSignupForm/Submitted` and `Pricing/Yearly` use play functions (`storybook/test`) to show the state after a click.
+- Not given stories: Landing, About, Blog, BlogPost, Contact, GetStarted, Privacy, Terms (whole pages, easier to view in `npm run dev`), and the small home sections (LogoCarousel, WorkflowSection, InstallSection).
+- The site build never includes stories: Vite only bundles what `main.tsx` imports (checked: no story text in `dist/`). Tailwind does scan them (`content` covers `src`), so a few story-only classes such as `h-[600px]` land in the site CSS; harmless. `tsc` checks stories and `.storybook/` (both in `tsconfig.json`'s `include`), ESLint lints them with `eslint-plugin-storybook`, knip's Storybook plugin reads `main.ts`.
+
 ## Page → component map
 - Static map: `node docs/scripts/route-map.mjs` → `docs/ROUTE_MAP.md` (follows imports from each route file). Re-run after adding or moving components.
 - Header/Footer for the `_landing` pages now hang off `_landing (pathless layout)` → `SiteLayout` in the map, not off each page; `/` and the 404 page still list them under their own tree.
@@ -486,7 +513,7 @@ SVG pattern ids come from `useId()` (colons stripped), so instances no longer ne
 - Whole site ≈ 0.9 MB (was 2.2 MB); the four large PNGs became WebP (1,278 KB → 165 KB).
 
 ## node_modules/
-- All installed packages (30 direct, several hundred in total). Gitignored; rebuild with `npm install` / `npm ci`.
+- All installed packages (35 direct, several hundred in total). Gitignored; rebuild with `npm install` / `npm ci`.
 - Plain folders (`react/`): one package each; hoisted to the top level so shared deps install once.
 - `@scope/` folders (`@tanstack/react-router`): organisation namespace; each package is still independent.
 - Platform binaries: only Windows versions locally (`@esbuild/win32-x64`, Rolldown's Windows binding); Vercel's Linux build installs the Linux ones.
@@ -528,7 +555,6 @@ SVG pattern ids come from `useId()` (colons stripped), so instances no longer ne
 - **Contrast (light):** all page text passes WCAG AA except white text on the emerald buttons, which is the same in dark mode and older than this change: emerald-600 buttons 3.8:1, emerald-500 ("Most Popular", "Contact Support", the GT avatar) 2.5:1.
 
 ## Possible improvements
-- Storybook setup (`npm create storybook@latest`, current version).
 - Real Open Graph card image in `public/`, then re-add the image meta tags.
 - Button contrast: white on emerald-600 is 3.8:1 and on emerald-500 2.5:1 (both themes); emerald-700 buttons would pass AA.
 - Blog: discriminated union for content blocks; derive the display date from `datetime`.
