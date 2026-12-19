@@ -157,7 +157,7 @@ export default function Pricing() {
     <>
       <Header />
 
-      <div className="bg-gray-900 border-r border-white/5 min-h-screen flex flex-col justify-between">
+      <div className="bg-gray-900 min-h-screen flex flex-col justify-between">
         <div className="relative isolate pt-12 overflow-hidden">
 
           {/* Background decoration */}

@@ -6,7 +6,7 @@ export default function Privacy() {
     <>
       <Header />
 
-      <div className="bg-gray-900 border-r border-white/5 h-full flex flex-col justify-between">
+      <div className="bg-gray-900 h-full flex flex-col justify-between">
         <div className="relative isolate pt-12">
           <div className="py-24 sm:py-32">
             <div className="mx-auto max-w-7xl px-6 lg:px-8 text-white text-md lg:text-xl font-light">

@@ -23,7 +23,7 @@ export default function BlogPost({ slug }: Props) {
     return (
       <>
         <Header />
-        <div className="bg-gray-900 min-h-screen overflow-hidden flex flex-col justify-between border-r border-white/5">
+        <div className="bg-gray-900 min-h-screen overflow-hidden flex flex-col justify-between">
           <div className="relative isolate flex flex-1 items-center justify-center px-6 pt-32 pb-24">
             <BackgroundLayout />
             <div className="text-center">
@@ -60,7 +60,7 @@ export default function BlogPost({ slug }: Props) {
     <>
       <Header />
 
-      <div className="bg-gray-900 border-r border-white/5 min-h-screen flex flex-col justify-between">
+      <div className="bg-gray-900 min-h-screen flex flex-col justify-between">
         <div className="relative isolate pt-12">
           <div className="py-16 sm:py-24">
             <div className="mx-auto max-w-3xl px-6 lg:px-8">

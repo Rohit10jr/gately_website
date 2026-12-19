@@ -8,7 +8,7 @@ export default function NotFound() {
   return (
     <>
       <Header />
-      <div className="bg-gray-900 min-h-screen overflow-hidden flex flex-col justify-between border-r border-white/5">
+      <div className="bg-gray-900 min-h-screen overflow-hidden flex flex-col justify-between">
         <div className="relative isolate flex flex-1 items-center justify-center px-6 pt-32 pb-24">
           <BackgroundLayout />
           <div className="text-center">

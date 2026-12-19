@@ -181,7 +181,7 @@ const FAQPage = () => {
     <>
       <Header />
 
-      <div className="bg-gray-900 border-r border-white/5 min-h-screen flex flex-col justify-between">
+      <div className="bg-gray-900 min-h-screen flex flex-col justify-between">
         <div className="pt-40 lg:-mt-20">
           <div className="mx-auto max-w-6xl px-6 lg:px-8">
             {/* Heading */}

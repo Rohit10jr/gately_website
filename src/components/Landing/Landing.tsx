@@ -26,7 +26,7 @@ export const Landing = () => {
     <>
       <Header />
 
-      <div className="bg-gray-900 overflow-hidden border-r border-white/5">
+      <div className="bg-gray-900 overflow-hidden">
         <div className="relative isolate pt-12">
           <BackgroundLayout />
           <div className="pt-24 sm:pt-20 lg:pt-24">

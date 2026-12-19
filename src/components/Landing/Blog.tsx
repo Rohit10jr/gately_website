@@ -9,7 +9,7 @@ export default function Blog() {
     <>
       <Header />
 
-      <div className="bg-gray-900 overflow-hidden border-r border-white/5 flex flex-col min-h-screen">
+      <div className="bg-gray-900 overflow-hidden flex flex-col min-h-screen">
         <div className="relative isolate pt-12 flex-1">
           <BackgroundLayout />
 
