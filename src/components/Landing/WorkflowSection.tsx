@@ -1,4 +1,4 @@
-import workflowImage from "@/assets/images/gately_workflow.png";
+import workflowImage from "@/assets/images/gately_workflow.webp";
 import {
   QrCodeIcon,
   ClipboardDocumentListIcon,

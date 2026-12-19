@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { DecorativeBackground } from "@components/Layouts/DecorativeBackground";
 
-import headline_image from "@/assets/images/gately_overview5.png";
-import kiosk_image from "@/assets/images/kiosk.png";
-import data_security_image from "@/assets/images/gately2.png";
+import headline_image from "@/assets/images/gately_overview5.webp";
+import kiosk_image from "@/assets/images/kiosk.webp";
+import data_security_image from "@/assets/images/gately2.webp";
 
 import { EmailSignupForm } from "@/components/Landing/EmailSignupForm";
 import FeatureComparisonTable from "./FeatureComparisonTable";

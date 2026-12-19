@@ -283,7 +283,7 @@ Parents: `rootRouteImport` = `__root.tsx` (top, Outlet + NotFound); `LandingRout
 ### ImageWithFallback
 - `<img>` that swaps to a grey placeholder (inline base64 SVG data URI) if loading fails: `onError` → `setDidError(true)` → re-render (event → state → re-render).
 - Props typed `React.ImgHTMLAttributes<HTMLImageElement>` = every valid `<img>` attribute; the generic types event handlers' element. `...rest` passes the remaining props through.
-- Only used on `/signup` for the bundled `kiosk.png`. Standard Figma Make helper.
+- Only used on `/signup` for the bundled `kiosk.webp`. Standard Figma Make helper.
 
 ### Header
 - Fixed blurred bar (`fixed top-0 z-50 backdrop-blur-sm`); desktop nav at `lg`+, mobile bar + hamburger below.
@@ -328,7 +328,7 @@ Order: Header → hero (`BackgroundLayout`, h1, 2 badges, dashboard screenshot) 
 - Pause on hover (as found): `onMouseEnter/Leave` set `e.currentTarget.style.animationPlayState` = `"paused"/"running"` (CSS `animation-play-state`). The browser freezes and resumes from the same point; JS only flips the switch. CSS-only equivalent: `hover:[animation-play-state:paused]`.
 
 ### WorkflowSection
-- `steps` array → `<h2>` + lazy-loaded illustration (`gately_workflow.png`, 728 KB, largest asset) + 6 cards (`grid-cols-2 sm:3 lg:6`) with a number badge on the border and `<h3>` titles.
+- `steps` array → `<h2>` + lazy-loaded illustration (`gately_workflow.webp`, 68 KB; was a 728 KB PNG) + 6 cards (`grid-cols-2 sm:3 lg:6`) with a number badge on the border and `<h3>` titles.
 - `<step.icon />`: JSX treats a dotted name as a component, so no `const Icon = step.icon` is needed.
 
 ### FeatureComparisonTable + features.json
@@ -387,6 +387,12 @@ Order: Header → hero (`BackgroundLayout`, h1, 2 badges, dashboard screenshot) 
 - State: `isLogin`, `password`, `showPassword`; strength = length/8 %. motion: `initial → animate` entrances, `AnimatePresence mode="wait"` + `key` for signup ↔ login exit/enter, `whileInView` once, infinite float `y: [0, -6, 0]`.
 - **Tailwind dynamic-class trap:** the "Weak" label was never red because its class was built at runtime (`replace('bg-', 'text-')`) and Tailwind only generates classes written out in full.
 - As found: shadcn tokens (`text-muted-foreground`, `border-border`) that don't exist in this config; dead `href="#"` links; no way back to the site; labels not linked; no reduced motion.
+- **Restyle (feat/signup-restyle):** site colour tokens and the emerald accent instead of the fixed violet/grey colours, so it follows light and dark like the other pages. Still standalone (no site Header/Footer): its own top bar with `Logo` linking home and `ThemeToggle`; `DecorativeBackground grid="fine"` plus a static emerald glow (not the animated blob, whose CSS animation ignores reduced motion). Inputs, labels and the card copy Contact (`rounded-lg`, `border-overlay/10`, `bg-surface/70` card); focus rings emerald-600 (light) / emerald-400 (dark).
+- **Layout:** one grid. Desktop: intro top left, features + brands bottom left, form card spanning both rows on the right. Mobile: intro, then the form, then features, so the form is no longer ~1000px down.
+- **Contrast:** primary button `bg-accent` with white text (emerald-700, 5.5:1) in light and gray-900 text on emerald-400 (9.2:1) in dark; small print uses `muted-foreground` (dark `subtle-foreground`, gray-500, is 3.2–3.7:1 here); strength labels red/amber/emerald-700 in light, -400 in dark. A script checked every visible text element in both themes, in signup, login and all three strength states: lowest 5.25:1 (light), 6.16:1 (dark).
+- **Animations (`motion`):** header fades down; intro lines and feature cards rise in with a stagger (`variants` + `staggerChildren`); the card rises in after the intro. Signup ↔ login: the content slides out/in sideways (`AnimatePresence mode="wait"`) while `AutoHeight` (a `ResizeObserver` + animated `height`) resizes the card smoothly instead of jumping. Buttons lift on hover and shrink slightly on press; the eye icon cross-fades; the strength bar animates its width and colour. The kiosk rises into view once, then floats slowly.
+- **Reduced motion:** `<MotionConfig reducedMotion="user">` turns off transform animations (slides, rises, the float, hover/press) and keeps opacity fades; `AutoHeight` reads `useReducedMotion()` and resizes instantly.
+- Form behaviour unchanged: submit only calls `preventDefault()`, nothing is stored or sent; SSO buttons do nothing; "Forgot password?" still `#`.
 
 ### Privacy / Terms
 - Plain text. As found: two `<h1>` each ("Effective Date"); spacing via many `<br />`; brand written "gately"; Privacy kept DataLine's "Error Reporting / crash reporting" paragraph.
@@ -495,16 +501,16 @@ Storybook 11 (`npm run storybook`, port 6006; `npm run build-storybook` → `sto
 - Header/Footer for the `_landing` pages now hang off `_landing (pathless layout)` → `SiteLayout` in the map, not off each page; `/` and the 404 page still list them under their own tree.
 - `Accordion` (Layouts) appears under both `/pricing` and `/faq`.
 - Live tree: React DevTools → Components tab on the dev server (pointer to pick, search, `<>` view source, ⚙ filters to hide router internals, highlight updates).
-- The Network tab is no use for this: `autoCodeSplitting: false` loads every page's components on every page.
+- With `autoCodeSplitting: true`, the Network tab also shows it: each page's code arrives as its own chunk (`about-<hash>.js`, …) the first time you visit it.
 
 ## dist/ (build output)
 - Gitignored, regenerated by `npm run build`; this is what Vercel serves.
 - `index.html` with the script tag replaced by the built JS/CSS links.
-- `assets/index-<hash>.js` (~608 KB, ~191 KB gzipped): the whole app + imported packages.
-- `assets/index-<hash>.css` (~62 KB, ~11 KB gzipped): all CSS.
+- `assets/index-<hash>.js` (~302 KB, ~98 KB gzipped): React, the router, the Header/Footer and the home page; every other page is its own chunk (`signup-<hash>.js` is the largest, 141 KB, mostly `motion`), loaded on first visit. Before code splitting this one file was ~608 KB.
+- `assets/index-<hash>.css` (~49 KB, ~10 KB gzipped): Tailwind + shared CSS; `contact-<hash>.css` (phone input styles) loads only with /contact.
 - Images get hashed names; tiny ones are inlined into the JS. `public/` files are copied as is.
 - Hash in the filename = content fingerprint → cache forever; a new deploy gets new names.
-- Whole site ≈ 2.2 MB; largest file `gately_workflow.png` (728 KB).
+- Whole site ≈ 0.9 MB (was 2.2 MB); the four large PNGs became WebP (1,278 KB → 165 KB).
 
 ## node_modules/
 - All installed packages (35 direct, several hundred in total). Gitignored; rebuild with `npm install` / `npm ci`.
@@ -545,14 +551,11 @@ Storybook 11 (`npm run storybook`, port 6006; `npm run build-storybook` → `sto
 - **Switching:** `darkMode: "class"`; a classic (non-module) inline script at the top of `index.html`'s `<head>` sets `class="dark"` from `localStorage.theme`, else from `prefers-color-scheme`, before first paint. `ThemeToggle` (Layouts) is a sun/moon button in the desktop nav and a labelled row in the mobile menu; it saves the choice to `localStorage.theme`. All toggles share one state (`useSyncExternalStore`), and until the visitor picks a theme the page follows the device setting when it changes. `bg-gray-900` was removed from `<html>`/`<body>`; `index.css` sets their background from the `background` token.
 - **Images:** unchanged. Dashboard screenshots keep their ring + shadow frame (`ring-overlay/10`, `shadow-xl`/`2xl`). Logo strip `brightness-0 dark:invert`. Grid lines `gray-900/[0.07]` (fine) and `gray-900/5` (coarse), squares `gray-200/30`, blob opacity 10 (15 on About) in light.
 - **Contact.css:** the phone input reads `--phone-*` variables, light values on `.gately-phone-wrapper`, dark on `.dark .gately-phone-wrapper` (the old colours).
-- **`/signup`** uses its own fixed colours and no tokens, so it looks the same in both themes (fingerprint-checked in light and dark).
+- **`/signup`** uses the tokens too since feat/signup-restyle (see GetStarted (/signup)), with its own `ThemeToggle` in its top bar.
 - **Contrast (light):** all page text passes WCAG AA except white text on the emerald buttons, which is the same in dark mode and older than this change: emerald-600 buttons 3.8:1, emerald-500 ("Most Popular", "Contact Support", the GT avatar) 2.5:1.
 
 ## Possible improvements
-- Restyle the signup page (`/signup`) to match the rest of the site.
 - Real Open Graph card image in `public/`, then re-add the image meta tags.
 - Button contrast: white on emerald-600 is 3.8:1 and on emerald-500 2.5:1 (both themes); emerald-700 buttons would pass AA.
-- WebP for `gately_workflow.png` (728 KB) and `kiosk.png` (376 KB).
-- Route code splitting (`autoCodeSplitting: true`) to shrink the bundle; check every page's styles still load.
 - Blog: discriminated union for content blocks; derive the display date from `datetime`.
 - Contact: self-host the flag images.
