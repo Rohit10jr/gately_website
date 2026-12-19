@@ -74,6 +74,7 @@ routes/_landing/contact.tsx
 ```
 routes/_landing/faq.tsx
 └─ components/Landing/FAQPage.tsx
+   └─ components/Layouts/Accordion.tsx
 ```
 
 ### `/pricing`
@@ -81,6 +82,7 @@ routes/_landing/faq.tsx
 ```
 routes/_landing/pricing.tsx
 └─ components/Landing/Pricing.tsx
+   └─ components/Layouts/Accordion.tsx
 ```
 
 ### `/privacy`
@@ -138,6 +140,7 @@ routes/signup.tsx
 | `components/Landing/Footer.tsx` | __root (wraps every page; imports the 404 page), _landing (pathless layout, no URL), / |
 | `components/Layouts/Header.tsx` | __root (wraps every page; imports the 404 page), _landing (pathless layout, no URL), / |
 | `components/Landing/blogData.ts` | /blog/$slug, /blog |
+| `components/Layouts/Accordion.tsx` | /faq, /pricing |
 | `components/Layouts/SiteLayout.tsx` | __root (wraps every page; imports the 404 page), _landing (pathless layout, no URL) |
 | `components/Landing/About.tsx` | /about |
 | `components/Landing/Blog.tsx` | /blog |

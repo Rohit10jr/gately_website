@@ -274,7 +274,7 @@ Parents: `rootRouteImport` = `__root.tsx` (top, Outlet + NotFound); `LandingRout
 ### ImageWithFallback
 - `<img>` that swaps to a grey placeholder (inline base64 SVG data URI) if loading fails: `onError` → `setDidError(true)` → re-render (event → state → re-render).
 - Props typed `React.ImgHTMLAttributes<HTMLImageElement>` = every valid `<img>` attribute; the generic types event handlers' element. `...rest` passes the remaining props through.
-- Only used on `/signup` for the bundled `kiosk.png`. Standard Figma Make helper.
+- Only used on `/signup` for the bundled `kiosk.webp`. Standard Figma Make helper.
 
 ### Header
 - Fixed blurred bar (`fixed top-0 z-50 backdrop-blur-sm`); desktop nav at `lg`+, mobile bar + hamburger below.
@@ -319,7 +319,7 @@ Order: Header → hero (`BackgroundLayout`, h1, 2 badges, dashboard screenshot) 
 - Pause on hover (as found): `onMouseEnter/Leave` set `e.currentTarget.style.animationPlayState` = `"paused"/"running"` (CSS `animation-play-state`). The browser freezes and resumes from the same point; JS only flips the switch. CSS-only equivalent: `hover:[animation-play-state:paused]`.
 
 ### WorkflowSection
-- `steps` array → `<h2>` + lazy-loaded illustration (`gately_workflow.png`, 728 KB, largest asset) + 6 cards (`grid-cols-2 sm:3 lg:6`) with a number badge on the border and `<h3>` titles.
+- `steps` array → `<h2>` + lazy-loaded illustration (`gately_workflow.webp`, 68 KB; was a 728 KB PNG) + 6 cards (`grid-cols-2 sm:3 lg:6`) with a number badge on the border and `<h3>` titles.
 - `<step.icon />`: JSX treats a dotted name as a component, so no `const Icon = step.icon` is needed.
 
 ### FeatureComparisonTable + features.json
@@ -353,7 +353,7 @@ Order: Header → hero (`BackgroundLayout`, h1, 2 badges, dashboard screenshot) 
 
 ### Pricing
 - Data: `plans` (Basic $29 / Premium $79 / Enterprise custom), `tableFeatures`, `faqs`. One state `yearly` drives every card's price + "Billed $X / year" (`{a && b && <p/>}`).
-- `CellValue`: `=== true` → ✓, `=== false` → −, else the string (TS narrows the last case to `string`). `FaqItem`: its own `open` state per item.
+- `CellValue`: `=== true` → ✓, `=== false` → −, else the string (TS narrows the last case to `string`). `FaqItem` (as found): its own `open` state per item. Now the shared `Accordion` (see "Shared accordion" below).
 - `plan.yearlyPrice!` = non-null assertion.
 - As found: self-hosting FAQ answer; trial wording differing from other pages; `<a>` CTAs; no `aria-pressed` / `aria-expanded`; table labels not `<th scope="row">`.
 
@@ -364,8 +364,8 @@ Order: Header → hero (`BackgroundLayout`, h1, 2 badges, dashboard screenshot) 
 
 ### FAQPage
 - `interface FAQ` / `FAQSection` describe object shapes (types only); `faqSections: FAQSection[]` makes tsc check all entries.
-- `activeSection` (tab) + `openItems: Record<string, number | null>` = one open question per category, remembered per tab; initial `{ [faqSections[0].id]: 0 }` (computed key) opens the first question. `toggleFAQ`: `{ ...prev, [sectionId]: same ? null : index }`.
-- Smooth open/close: `grid-rows-[0fr] ↔ [1fr]` + an `overflow-hidden` child (animates to the natural height, which `height: auto` can't).
+- `activeSection` (tab) + `openItems` = one open question per category, remembered per tab; the initial value uses a computed key (`{ [faqSections[0].id]: … }`) to open the first question. As found: `Record<string, number | null>` and a `toggleFAQ` doing `{ ...prev, [sectionId]: same ? null : index }`; now `Record<string, number[]>` passed to the shared `Accordion` as `open` / `onOpenChange`.
+- Smooth open/close: `grid-rows-[0fr] ↔ [1fr]` + an `overflow-hidden` child (animates to the natural height, which `height: auto` can't). Now inside `Accordion`'s `"plain"` variant.
 - As found: content contradicting Pricing (Basic "free", trial, self-hosting, plan-change timing); no tab/accordion ARIA.
 
 ### Blog / BlogPost / blogData
@@ -406,7 +406,7 @@ Order: Header → hero (`BackgroundLayout`, h1, 2 badges, dashboard screenshot) 
 | **Type annotation** `name: Type` | *Applies* a type to one variable, parameter or return value. Not a definition, just a label. | `const faqSections: FAQSection[] = […]` (FAQPage) · `(props: React.ImgHTMLAttributes<HTMLImageElement>)` (ImageWithFallback) · `(input: boolean \| string)` (renderEntry) | You want TS to check a value against a known type instead of guessing from it |
 | **`interface`** | *Defines* a named object shape. Can be extended (`extends`) and re-opened/merged. | `interface FAQ { question: string; answer: string }` · `interface BlogPost {…}` · router's `interface Register` (declaration merging, App.tsx) | Describing object shapes, especially ones others may extend |
 | **`type`** alias | *Defines* a name for any type: object shapes **and** unions, primitives, tuples, functions. Can't be re-opened. | `type NavigationItem = { name: string; href: string }` (Header) · `"paragraph" \| "heading" \| "list"` (blog block type) | Unions, combinations, or when you don't need merging. For plain object shapes, `type` and `interface` are interchangeable. |
-| **`Record<K, V>`** | A built-in *generic type*: "an object whose keys are `K` and values are `V`", for objects used as lookup tables/dictionaries with keys not known up front. | `useState<Record<string, number \| null>>` (FAQPage: category id → open index) | Map-like objects with arbitrary keys of one type. For a fixed set of named fields, use an interface/type instead. |
+| **`Record<K, V>`** | A built-in *generic type*: "an object whose keys are `K` and values are `V`", for objects used as lookup tables/dictionaries with keys not known up front. | `useState<Record<string, number[]>>` (FAQPage: category id → open indexes) | Map-like objects with arbitrary keys of one type. For a fixed set of named fields, use an interface/type instead. |
 
 How they combine: an `interface`/`type` *defines* a shape → an *annotation* applies it (`const x: FAQ = …`) → `Record` builds a dictionary of shapes (`Record<string, FAQ>`).
 
@@ -454,20 +454,36 @@ SVG pattern ids come from `useId()` (colons stripped), so instances no longer ne
 
 **How "identical" was checked:** a script recorded every leaf element's position, size and computed colours (text, background, border, stroke, fill, mask, filter, opacity) on every page at 1400px and 390px, with animations paused, before and after each step. Tasks 1 and 2 matched exactly, apart from the generated pattern ids and two lazy images that hadn't loaded in the first home-page run. Dark mode after the light-mode change matched too, apart from the new toggle in the desktop Header.
 
+### Shared accordion (Pricing + FAQ)
+`components/Layouts/Accordion.tsx` replaced Pricing's `FaqItem` and FAQPage's inline list. Each question is a `<button>` with `aria-expanded` and `aria-controls`; its answer is a `role="region"` with `aria-labelledby` pointing back at the button; ids come from `useId()`. Native buttons give Tab / Enter / Space for free.
+
+| Prop | Values | Pricing | FAQ page |
+|---|---|---|---|
+| `items` | `{ question, answer }[]` | `faqs` | the active tab's `faqs` |
+| `variant` | `"card"`: rounded bordered box, small text, answer appears at once (closed answers get `hidden`) · `"plain"`: divided list, large questions, answer slides open (grid-rows animation, `aria-hidden` when closed) | `"card"` | `"plain"` |
+| `multiple` | several answers open at once; default: opening one closes the other | yes | no |
+| `open` + `onOpenChange` | open indexes kept by the caller; leave both out and the list keeps its own state, all closed at first | — | per-tab memory, first question open |
+
+- Uncontrolled toggling uses an updater (`setOwnOpen(prev => …)`), so two clicks before a re-render both count (the first version read `open` from the render and lost one of them).
+- Items keep index keys: when the FAQ tab changes, the same elements get new text, so an open answer slides shut instead of vanishing (as before).
+- Checked identical with the same fingerprint script: `/pricing` and `/faq`, dark and light, 1400px and 390px, initially and after opening/closing items and switching tabs (36 states), apart from the generated ids.
+- Neither page had `prefers-reduced-motion` handling before, and none was added.
+
 ## Page → component map
 - Static map: `node docs/scripts/route-map.mjs` → `docs/ROUTE_MAP.md` (follows imports from each route file). Re-run after adding or moving components.
 - Header/Footer for the `_landing` pages now hang off `_landing (pathless layout)` → `SiteLayout` in the map, not off each page; `/` and the 404 page still list them under their own tree.
+- `Accordion` (Layouts) appears under both `/pricing` and `/faq`.
 - Live tree: React DevTools → Components tab on the dev server (pointer to pick, search, `<>` view source, ⚙ filters to hide router internals, highlight updates).
-- The Network tab is no use for this: `autoCodeSplitting: false` loads every page's components on every page.
+- With `autoCodeSplitting: true`, the Network tab also shows it: each page's code arrives as its own chunk (`about-<hash>.js`, …) the first time you visit it.
 
 ## dist/ (build output)
 - Gitignored, regenerated by `npm run build`; this is what Vercel serves.
 - `index.html` with the script tag replaced by the built JS/CSS links.
-- `assets/index-<hash>.js` (~608 KB, ~191 KB gzipped): the whole app + imported packages.
-- `assets/index-<hash>.css` (~62 KB, ~11 KB gzipped): all CSS.
+- `assets/index-<hash>.js` (~302 KB, ~98 KB gzipped): React, the router, the Header/Footer and the home page; every other page is its own chunk (`signup-<hash>.js` is the largest, 141 KB, mostly `motion`), loaded on first visit. Before code splitting this one file was ~608 KB.
+- `assets/index-<hash>.css` (~49 KB, ~10 KB gzipped): Tailwind + shared CSS; `contact-<hash>.css` (phone input styles) loads only with /contact.
 - Images get hashed names; tiny ones are inlined into the JS. `public/` files are copied as is.
 - Hash in the filename = content fingerprint → cache forever; a new deploy gets new names.
-- Whole site ≈ 2.2 MB; largest file `gately_workflow.png` (728 KB).
+- Whole site ≈ 0.9 MB (was 2.2 MB); the four large PNGs became WebP (1,278 KB → 165 KB).
 
 ## node_modules/
 - All installed packages (30 direct, several hundred in total). Gitignored; rebuild with `npm install` / `npm ci`.
@@ -513,11 +529,7 @@ SVG pattern ids come from `useId()` (colons stripped), so instances no longer ne
 
 ## Possible improvements
 - Storybook setup (`npm create storybook@latest`, current version).
-- Lint in CI (GitHub Actions), then a README badge.
 - Real Open Graph card image in `public/`, then re-add the image meta tags.
 - Button contrast: white on emerald-600 is 3.8:1 and on emerald-500 2.5:1 (both themes); emerald-700 buttons would pass AA.
-- WebP for `gately_workflow.png` (728 KB) and `kiosk.png` (376 KB).
-- Route code splitting (`autoCodeSplitting: true`) to shrink the bundle; check every page's styles still load.
-- One shared accordion for Pricing and FAQ.
 - Blog: discriminated union for content blocks; derive the display date from `datetime`.
 - Contact: self-host the flag images.

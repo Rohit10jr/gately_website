@@ -17,7 +17,7 @@ import { ImageWithFallback } from "./ImageWithFallback";
 import { Logo } from "../Layouts/Logo";
 import { ThemeToggle } from "../Layouts/ThemeToggle";
 import { DecorativeBackground } from "../Layouts/DecorativeBackground";
-import kiosk from "@/assets/images/kiosk.png";
+import kiosk from "@/assets/images/kiosk.webp";
 import {
   Shield,
   Users,
