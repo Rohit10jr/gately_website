@@ -378,6 +378,12 @@ Order: Header → hero (`BackgroundLayout`, h1, 2 badges, dashboard screenshot) 
 - State: `isLogin`, `password`, `showPassword`; strength = length/8 %. motion: `initial → animate` entrances, `AnimatePresence mode="wait"` + `key` for signup ↔ login exit/enter, `whileInView` once, infinite float `y: [0, -6, 0]`.
 - **Tailwind dynamic-class trap:** the "Weak" label was never red because its class was built at runtime (`replace('bg-', 'text-')`) and Tailwind only generates classes written out in full.
 - As found: shadcn tokens (`text-muted-foreground`, `border-border`) that don't exist in this config; dead `href="#"` links; no way back to the site; labels not linked; no reduced motion.
+- **Restyle (feat/signup-restyle):** site colour tokens and the emerald accent instead of the fixed violet/grey colours, so it follows light and dark like the other pages. Still standalone (no site Header/Footer): its own top bar with `Logo` linking home and `ThemeToggle`; `DecorativeBackground grid="fine"` plus a static emerald glow (not the animated blob, whose CSS animation ignores reduced motion). Inputs, labels and the card copy Contact (`rounded-lg`, `border-overlay/10`, `bg-surface/70` card); focus rings emerald-600 (light) / emerald-400 (dark).
+- **Layout:** one grid. Desktop: intro top left, features + brands bottom left, form card spanning both rows on the right. Mobile: intro, then the form, then features, so the form is no longer ~1000px down.
+- **Contrast:** primary button `bg-accent` with white text (emerald-700, 5.5:1) in light and gray-900 text on emerald-400 (9.2:1) in dark; small print uses `muted-foreground` (dark `subtle-foreground`, gray-500, is 3.2–3.7:1 here); strength labels red/amber/emerald-700 in light, -400 in dark. A script checked every visible text element in both themes, in signup, login and all three strength states: lowest 5.25:1 (light), 6.16:1 (dark).
+- **Animations (`motion`):** header fades down; intro lines and feature cards rise in with a stagger (`variants` + `staggerChildren`); the card rises in after the intro. Signup ↔ login: the content slides out/in sideways (`AnimatePresence mode="wait"`) while `AutoHeight` (a `ResizeObserver` + animated `height`) resizes the card smoothly instead of jumping. Buttons lift on hover and shrink slightly on press; the eye icon cross-fades; the strength bar animates its width and colour. The kiosk rises into view once, then floats slowly.
+- **Reduced motion:** `<MotionConfig reducedMotion="user">` turns off transform animations (slides, rises, the float, hover/press) and keeps opacity fades; `AutoHeight` reads `useReducedMotion()` and resizes instantly.
+- Form behaviour unchanged: submit only calls `preventDefault()`, nothing is stored or sent; SSO buttons do nothing; "Forgot password?" still `#`.
 
 ### Privacy / Terms
 - Plain text. As found: two `<h1>` each ("Effective Date"); spacing via many `<br />`; brand written "gately"; Privacy kept DataLine's "Error Reporting / crash reporting" paragraph.
@@ -502,11 +508,10 @@ SVG pattern ids come from `useId()` (colons stripped), so instances no longer ne
 - **Switching:** `darkMode: "class"`; a classic (non-module) inline script at the top of `index.html`'s `<head>` sets `class="dark"` from `localStorage.theme`, else from `prefers-color-scheme`, before first paint. `ThemeToggle` (Layouts) is a sun/moon button in the desktop nav and a labelled row in the mobile menu; it saves the choice to `localStorage.theme`. All toggles share one state (`useSyncExternalStore`), and until the visitor picks a theme the page follows the device setting when it changes. `bg-gray-900` was removed from `<html>`/`<body>`; `index.css` sets their background from the `background` token.
 - **Images:** unchanged. Dashboard screenshots keep their ring + shadow frame (`ring-overlay/10`, `shadow-xl`/`2xl`). Logo strip `brightness-0 dark:invert`. Grid lines `gray-900/[0.07]` (fine) and `gray-900/5` (coarse), squares `gray-200/30`, blob opacity 10 (15 on About) in light.
 - **Contact.css:** the phone input reads `--phone-*` variables, light values on `.gately-phone-wrapper`, dark on `.dark .gately-phone-wrapper` (the old colours).
-- **`/signup`** uses its own fixed colours and no tokens, so it looks the same in both themes (fingerprint-checked in light and dark).
+- **`/signup`** uses the tokens too since feat/signup-restyle (see GetStarted (/signup)), with its own `ThemeToggle` in its top bar.
 - **Contrast (light):** all page text passes WCAG AA except white text on the emerald buttons, which is the same in dark mode and older than this change: emerald-600 buttons 3.8:1, emerald-500 ("Most Popular", "Contact Support", the GT avatar) 2.5:1.
 
 ## Possible improvements
-- Restyle the signup page (`/signup`) to match the rest of the site.
 - Storybook setup (`npm create storybook@latest`, current version).
 - Lint in CI (GitHub Actions), then a README badge.
 - Real Open Graph card image in `public/`, then re-add the image meta tags.
