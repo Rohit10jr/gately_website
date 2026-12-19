@@ -73,7 +73,7 @@ export default function TestimonialSection() {
           {/* Stars */}
           <div className="mb-8 flex gap-1">
             {Array.from({ length: t.stars }).map((_, i) => (
-              <StarIcon key={i} className="h-5 w-5 text-emerald-400" />
+              <StarIcon key={i} className="h-5 w-5 text-accent" />
             ))}
           </div>
 
@@ -85,22 +85,27 @@ export default function TestimonialSection() {
             >
               &ldquo;
             </span>
-            <p className="text-xl font-medium leading-relaxed tracking-tight text-white sm:text-2xl">
+            <p className="text-xl font-medium leading-relaxed tracking-tight text-foreground sm:text-2xl">
               {t.quote}
             </p>
           </blockquote>
 
           {/* Divider */}
-          <div className="mt-10 h-px w-12 bg-white/10" />
+          <div className="mt-10 h-px w-12 bg-overlay/10" />
 
           {/* Author */}
           <figcaption
             key={`author-${active}`}
             className="mt-8 flex animate-fade-in flex-col items-center gap-1"
           >
-            <div className="text-base font-semibold text-white">{t.author}</div>
-            <div className="text-sm text-gray-400">
-              {t.role}, <span className="text-emerald-400/80">{t.company}</span>
+            <div className="text-base font-semibold text-foreground">
+              {t.author}
+            </div>
+            <div className="text-sm text-muted-foreground">
+              {t.role},{" "}
+              <span className="text-accent dark:text-accent/80">
+                {t.company}
+              </span>
             </div>
           </figcaption>
         </figure>
@@ -114,8 +119,8 @@ export default function TestimonialSection() {
               aria-label={`Go to review ${i + 1}`}
               className={`h-1.5 rounded-full transition-all duration-300 ${
                 i === active
-                  ? "w-8 bg-emerald-400"
-                  : "w-4 bg-white/20 hover:bg-white/40"
+                  ? "w-8 bg-accent"
+                  : "w-4 bg-overlay/20 hover:bg-overlay/40"
               }`}
             />
           ))}

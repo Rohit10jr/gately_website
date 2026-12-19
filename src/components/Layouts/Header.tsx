@@ -1,5 +1,6 @@
 import { Dialog, DialogPanel } from "@headlessui/react";
 import { Logo } from "./Logo";
+import { ThemeToggle } from "./ThemeToggle";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
@@ -27,10 +28,10 @@ const GetStartedButton = ({
   <Link
     to="/signup"
     onClick={onClick}
-    className={`group flex w-fit rounded-xl border p-1 transition-colors duration-150 hover:bg-gray-700 ${className}`}
+    className={`group flex w-fit rounded-xl border border-gray-300 p-1 transition-colors duration-150 hover:bg-gray-100 dark:border-gray-200 dark:hover:bg-gray-700 ${className}`}
   >
     <div className="flex items-center">
-      <div className="flex h-10 items-center rounded-md px-2 font-medium text-white">
+      <div className="flex h-10 items-center rounded-md px-2 font-medium text-foreground">
         Get Started Free
       </div>
     </div>
@@ -41,7 +42,7 @@ const GetStartedButton = ({
         viewBox="0 0 24 24"
         strokeWidth={2}
         stroke="currentColor"
-        className="h-6 w-6 text-gray-300 transition group-hover:text-white"
+        className="h-6 w-6 text-secondary-foreground transition group-hover:text-foreground"
       >
         <path
           strokeLinecap="round"
@@ -93,7 +94,7 @@ const Header = () => {
           </div>
           <button
             type="button"
-            className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-400"
+            className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-muted-foreground"
             onClick={() => setMobileMenuOpen(true)}
           >
             <span className="sr-only">Open main menu</span>
@@ -106,13 +107,16 @@ const Header = () => {
             <Link
               key={item.name}
               to={item.href}
-              className="text-md font-medium leading-6 text-white"
+              className="text-md font-medium leading-6 text-foreground"
             >
               {item.name}
             </Link>
           ))}
 
-          <GetStartedButton className="shrink-0" />
+          <div className="flex items-center gap-x-4">
+            <ThemeToggle />
+            <GetStartedButton className="shrink-0" />
+          </div>
         </div>
       </nav>
 
@@ -123,7 +127,7 @@ const Header = () => {
         onClose={setMobileMenuOpen}
       >
         <div className="fixed inset-0 z-50" />
-        <DialogPanel className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-gray-900 px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-white/10">
+        <DialogPanel className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-background px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-overlay/10">
           <div className="flex items-center justify-between">
             <Link
               to="/"
@@ -137,7 +141,7 @@ const Header = () => {
             </div>
             <button
               type="button"
-              className="-m-2.5 rounded-md p-2.5 text-gray-400"
+              className="-m-2.5 rounded-md p-2.5 text-muted-foreground"
               onClick={() => setMobileMenuOpen(false)}
             >
               <span className="sr-only">Close menu</span>
@@ -152,11 +156,16 @@ const Header = () => {
                     key={item.name}
                     to={item.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="text-md -mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-white hover:bg-gray-800"
+                    className="text-md -mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-foreground hover:bg-gray-100 dark:hover:bg-surface"
                   >
                     {item.name}
                   </Link>
                 ))}
+              </div>
+              <div className="py-6 text-base font-semibold leading-7">
+                <div className="-mx-3 -my-2">
+                  <ThemeToggle showLabel />
+                </div>
               </div>
             </div>
           </div>

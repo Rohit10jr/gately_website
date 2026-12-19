@@ -1,35 +1,61 @@
-/* ─── PhoneInput (react-international-phone) dark theme ─────────────────── */
+/* ─── PhoneInput (react-international-phone), light and dark theme ─────────── */
+
+/* Theme colours (light here, dark below); the rules further down only use these */
+.gately-phone-wrapper {
+  --phone-field: rgb(var(--background));
+  --phone-text: rgb(var(--foreground));
+  --phone-placeholder: rgb(107 114 128);
+  --phone-selector: rgb(243 244 246);
+  --phone-selector-hover: rgb(229 231 235);
+  --phone-divider: rgba(17, 24, 39, 0.1);
+  --phone-dropdown: rgb(255 255 255);
+  --phone-dropdown-border: rgba(17, 24, 39, 0.12);
+  --phone-dropdown-hover: rgb(243 244 246);
+  --phone-dial-code: rgba(17, 24, 39, 0.55);
+  --phone-arrow: rgba(17, 24, 39, 0.5);
+  --phone-shadow: 0 8px 32px rgba(17, 24, 39, 0.15);
+}
+
+.dark .gately-phone-wrapper {
+  --phone-field: rgb(17 24 39);
+  --phone-text: #ffffff;
+  --phone-selector: rgb(31 41 55);
+  --phone-selector-hover: rgb(55 65 81);
+  --phone-divider: rgba(255, 255, 255, 0.1);
+  --phone-dropdown: rgb(31 41 55);
+  --phone-dropdown-border: rgba(255, 255, 255, 0.12);
+  --phone-dropdown-hover: rgb(55 65 81);
+  --phone-dial-code: rgba(255, 255, 255, 0.45);
+  --phone-arrow: rgba(255, 255, 255, 0.5);
+  --phone-shadow: 0 8px 32px rgba(0, 0, 0, 0.7);
+}
 
 .gately-phone-wrapper {
   position: relative;
   --react-international-phone-height: 2.625rem;
-  --react-international-phone-background-color: rgb(17 24 39);
-  --react-international-phone-text-color: #ffffff;
+  --react-international-phone-background-color: var(--phone-field);
+  --react-international-phone-text-color: var(--phone-text);
   --react-international-phone-border-color: transparent;
   --react-international-phone-border-radius: 0;
   --react-international-phone-font-size: 0.875rem;
-  --react-international-phone-country-selector-background-color: rgb(31 41 55);
-  --react-international-phone-country-selector-background-color-hover: rgb(
-    55 65 81
+  --react-international-phone-country-selector-background-color: var(
+    --phone-selector
   );
-  --react-international-phone-country-selector-arrow-color: rgba(
-    255,
-    255,
-    255,
-    0.5
+  --react-international-phone-country-selector-background-color-hover: var(
+    --phone-selector-hover
   );
-  --react-international-phone-dropdown-item-background-color: rgb(31 41 55);
-  --react-international-phone-dropdown-item-text-color: #ffffff;
-  --react-international-phone-selected-dropdown-item-background-color: rgb(
-    55 65 81
+  --react-international-phone-country-selector-arrow-color: var(--phone-arrow);
+  --react-international-phone-dropdown-item-background-color: var(
+    --phone-dropdown
   );
-  --react-international-phone-dropdown-item-dial-code-color: rgba(
-    255,
-    255,
-    255,
-    0.45
+  --react-international-phone-dropdown-item-text-color: var(--phone-text);
+  --react-international-phone-selected-dropdown-item-background-color: var(
+    --phone-dropdown-hover
   );
-  --react-international-phone-dropdown-shadow: 0 8px 32px rgba(0, 0, 0, 0.7);
+  --react-international-phone-dropdown-item-dial-code-color: var(
+    --phone-dial-code
+  );
+  --react-international-phone-dropdown-shadow: var(--phone-shadow);
 }
 
 /* Container — no border (wrapper handles it), rounded corners on ends */
@@ -43,14 +69,14 @@
 /* Country selector button — rounded left side */
 .gately-phone-wrapper .react-international-phone-country-selector-button {
   border: none;
-  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  border-right: 1px solid var(--phone-divider);
   border-radius: 0.5rem 0 0 0.5rem;
   padding: 0 0.75rem;
-  background-color: rgb(31 41 55);
+  background-color: var(--phone-selector);
 }
 
 .gately-phone-wrapper .react-international-phone-country-selector-button:hover {
-  background-color: rgb(55 65 81);
+  background-color: var(--phone-selector-hover);
 }
 
 /* Text input — rounded right side */
@@ -58,8 +84,8 @@
   flex: 1;
   border: none;
   border-radius: 0 0.5rem 0.5rem 0;
-  background-color: rgb(17 24 39);
-  color: #ffffff;
+  background-color: var(--phone-field);
+  color: var(--phone-text);
   font-size: 0.875rem;
   padding: 0 1rem;
   outline: none;
@@ -67,7 +93,7 @@
 }
 
 .gately-phone-wrapper .react-international-phone-input::placeholder {
-  color: rgb(107 114 128);
+  color: var(--phone-placeholder);
 }
 
 .gately-phone-wrapper .react-international-phone-input:focus {
@@ -89,23 +115,23 @@
   width: 280px;
   max-height: 260px;
   overflow-y: auto;
-  background-color: rgb(31 41 55);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: var(--phone-dropdown);
+  border: 1px solid var(--phone-dropdown-border);
   border-radius: 0.5rem;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--phone-shadow);
   padding: 4px 0;
 }
 
 .gately-phone-wrapper
   .react-international-phone-country-selector-dropdown__list-item {
-  color: #ffffff;
+  color: var(--phone-text);
   padding: 6px 12px;
   font-size: 0.875rem;
 }
 
 .gately-phone-wrapper
   .react-international-phone-country-selector-dropdown__list-item:hover {
-  background-color: rgb(55 65 81);
+  background-color: var(--phone-dropdown-hover);
   cursor: pointer;
 }
 
@@ -113,15 +139,15 @@
   .react-international-phone-country-selector-dropdown__list-item--selected,
 .gately-phone-wrapper
   .react-international-phone-country-selector-dropdown__list-item--focused {
-  background-color: rgb(55 65 81);
+  background-color: var(--phone-dropdown-hover);
 }
 
 .gately-phone-wrapper
   .react-international-phone-country-selector-dropdown__list-item-country-name {
-  color: #ffffff;
+  color: var(--phone-text);
 }
 
 .gately-phone-wrapper
   .react-international-phone-country-selector-dropdown__list-item-dial-code {
-  color: rgba(255, 255, 255, 0.45);
+  color: var(--phone-dial-code);
 }

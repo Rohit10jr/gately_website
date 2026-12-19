@@ -1,7 +1,5 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import Header from "@components/Layouts/Header";
-import Footer from "./Footer";
 import {
   ChevronDownIcon,
   UserGroupIcon,
@@ -179,122 +177,117 @@ const FAQPage = () => {
   const currentSection = faqSections.find((s) => s.id === activeSection)!;
 
   return (
-    <>
-      <Header />
-
-      <div className="flex min-h-screen flex-col justify-between bg-gray-900">
-        <div className="pt-36">
-          <div className="mx-auto max-w-6xl px-6 lg:px-8">
-            {/* Heading */}
-            <div className="text-center">
-              {/* <p className="text-base font-semibold leading-7 text-emerald-400">
+    <div className="pt-36">
+      <div className="mx-auto max-w-6xl px-6 lg:px-8">
+        {/* Heading */}
+        <div className="text-center">
+          {/* <p className="text-base font-semibold leading-7 text-accent">
                 FAQs
               </p> */}
-              <h1 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                Frequently Asked Questions
-              </h1>
-              <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-400">
-                Find answers to common questions about Gately's visitor
-                management platform, pricing, security, and more.
-              </p>
-            </div>
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            Frequently Asked Questions
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+            Find answers to common questions about Gately's visitor management
+            platform, pricing, security, and more.
+          </p>
+        </div>
 
-            {/* Section tabs */}
-            <div
-              role="tablist"
-              className="mt-12 flex flex-wrap justify-center gap-3"
-            >
-              {faqSections.map((section) => {
-                const Icon = section.icon;
-                const isActive = activeSection === section.id;
-                return (
-                  <button
-                    key={section.id}
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActiveSection(section.id)}
-                    className={`flex items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium transition-all duration-200 ${
-                      isActive
-                        ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-400"
-                        : "border-white/5 bg-gray-800/50 text-gray-400 hover:border-white/10 hover:text-white"
-                    }`}
-                  >
-                    <Icon className="h-4 w-4" />
-                    {section.title}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Active section header */}
-            <div className="mt-12 flex items-center gap-3 border-b border-gray-800 pb-6">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-emerald-500/20 bg-emerald-500/10">
-                <currentSection.icon className="h-5 w-5 text-emerald-400" />
-              </div>
-              <div>
-                <h2 className="text-xl font-semibold text-white">
-                  {currentSection.title}
-                </h2>
-                <p className="text-sm text-gray-400">
-                  {currentSection.description}
-                </p>
-              </div>
-            </div>
-
-            {/* FAQ Accordion */}
-            <div className="divide-y divide-gray-800">
-              {currentSection.faqs.map((faq, index) => {
-                const isOpen = openItems[currentSection.id] === index;
-                return (
-                  <div key={index} className="py-6">
-                    <button
-                      onClick={() => toggleFAQ(currentSection.id, index)}
-                      aria-expanded={isOpen}
-                      className="group flex w-full items-center justify-between text-left"
-                    >
-                      <span className="pr-4 text-lg font-semibold text-white transition group-hover:text-emerald-400">
-                        {faq.question}
-                      </span>
-                      <ChevronDownIcon
-                        className={`h-5 w-5 flex-shrink-0 text-gray-400 transition-all duration-300 ${
-                          isOpen
-                            ? "rotate-180 text-emerald-400"
-                            : "group-hover:text-emerald-400"
-                        }`}
-                      />
-                    </button>
-                    <div
-                      aria-hidden={!isOpen}
-                      className={`grid transition-all duration-300 ease-in-out ${
-                        isOpen
-                          ? "mt-4 grid-rows-[1fr] opacity-100"
-                          : "grid-rows-[0fr] opacity-0"
-                      }`}
-                    >
-                      <div className="overflow-hidden">
-                        <p className="leading-7 text-gray-400">{faq.answer}</p>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* CTA */}
-            <div className="mt-16 py-5 pb-10 text-center">
-              <p className="text-gray-400">Still have questions?</p>
-              <Link
-                to="/contact"
-                className="mt-4 inline-block rounded-lg bg-emerald-500 px-6 py-3 text-white transition hover:bg-emerald-400"
+        {/* Section tabs */}
+        <div
+          role="tablist"
+          className="mt-12 flex flex-wrap justify-center gap-3"
+        >
+          {faqSections.map((section) => {
+            const Icon = section.icon;
+            const isActive = activeSection === section.id;
+            return (
+              <button
+                key={section.id}
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveSection(section.id)}
+                className={`flex items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium transition-all duration-200 ${
+                  isActive
+                    ? "border-emerald-500/40 bg-emerald-500/10 text-accent"
+                    : "border-overlay/5 bg-surface/50 text-muted-foreground hover:border-overlay/10 hover:text-foreground"
+                }`}
               >
-                Contact Support
-              </Link>
-            </div>
+                <Icon className="h-4 w-4" />
+                {section.title}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Active section header */}
+        <div className="mt-12 flex items-center gap-3 border-b border-gray-200 pb-6 dark:border-gray-800">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-emerald-500/20 bg-emerald-500/10">
+            <currentSection.icon className="h-5 w-5 text-accent" />
+          </div>
+          <div>
+            <h2 className="text-xl font-semibold text-foreground">
+              {currentSection.title}
+            </h2>
+            <p className="text-sm text-muted-foreground">
+              {currentSection.description}
+            </p>
           </div>
         </div>
-        <Footer />
+
+        {/* FAQ Accordion */}
+        <div className="divide-y divide-gray-200 dark:divide-gray-800">
+          {currentSection.faqs.map((faq, index) => {
+            const isOpen = openItems[currentSection.id] === index;
+            return (
+              <div key={index} className="py-6">
+                <button
+                  onClick={() => toggleFAQ(currentSection.id, index)}
+                  aria-expanded={isOpen}
+                  className="group flex w-full items-center justify-between text-left"
+                >
+                  <span className="pr-4 text-lg font-semibold text-foreground transition group-hover:text-accent">
+                    {faq.question}
+                  </span>
+                  <ChevronDownIcon
+                    className={`h-5 w-5 flex-shrink-0 text-muted-foreground transition-all duration-300 ${
+                      isOpen
+                        ? "rotate-180 text-accent"
+                        : "group-hover:text-accent"
+                    }`}
+                  />
+                </button>
+                <div
+                  aria-hidden={!isOpen}
+                  className={`grid transition-all duration-300 ease-in-out ${
+                    isOpen
+                      ? "mt-4 grid-rows-[1fr] opacity-100"
+                      : "grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <p className="leading-7 text-muted-foreground">
+                      {faq.answer}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* CTA */}
+        <div className="mt-16 py-5 pb-10 text-center">
+          <p className="text-muted-foreground">Still have questions?</p>
+          <Link
+            to="/contact"
+            className="mt-4 inline-block rounded-lg bg-emerald-500 px-6 py-3 text-white transition hover:bg-emerald-400"
+          >
+            Contact Support
+          </Link>
+        </div>
       </div>
-    </>
+    </div>
   );
 };
 
