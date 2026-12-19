@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { BackgroundLayout } from "@components/Layouts/BackgroundLayout";
 
 import headline_image from "@/assets/images/gately_overview5.png";
@@ -22,34 +23,6 @@ import {
   LockClosedIcon,
 } from "@heroicons/react/24/outline";
 
-// Randomly select cohort
-const selectedCohort = "ab-test-1-landing";
-
-const CohortData = {
-  "ab-test-1-landing": {
-    headline: "Your front desk just got smarter. Who’s visiting today?",
-    description:
-      "A modern, privacy-first visitor management system built for seamless check-ins and secure access. Manage every visitor efficiently—right from your device, no complexity.",
-    feature_group_1: {
-      title: "Runs your front desk. Seamlessly.",
-      description:
-        "Handle every visitor check-in and log without manual work or messy registers.",
-    },
-    feature_group_2: {
-      title: "Invite, Check-in, Notify, Done.",
-      description:
-        "From arrival to host notification, every step is handled instantly.<br>Focus on your visitors. We’ll handle the flow.",
-    },
-    comparison: {
-      title: "How do we compare?",
-      description:
-        'Choosing the right visitor management solution matters, so we’ve made the comparison simple.<br>For more details, <a style="text-decoration-line: underline;" href="/faq">explore our FAQ page</a>.',
-    },
-    cta_title: "Stay informed.",
-    cta_description: "We’ll only share updates that truly matter, nothing more.",
-  },
-};
-
 export const Landing = () => {
   return (
     <>
@@ -62,14 +35,13 @@ export const Landing = () => {
             <div className="mx-auto max-w-7xl px-6 lg:px-8">
               <div className="mx-auto max-w-2xl py-12 text-center">
                 <h1 className="text-3xl font-bold tracking-tight text-white sm:text-6xl">
-                  {CohortData[selectedCohort].headline}
+                  Your front desk just got smarter. Who’s visiting today?
                 </h1>
-                <p
-                  className="mt-6 text-lg leading-8 text-gray-300"
-                  dangerouslySetInnerHTML={{
-                    __html: CohortData[selectedCohort].description,
-                  }}
-                ></p>
+                <p className="mt-6 text-lg leading-8 text-gray-300">
+                  A modern, privacy-first visitor management system built for
+                  seamless check-ins and secure access. Manage every visitor
+                  efficiently—right from your device, no complexity.
+                </p>
               </div>
 
               <div className="pb-6 sm:pb-12">
@@ -110,16 +82,12 @@ export const Landing = () => {
                 <div className="lg:pr-8 lg:pt-4">
                   <div className="lg:max-w-lg">
                     <p className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                      {CohortData[selectedCohort].feature_group_1.title}
+                      Runs your front desk. Seamlessly.
                     </p>
-                    <p
-                      className="mt-6 text-lg leading-8 text-gray-300"
-                      dangerouslySetInnerHTML={{
-                        __html:
-                          CohortData[selectedCohort].feature_group_1
-                            .description,
-                      }}
-                    ></p>
+                    <p className="mt-6 text-lg leading-8 text-gray-300">
+                      Handle every visitor check-in and log without manual work
+                      or messy registers.
+                    </p>
                   </div>
                 </div>
                 <img
@@ -140,15 +108,14 @@ export const Landing = () => {
               <div className="mx-auto max-w-2xl sm:text-center">
                 {/* <h2 className="text-base font-semibold leading-7 text-indigo-400">Everything you need</h2> */}
                 <p className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                  {CohortData[selectedCohort].feature_group_2.title}
+                  Invite, Check-in, Notify, Done.
                 </p>
-                <p
-                  className="mt-6 text-lg leading-8 text-gray-300"
-                  dangerouslySetInnerHTML={{
-                    __html:
-                      CohortData[selectedCohort].feature_group_2.description,
-                  }}
-                ></p>
+                <p className="mt-6 text-lg leading-8 text-gray-300">
+                  From arrival to host notification, every step is handled
+                  instantly.
+                  <br />
+                  Focus on your visitors. We’ll handle the flow.
+                </p>
               </div>
             </div>
             <div className="relative pt-16">
@@ -172,14 +139,18 @@ export const Landing = () => {
               <div className="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-2">
                 <div className="lg:max-w-md">
                   <p className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                    {CohortData[selectedCohort].comparison.title}
+                    How do we compare?
                   </p>
-                  <p
-                    className="mt-6 text-lg leading-8 text-gray-300"
-                    dangerouslySetInnerHTML={{
-                      __html: CohortData[selectedCohort].comparison.description,
-                    }}
-                  ></p>
+                  <p className="mt-6 text-lg leading-8 text-gray-300">
+                    Choosing the right visitor management solution matters, so
+                    we’ve made the comparison simple.
+                    <br />
+                    For more details,{" "}
+                    <Link to="/faq" className="underline">
+                      explore our FAQ page
+                    </Link>
+                    .
+                  </p>
                 </div>
                 <FeatureComparisonTable />
               </div>
@@ -199,8 +170,8 @@ export const Landing = () => {
             <div className="mx-auto max-w-7xl px-6 lg:px-8">
               <div className="mx-auto max-w-2xl sm:text-center">
                 <EmailSignupForm
-                  title={CohortData[selectedCohort].cta_title}
-                  description={CohortData[selectedCohort].cta_description}
+                  title="Stay informed."
+                  description="We’ll only share updates that truly matter, nothing more."
                 />
               </div>
             </div>
