@@ -186,9 +186,9 @@ const FAQPage = () => {
           <div className="mx-auto max-w-6xl px-6 lg:px-8">
             {/* Heading */}
             <div className="text-center">
-              <p className="text-base font-semibold leading-7 text-emerald-400">
+              {/* <p className="text-base font-semibold leading-7 text-emerald-400">
                 FAQs
-              </p>
+              </p> */}
               <h1 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
                 Frequently Asked Questions
               </h1>
