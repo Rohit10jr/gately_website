@@ -1,0 +1,5 @@
+/* Docs pages stay white; paint each story's frame with the theme's background so
+   dark-theme text stays readable there */
+.docs-story {
+  background-color: rgb(var(--background));
+}

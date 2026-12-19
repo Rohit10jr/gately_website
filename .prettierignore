@@ -3,6 +3,7 @@ src/routeTree.gen.ts
 docs/ROUTE_MAP.md
 package-lock.json
 dist
+storybook-static
 
 # Hand-written notes with long tables (Prettier would pad every table column)
 docs/*.md
