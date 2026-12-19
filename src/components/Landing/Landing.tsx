@@ -1,10 +1,10 @@
+import { Link } from "@tanstack/react-router";
 import { BackgroundLayout } from "@components/Layouts/BackgroundLayout";
 
 import headline_image from "@/assets/images/gately_overview5.png";
 import kiosk_image from "@/assets/images/kiosk.png";
 import data_security_image from "@/assets/images/gately2.png";
 
-import "./Landing.css";
 import { EmailSignupForm } from "@/components/Landing/EmailSignupForm";
 import SquareBackground from "@components/Layouts/SquareBackground";
 import SquareBackgroundInverted from "@components/Layouts/SquareBackgroundInverted";
@@ -15,40 +15,11 @@ import { LogoCarousel } from "./LogoCarousel";
 import { InstallSection } from "@components/Landing/InstallSection";
 import TestimonialSection from "./TestimonialSection";
 import Header from "@components/Layouts/Header";
-import { Element } from "react-scroll";
 import Footer from "./Footer";
 import {
   ShieldCheckIcon,
   LockClosedIcon,
 } from "@heroicons/react/24/outline";
-
-// Randomly select cohort
-const selectedCohort = "ab-test-1-landing";
-
-const CohortData = {
-  "ab-test-1-landing": {
-    headline: "Your front desk just got smarter. Who’s visiting today?",
-    description:
-      "A modern, privacy-first visitor management system built for seamless check-ins and secure access. Manage every visitor efficiently—right from your device, no complexity.",
-    feature_group_1: {
-      title: "Runs your front desk. Seamlessly.",
-      description:
-        "Handle every visitor check-in and log without manual work or messy registers.",
-    },
-    feature_group_2: {
-      title: "Invite, Check-in, Notify, Done.",
-      description:
-        "From arrival to host notification, every step is handled instantly.<br>Focus on your visitors. We’ll handle the flow.",
-    },
-    comparison: {
-      title: "How do we compare?",
-      description:
-        'Choosing the right visitor management solution matters, so we’ve made the comparison simple.<br>For more details, <a style="text-decoration-line: underline;" href="/faq">explore our FAQ page</a>.',
-    },
-    cta_title: "Stay informed.",
-    cta_description: "We’ll only share updates that truly matter, nothing more.",
-  },
-};
 
 export const Landing = () => {
   return (
@@ -62,19 +33,17 @@ export const Landing = () => {
             <div className="mx-auto max-w-7xl px-6 lg:px-8">
               <div className="mx-auto max-w-2xl py-12 text-center">
                 <h1 className="text-3xl font-bold tracking-tight text-white sm:text-6xl">
-                  {CohortData[selectedCohort].headline}
+                  Your front desk just got smarter. Who’s visiting today?
                 </h1>
-                <p
-                  className="mt-6 text-lg leading-8 text-gray-300"
-                  dangerouslySetInnerHTML={{
-                    __html: CohortData[selectedCohort].description,
-                  }}
-                ></p>
+                <p className="mt-6 text-lg leading-8 text-gray-300">
+                  A modern, privacy-first visitor management system built for
+                  seamless check-ins and secure access. Manage every visitor
+                  efficiently—right from your device, no complexity.
+                </p>
               </div>
 
               <div className="pb-6 sm:pb-12">
                 <div className="mx-auto max-w-7xl px-6 lg:px-8 flex gap-4 sm:gap-8 justify-center">
-                  {/* <div className="mx-auto grid max-w-lg grid-cols-4 items-center gap-x-8 gap-y-12 sm:max-w-xl sm:grid-cols-6 sm:gap-x-10 sm:gap-y-14 lg:mx-0 lg:max-w-none lg:grid-cols-5"> */}
                   <div className="flex gap-6">
                     <div className="flex items-center gap-2 text-gray-400 text-sm border border-gray-700 px-4 py-2 rounded-lg">
                       <ShieldCheckIcon className="w-5 h-5 text-emerald-400" />
@@ -86,15 +55,14 @@ export const Landing = () => {
                       Privacy Focused
                     </div>
                   </div>
-                  {/* </div> */}
                 </div>
               </div>
 
               <img
                 src={headline_image}
                 alt="Gately dashboard screenshot"
-                width={2432}
-                height={1442}
+                width={1344}
+                height={545}
                 className="mt-4 bg-white/5 ring-1 ring-white/10 rounded-xl shadow-2xl"
               />
             </div>
@@ -109,22 +77,18 @@ export const Landing = () => {
               <div className="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-2">
                 <div className="lg:pr-8 lg:pt-4">
                   <div className="lg:max-w-lg">
-                    <p className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                      {CohortData[selectedCohort].feature_group_1.title}
+                    <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                      Runs your front desk. Seamlessly.
+                    </h2>
+                    <p className="mt-6 text-lg leading-8 text-gray-300">
+                      Handle every visitor check-in and log without manual work
+                      or messy registers.
                     </p>
-                    <p
-                      className="mt-6 text-lg leading-8 text-gray-300"
-                      dangerouslySetInnerHTML={{
-                        __html:
-                          CohortData[selectedCohort].feature_group_1
-                            .description,
-                      }}
-                    ></p>
                   </div>
                 </div>
                 <img
                   src={data_security_image}
-                  alt="App screenshot showing data security badge"
+                  alt="Gately visitor log screenshot"
                   className="w-[40rem] max-w-none rounded-xl shadow-xl ring-1 ring-white/10 sm:w-[57rem] md:-ml-4 lg:-ml-0"
                 />
               </div>
@@ -138,17 +102,15 @@ export const Landing = () => {
           <div className="pt-16 lg:pt-8">
             <div className="mx-auto max-w-7xl px-6 lg:px-8">
               <div className="mx-auto max-w-2xl sm:text-center">
-                {/* <h2 className="text-base font-semibold leading-7 text-indigo-400">Everything you need</h2> */}
-                <p className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                  {CohortData[selectedCohort].feature_group_2.title}
+                <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                  Invite, Check-in, Notify, Done.
+                </h2>
+                <p className="mt-6 text-lg leading-8 text-gray-300">
+                  From arrival to host notification, every step is handled
+                  instantly.
+                  <br />
+                  Focus on your visitors. We’ll handle the flow.
                 </p>
-                <p
-                  className="mt-6 text-lg leading-8 text-gray-300"
-                  dangerouslySetInnerHTML={{
-                    __html:
-                      CohortData[selectedCohort].feature_group_2.description,
-                  }}
-                ></p>
               </div>
             </div>
             <div className="relative pt-16">
@@ -171,15 +133,19 @@ export const Landing = () => {
             <div className="mx-auto max-w-6xl px-6 lg:px-8">
               <div className="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-2">
                 <div className="lg:max-w-md">
-                  <p className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                    {CohortData[selectedCohort].comparison.title}
+                  <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                    How do we compare?
+                  </h2>
+                  <p className="mt-6 text-lg leading-8 text-gray-300">
+                    Choosing the right visitor management solution matters, so
+                    we’ve made the comparison simple.
+                    <br />
+                    For more details,{" "}
+                    <Link to="/faq" className="underline">
+                      explore our FAQ page
+                    </Link>
+                    .
                   </p>
-                  <p
-                    className="mt-6 text-lg leading-8 text-gray-300"
-                    dangerouslySetInnerHTML={{
-                      __html: CohortData[selectedCohort].comparison.description,
-                    }}
-                  ></p>
                 </div>
                 <FeatureComparisonTable />
               </div>
@@ -190,17 +156,15 @@ export const Landing = () => {
         <TestimonialSection />
 
         {/* CTA section */}
-        <Element name="install">
-          <InstallSection></InstallSection>
-        </Element>
+        <InstallSection />
 
         <SquareBackgroundInverted>
           <div className="pt-24 pb-24">
             <div className="mx-auto max-w-7xl px-6 lg:px-8">
               <div className="mx-auto max-w-2xl sm:text-center">
                 <EmailSignupForm
-                  title={CohortData[selectedCohort].cta_title}
-                  description={CohortData[selectedCohort].cta_description}
+                  title="Stay informed."
+                  description="We’ll only share updates that truly matter, nothing more."
                 />
               </div>
             </div>

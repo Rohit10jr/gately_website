@@ -40,6 +40,7 @@ export default function TestimonialSection() {
 
   useEffect(() => {
     if (paused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = setInterval(() => {
       setActive((prev) => (prev + 1) % testimonials.length);
     }, AUTO_PLAY_MS);
@@ -53,6 +54,11 @@ export default function TestimonialSection() {
       className="relative isolate mt-32 sm:mt-40"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={(e) => {
+        // Moving focus between the dots stays inside the section
+        if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false);
+      }}
     >
       {/* Subtle background glow */}
       <div className="pointer-events-none absolute inset-0 flex justify-center">
@@ -76,7 +82,10 @@ export default function TestimonialSection() {
             key={active}
             className="relative animate-fade-in"
           >
-            <span className="absolute -top-8 -left-4 text-6xl font-serif text-emerald-500/20 leading-none select-none">
+            <span
+              aria-hidden="true"
+              className="absolute -top-8 -left-4 text-6xl font-serif text-emerald-500/20 leading-none select-none"
+            >
               &ldquo;
             </span>
             <p className="text-xl sm:text-2xl font-medium leading-relaxed text-white tracking-tight">
