@@ -26,7 +26,7 @@ Every file has been walked through, in this order: root configs → build output
 
 | Area | Files | Explained in | Cleaned in |
 |---|---|---|---|
-| Root configs | vite.config, tsconfig, tailwind, postcss, .eslintrc, package.json + lock, vercel.json, Caddyfile, index.html, .gitignore, knip.json | Root files, Key concepts, Packages | PR #1, #2 |
+| Root configs | vite.config, tsconfig, tailwind, postcss, eslint.config.js, .prettierrc, package.json + lock, vercel.json, Caddyfile, index.html, .gitignore, knip.json | Root files, Key concepts, Packages | PR #1, #2 |
 | Tooling folders | dist/, node_modules/ (.bin, .vite, @scopes), .tanstack/ | dist/, node_modules/, TanStack Router | — |
 | src root | main, App, routeTree.gen, index.css, vite-env.d.ts | Block 1 | PR #1, #4, #5 |
 | Routes | __root, _landing, index, signup, about, contact, faq, pricing, privacy, terms, blog, blog/index, blog.$slug | Block 1 | PR #4 |
@@ -43,12 +43,13 @@ Every file has been walked through, in this order: root configs → build output
 |---|---|
 | `README.md` | Stack, scripts, structure, deployment, inspecting components |
 | `index.html` | The one HTML page; meta/SEO tags; favicon; loads `src/main.tsx` |
-| `vite.config.ts` | Vite settings: port 3000, router plugin, React plugin, aliases via `vite-tsconfig-paths` |
+| `vite.config.ts` | Vite settings: port 3000, `host: true` (also reachable from other devices on the network), router plugin, React plugin, aliases via `resolve.tsconfigPaths` |
 | `tsconfig.json` | TypeScript rules + the only copy of the `@` / `@components` aliases; also checks `vite.config.ts` |
 | `tailwind.config.js` | Files to scan for classes + custom font / animations (`fade-in`, `logo-scroll`) / blur |
 | `postcss.config.js` | Runs Tailwind + autoprefixer over CSS at build |
-| `.eslintrc.cjs` | ESLint rules (standard Vite setup); `.cjs` because the package is `"type": "module"` |
-| `knip.json` | knip config (ignores the Storybook packages kept for later) |
+| `eslint.config.js` | ESLint 10 flat config (standard Vite setup: recommended + TypeScript + hooks + react-refresh) |
+| `knip.json` | knip config (adds `docs/scripts/*.mjs` as entry files) |
+| `.prettierrc`, `.prettierignore` | Prettier settings (Tailwind class sorting, `endOfLine: auto`) and files it skips |
 | `package.json` | Packages + scripts you maintain |
 | `package-lock.json` | Exact installed versions; generated; commit it |
 | `vercel.json` | Rewrite every URL to `index.html` so `/about` etc. work |
@@ -57,12 +58,12 @@ Every file has been walked through, in this order: root configs → build output
 
 ## Key concepts
 - **Vite**: dev server + bundler. Without its config the build fails (aliases not resolved).
-- **Aliases** (`@`, `@components`): import shortcuts. TypeScript reads them from `tsconfig.json`; Vite reads the same via `vite-tsconfig-paths`.
+- **Aliases** (`@`, `@components`): import shortcuts. TypeScript reads them from `tsconfig.json`; Vite 8 reads the same with `resolve.tsconfigPaths: true` (before Vite 8 this needed the `vite-tsconfig-paths` plugin).
 - **tsconfig parts**: `compilerOptions` = how to check; `include`/`exclude` = which files; `references` = link to another tsconfig (no longer used: `tsconfig.node.json` was merged in).
 - **moduleResolution `bundler`**: modern setting; the old `Node` setting couldn't resolve package `exports` like `@tanstack/router-plugin/vite`.
 - **Autoprefixer**: adds `-webkit-` etc. prefixes for target browsers (default browserslist).
 - **ESLint vs TypeScript**: TS checks types; ESLint checks bug-prone patterns/style.
-- **Storybook**: catalogue to view components in isolation (`*.stories.tsx`, port 6006). Packages kept; no config yet.
+- **Storybook**: catalogue to view components in isolation (`*.stories.tsx`, port 6006). Not set up yet; the old v8 packages were removed in the Vite 8 upgrade.
 - **Lint options**: (1) in the build: blocks deploys; (2) GitHub Actions CI: recommended; (3) pre-commit hook (husky): fastest, skippable.
 
 ## Windows gotcha: `D:\` vs `d:\` (drive-letter case)
@@ -70,14 +71,14 @@ Windows treats `D:\02_Personal\…` and `d:\02_Personal\…` as the same folder,
 
 | Where it bit us | Symptom | Fix |
 |---|---|---|
-| `vite-tsconfig-paths` 4.3.2 (build) | `npm run build` from `d:\` failed: "Rollup failed to resolve import @components/…" (file seen as outside the project, aliases skipped) | Upgraded to 6.1.1: builds from `d:\` and `D:\` byte-identical |
+| `vite-tsconfig-paths` 4.3.2 (build) | `npm run build` from `d:\` failed: "Rollup failed to resolve import @components/…" (file seen as outside the project, aliases skipped) | Upgraded to 6.1.1: builds from `d:\` and `D:\` byte-identical. Since Vite 8 the plugin is gone; the built-in `resolve.tsconfigPaths` also builds from both |
 | Vite dev server + inline `<script type="module">` in index.html | Red overlay "No matching HTML proxy module found … index.html?html-proxy" when dev runs from `d:\` | Removed the unused inline `import 'flowbite'` script |
 | Claude Code's built-in worktree isolation for agents | Refused: "git resolves its working tree to D:/…" (created as `d:/…`) | Created the worktree manually with an uppercase path outside the repo (`git worktree add -b <branch> D:/…/gately_visitor_ui-blockN <base>`) |
 
 Rule of thumb: if a tool behaves oddly, check whether the path starts `d:` or `D:` (e.g. open the terminal with `cd D:\02_Personal\…`). Vercel (Linux) is never affected.
 
 ## Packages and tools (one-liners)
-Checked against `package.json` on GitHub main after PR #6: 13 dependencies, 25 devDependencies, 1 optional. Every installed package appears below exactly once.
+Checked against `package.json` after the Vite 8 / ESLint 10 upgrade: 11 dependencies, 19 devDependencies. Every installed package appears below exactly once.
 
 **App code (bundled into the site)**
 | Package | What it is / where used |
@@ -94,15 +95,13 @@ Checked against `package.json` on GitHub main after PR #6: 13 dependencies, 25 d
 **Build tooling**
 | Package | What it is |
 |---|---|
-| `vite` | Dev server + bundler (`src/` → `dist/`) |
+| `vite` | Dev server + bundler (`src/` → `dist/`); v8 bundles with Rolldown and reads the tsconfig aliases itself (`resolve.tsconfigPaths`) |
 | `@vitejs/plugin-react` | Vite plugin: React Fast Refresh + JSX transform |
 | `@tanstack/router-plugin` | Vite plugin that generates `src/routeTree.gen.ts` from `src/routes/` |
-| `vite-tsconfig-paths` | Vite plugin that reads the aliases from tsconfig.json (v6.1.1 fixes the `d:` vs `D:` issue) |
 | `typescript` | Type checker (`tsc` in `npm run build`); never shipped |
 | `tailwindcss` | Utility classes → CSS at build; config in tailwind.config.js |
 | `@tailwindcss/forms` | Tailwind plugin: sane default styles for inputs/selects |
 | `postcss`, `autoprefixer` | CSS pipeline that runs Tailwind / adds browser prefixes |
-| `@rollup/rollup-linux-x64-gnu` (optional) | Rollup's Linux binary; works around an npm bug so Vercel's Linux build finds it |
 
 **Type definitions (types only, no code)**
 | Package | Types for |
@@ -114,20 +113,15 @@ Checked against `package.json` on GitHub main after PR #6: 13 dependencies, 25 d
 **Code quality**
 | Package | What it is |
 |---|---|
-| `eslint` | Linter (`npm run lint`, config `.eslintrc.cjs`) |
-| `@typescript-eslint/parser` | Lets ESLint read TypeScript/TSX |
-| `@typescript-eslint/eslint-plugin` | TypeScript-aware lint rules |
+| `eslint` | Linter (`npm run lint`, flat config `eslint.config.js`) |
+| `@eslint/js` | ESLint's own recommended rules |
+| `typescript-eslint` | Lets ESLint read TypeScript/TSX + TypeScript-aware rules (one package; replaced the separate parser and plugin) |
+| `globals` | List of browser globals (`window`, `document`) so ESLint knows they exist |
 | `eslint-plugin-react-hooks` | Rules of hooks (dependency lists, no hooks in conditions) |
 | `eslint-plugin-react-refresh` | Warns when a file's exports would break Fast Refresh |
 | `knip` | Finds unused files/exports/dependencies (`npm run knip`, config `knip.json`; low memory: `KNIP_DISABLE_RAW_TRANSFER=1`) |
-
-**Kept for a future Storybook setup (unused today; ignored in knip.json)**
-| Package | What it is |
-|---|---|
-| `storybook` | Storybook CLI (`npm run storybook` / `build-storybook`; no `.storybook/` config yet) |
-| `@storybook/react`, `@storybook/react-vite` | React + Vite framework integration |
-| `@storybook/addon-essentials`, `addon-interactions`, `addon-links`, `addon-onboarding`, `@storybook/blocks`, `@storybook/test` | Standard Storybook add-ons (docs, controls, interaction tests, links, onboarding tour) |
-| `storybook-tailwind-dark-mode` | Third-party add-on: dark-mode toggle for Tailwind in Storybook |
+| `prettier` | Code formatter (`npm run format` / `format:check`, config `.prettierrc`) |
+| `prettier-plugin-tailwindcss` | Prettier plugin that sorts Tailwind class names into a standard order |
 
 **Services, hosting and developer tools (not npm packages)**
 | Name | What it is |
@@ -160,6 +154,10 @@ Checked against `package.json` on GitHub main after PR #6: 13 dependencies, 25 d
 | `notistack` | Toast provider, never used | PR #2 |
 | Catalyst (copied-in Tailwind UI kit) + `clsx`, `@formkit/auto-animate`, `simplebar-react` | Only used by the comparison table | PR #5 |
 | ui-avatars.com | External service for the blog author avatar; replaced by a local "GT" badge | PR #7 |
+| Storybook 8 packages (9) + `storybook-tailwind-dark-mode` | Only accept Vite ≤ 6; blocked the Vite 8 upgrade. Storybook to be set up fresh | Vite 8 PR |
+| `vite-tsconfig-paths` | Vite 8 reads tsconfig aliases itself (`resolve.tsconfigPaths: true`); works from `d:\` too | Vite 8 PR |
+| `@rollup/rollup-linux-x64-gnu` | Linux Rollup binary for Vercel; Vite 8 uses Rolldown | Vite 8 PR |
+| `@typescript-eslint/parser` + `eslint-plugin`, `.eslintrc.cjs` | Replaced by `typescript-eslint` + `eslint.config.js` (ESLint 10) | Vite 8 PR |
 
 ## TanStack Router
 - File-based routing: each file in `src/routes/` is a route (`index.tsx` = `/`, `_landing/about.tsx` = `/about`).
@@ -433,10 +431,10 @@ How they combine: an `interface`/`type` *defines* a shape → an *annotation* ap
 - Whole site ≈ 2.2 MB; largest file `gately_workflow.png` (728 KB).
 
 ## node_modules/
-- All installed packages (39 direct, several hundred in total). Gitignored; rebuild with `npm install` / `npm ci`.
+- All installed packages (30 direct, several hundred in total). Gitignored; rebuild with `npm install` / `npm ci`.
 - Plain folders (`react/`): one package each; hoisted to the top level so shared deps install once.
 - `@scope/` folders (`@tanstack/react-router`): organisation namespace; each package is still independent.
-- Platform binaries: only Windows versions locally (`@esbuild/win32-x64`); the Linux rollup binary only installs on Vercel.
+- Platform binaries: only Windows versions locally (`@esbuild/win32-x64`, Rolldown's Windows binding); Vercel's Linux build installs the Linux ones.
 - `.bin/`: command launchers (`vite`, `tsc`, `eslint`) used by npm scripts and `npx`.
 - `.vite/`: the dev server's pre-bundled dependency cache; dev only, never in `dist/`.
 - `.package-lock.json`: npm's record of what's installed here (not the committed lock file).
@@ -446,9 +444,10 @@ How they combine: an `interface`/`type` *defines* a shape → an *annotation* ap
 - Demo site: no form stores or sends data; no analytics.
 - Domain `https://gately-website.vercel.app`; `support@gately.app` kept.
 - Content facts (Pricing is the source of truth): Basic $29/mo · every new account gets a 14-day Premium trial, no card · hosted only · upgrades immediately, downgrades at the end of the billing cycle.
-- Kept on purpose: Caddyfile; Storybook packages; `@rollup/rollup-linux-x64-gnu`; home brand logos + placeholder testimonials; signup's fictional brands; react-scroll + hash scrolling; `useCallback` in TestimonialSection; Contact's cdnjs flags; `features.json` key `your_product`.
+- Dev server keeps `host: true` (open the site from a phone on the same Wi-Fi). Its Vite 5 security holes were closed by upgrading to Vite 8, not by going local-only; `npm audit` = 0.
+- Kept on purpose: Caddyfile; home brand logos + placeholder testimonials; signup's fictional brands; react-scroll + hash scrolling; `useCallback` in TestimonialSection; Contact's cdnjs flags; `features.json` key `your_product`.
 
-## Light mode (planned, after the Prettier PR)
+## Light mode (planned)
 - **Approach: colour tokens (option B).** ~8 named colours (`background`, `surface`, `foreground`, `muted-foreground`, `border`, `accent`, …) defined once as CSS variables in `index.css` with a light and a dark value, exposed as Tailwind colours (`bg-background`, `text-foreground`, …). Components use the tokens; switching theme swaps the variables. Replaces the hard-coded dark colours in ~24 components and ~53 raw colour values.
 - **Dark mode = today's look, unchanged.** Light mode: off-white background (start with `#FAFAF9`, tune by eye), white surfaces, gray-900 text, gray-600 secondary text, gray-200 borders, emerald-600 accent (emerald-400 is too pale on white).
 - **Switching:** Tailwind `darkMode: "class"` + `class="dark"` on `<html>`; sun/moon toggle in the Header (desktop + mobile menu); first visit follows the device setting (`prefers-color-scheme`), the user's choice is remembered in `localStorage`; a small inline script in `index.html` sets the class before React loads (no flash).
@@ -458,11 +457,10 @@ How they combine: an `interface`/`type` *defines* a shape → an *annotation* ap
 
 ## Possible improvements
 - Restyle the signup page (`/signup`) to match the rest of the site.
-- Storybook setup (`npx storybook init`; packages already installed).
+- Storybook setup (`npm create storybook@latest`, current version).
 - Lint in CI (GitHub Actions), then a README badge.
 - Real Open Graph card image in `public/`, then re-add the image meta tags.
 - Merge the background components (and the inline copy in About) into one, e.g. `<DecorativeBackground grid blob fadeFrom="top-right" />`.
-- Prettier: **planned next**, before light mode: Prettier 3 + `prettier-plugin-tailwindcss` (sorts class names), defaults, `npm run format` / `format:check`; one config commit + one formatting-only commit.
 - WebP for `gately_workflow.png` (728 KB) and `kiosk.png` (376 KB).
 - Route code splitting (`autoCodeSplitting: true`) to shrink the bundle; check every page's styles still load.
 - Render Header/Footer once in the `_landing` layout instead of in each page.

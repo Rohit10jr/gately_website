@@ -4,7 +4,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const root = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "../..",
+);
 const src = path.join(root, "src");
 const routesDir = path.join(src, "routes");
 // Same aliases as tsconfig.json "paths"
@@ -24,15 +27,27 @@ function walk(dir) {
 
 // Local .ts/.tsx files imported by `file`, in source order.
 function localImports(file) {
-  const code = fs.readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, "");
-  const specs = [...code.matchAll(/import\s+(?:[^'"]*?\s+from\s+)?["']([^"']+)["']/g)].map((m) => m[1]);
+  const code = fs
+    .readFileSync(file, "utf8")
+    .replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, "");
+  const specs = [
+    ...code.matchAll(/import\s+(?:[^'"]*?\s+from\s+)?["']([^"']+)["']/g),
+  ].map((m) => m[1]);
   const out = [];
   for (const spec of specs) {
     let base = null;
     if (spec.startsWith(".")) base = path.resolve(path.dirname(file), spec);
-    else for (const [a, dir] of aliases) if (spec.startsWith(a)) { base = path.join(dir, spec.slice(a.length)); break; }
+    else
+      for (const [a, dir] of aliases)
+        if (spec.startsWith(a)) {
+          base = path.join(dir, spec.slice(a.length));
+          break;
+        }
     if (!base) continue; // npm package
-    const hit = [""].concat(exts).map((e) => base + e).find((p) => /\.tsx?$/.test(p) && fs.existsSync(p));
+    const hit = [""]
+      .concat(exts)
+      .map((e) => base + e)
+      .find((p) => /\.tsx?$/.test(p) && fs.existsSync(p));
     if (hit && !out.includes(hit)) out.push(hit);
   }
   return out;
@@ -42,7 +57,9 @@ function tree(file, prefix, seen, lines) {
   localImports(file).forEach((child, i, arr) => {
     const last = i === arr.length - 1;
     const repeat = seen.has(child);
-    lines.push(`${prefix}${last ? "└─ " : "├─ "}${rel(child)}${repeat ? "  (repeat)" : ""}`);
+    lines.push(
+      `${prefix}${last ? "└─ " : "├─ "}${rel(child)}${repeat ? "  (repeat)" : ""}`,
+    );
     reached.add(child);
     if (!repeat) {
       seen.add(child);
@@ -53,16 +70,26 @@ function tree(file, prefix, seen, lines) {
 
 // File path -> URL, following TanStack Router's file naming.
 function urlFor(file) {
-  const r = path.relative(routesDir, file).replace(/\.tsx?$/, "").split(path.sep).join("/");
+  const r = path
+    .relative(routesDir, file)
+    .replace(/\.tsx?$/, "")
+    .split(path.sep)
+    .join("/");
   if (r === "__root") return "__root (wraps every page; imports the 404 page)";
-  const segs = r.split("/").flatMap((s) => s.split(".")).filter((s) => !s.startsWith("_") && s !== "index");
+  const segs = r
+    .split("/")
+    .flatMap((s) => s.split("."))
+    .filter((s) => !s.startsWith("_") && s !== "index");
   const url = "/" + segs.join("/");
-  if (/(^|\/)_[^/]+$/.test(r)) return `${path.basename(r)} (pathless layout, no URL)`;
+  if (/(^|\/)_[^/]+$/.test(r))
+    return `${path.basename(r)} (pathless layout, no URL)`;
   return fs.existsSync(path.join(routesDir, r)) ? `${url} (layout)` : url;
 }
 
 const reached = new Set();
-const routeFiles = walk(routesDir).filter((f) => /\.tsx?$/.test(f)).sort();
+const routeFiles = walk(routesDir)
+  .filter((f) => /\.tsx?$/.test(f))
+  .sort();
 const sections = routeFiles.map((f) => {
   reached.add(f);
   const lines = [rel(f)];
@@ -70,10 +97,27 @@ const sections = routeFiles.map((f) => {
   return `### \`${urlFor(f)}\`\n\n\`\`\`\n${lines.join("\n")}\n\`\`\``;
 });
 
-const allComponents = walk(path.join(src, "components")).filter((f) => /\.tsx?$/.test(f));
+const allComponents = walk(path.join(src, "components")).filter((f) =>
+  /\.tsx?$/.test(f),
+);
 const unreached = allComponents.filter((f) => !reached.has(f)).map(rel);
 const usage = allComponents
-  .map((f) => [rel(f), routeFiles.filter((r) => { const s = new Set(); (function go(x) { for (const c of localImports(x)) if (!s.has(c)) { s.add(c); go(c); } })(r); return s.has(f); }).map(urlFor)])
+  .map((f) => [
+    rel(f),
+    routeFiles
+      .filter((r) => {
+        const s = new Set();
+        (function go(x) {
+          for (const c of localImports(x))
+            if (!s.has(c)) {
+              s.add(c);
+              go(c);
+            }
+        })(r);
+        return s.has(f);
+      })
+      .map(urlFor),
+  ])
   .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
 
 const md = [
@@ -88,13 +132,19 @@ const md = [
   "",
   "| Component | Used by routes |",
   "|---|---|",
-  ...usage.map(([c, rs]) => `| \`${c}\` | ${rs.length ? rs.join(", ") : "**none**"} |`),
+  ...usage.map(
+    ([c, rs]) => `| \`${c}\` | ${rs.length ? rs.join(", ") : "**none**"} |`,
+  ),
   "",
   "## Components not reached from any route",
   "",
-  unreached.length ? unreached.map((u) => `- \`${u}\``).join("\n") : "None: every file in `components/` is used by at least one route.",
+  unreached.length
+    ? unreached.map((u) => `- \`${u}\``).join("\n")
+    : "None: every file in `components/` is used by at least one route.",
   "",
 ].join("\n");
 
 fs.writeFileSync(path.join(root, "docs/ROUTE_MAP.md"), md);
-console.log(`Wrote docs/ROUTE_MAP.md: ${routeFiles.length} routes, ${allComponents.length} component files, ${unreached.length} unreached`);
+console.log(
+  `Wrote docs/ROUTE_MAP.md: ${routeFiles.length} routes, ${allComponents.length} component files, ${unreached.length} unreached`,
+);

@@ -6,54 +6,53 @@ export default function Terms() {
     <>
       <Header />
 
-      <div className="bg-gray-900 h-full flex flex-col justify-between">
+      <div className="flex h-full flex-col justify-between bg-gray-900">
         <div className="relative isolate pt-12">
           <div className="py-24 sm:py-32">
-            <div className="mx-auto max-w-7xl px-6 lg:px-8 text-white text-md lg:text-xl font-light">
+            <div className="text-md mx-auto max-w-7xl px-6 font-light text-white lg:px-8 lg:text-xl">
               <h1 className="text-3xl font-bold">Terms and Conditions</h1>
               <br />
               <p>Effective Date: March 23, 2026</p>
               <br />
               Welcome to Gately. By accessing or using our visitor management
               platform and related services ("Services"), you agree to be bound
-              by these Terms and Conditions ("Terms"). Please read them carefully
-              before using the Services.
+              by these Terms and Conditions ("Terms"). Please read them
+              carefully before using the Services.
               <br />
               <br />
-
               <h2 className="text-2xl font-bold">1. Acceptance of Terms</h2>
               <br />
               By creating an account, installing our software, or otherwise
-              accessing the Services, you confirm that you have read, understood,
-              and agree to these Terms and our Privacy Policy. If you are using
-              the Services on behalf of an organisation, you represent that you
-              have authority to bind that organisation to these Terms.
+              accessing the Services, you confirm that you have read,
+              understood, and agree to these Terms and our Privacy Policy. If
+              you are using the Services on behalf of an organisation, you
+              represent that you have authority to bind that organisation to
+              these Terms.
               <br />
               <br />
-
               <h2 className="text-2xl font-bold">2. Description of Services</h2>
               <br />
               Gately provides a privacy-first visitor management system that
-              enables organisations to manage visitor check-ins, pre-registration,
-              host notifications, access logs, and related front-desk workflows.
-              The Services are provided as a hosted, cloud-based platform.
+              enables organisations to manage visitor check-ins,
+              pre-registration, host notifications, access logs, and related
+              front-desk workflows. The Services are provided as a hosted,
+              cloud-based platform.
               <br />
               <br />
-
               <h2 className="text-2xl font-bold">3. Eligibility</h2>
               <br />
               You must be at least 18 years old and legally capable of entering
               into a binding contract to use the Services. The Services are
-              intended for business and organisational use and are not directed at
-              individual consumers for personal purposes.
+              intended for business and organisational use and are not directed
+              at individual consumers for personal purposes.
               <br />
               <br />
-
               <h2 className="text-2xl font-bold">4. Your Account</h2>
               <br />
               <strong className="font-bold">Account Registration:</strong> You
-              are responsible for maintaining the confidentiality of your account
-              credentials and for all activity that occurs under your account.
+              are responsible for maintaining the confidentiality of your
+              account credentials and for all activity that occurs under your
+              account.
               <br />
               <br />
               <strong className="font-bold">Accuracy:</strong> You agree to
@@ -66,8 +65,9 @@ export default function Terms() {
               aware of any unauthorised use of your account.
               <br />
               <br />
-
-              <h2 className="text-2xl font-bold">5. Visitor Data and Privacy</h2>
+              <h2 className="text-2xl font-bold">
+                5. Visitor Data and Privacy
+              </h2>
               <br />
               <strong className="font-bold">Data Controller:</strong> When you
               use Gately to collect visitor information, your organisation acts
@@ -84,18 +84,17 @@ export default function Terms() {
               <br />
               <br />
               <strong className="font-bold">Visitor Consent:</strong> You are
-              responsible for informing visitors about how their data is collected,
-              used, and retained at your premises, and for displaying any legally
-              required notices at the point of check-in.
+              responsible for informing visitors about how their data is
+              collected, used, and retained at your premises, and for displaying
+              any legally required notices at the point of check-in.
               <br />
               <br />
-
               <h2 className="text-2xl font-bold">6. Acceptable Use</h2>
               <br />
               You agree not to use the Services to:
               <br />
               <br />
-              <ul className="list-disc list-inside space-y-2 ml-4">
+              <ul className="ml-4 list-inside list-disc space-y-2">
                 <li>
                   Collect visitor data beyond what is necessary for legitimate
                   access management purposes.
@@ -121,10 +120,7 @@ export default function Terms() {
                 </li>
               </ul>
               <br />
-
-              <h2 className="text-2xl font-bold">
-                7. Intellectual Property
-              </h2>
+              <h2 className="text-2xl font-bold">7. Intellectual Property</h2>
               <br />
               All intellectual property rights in the Services, including
               software, designs, trademarks, and documentation, are owned by or
@@ -133,16 +129,15 @@ export default function Terms() {
               content that you input into the Services.
               <br />
               <br />
-
               <h2 className="text-2xl font-bold">8. Fees and Payment</h2>
               <br />
               Certain features or tiers of the Services may require payment.
               Where applicable, fees, billing cycles, and payment terms will be
               set out in a separate order form or subscription agreement. All
-              fees are non-refundable unless otherwise stated or required by law.
+              fees are non-refundable unless otherwise stated or required by
+              law.
               <br />
               <br />
-
               <h2 className="text-2xl font-bold">
                 9. Disclaimer of Warranties
               </h2>
@@ -154,33 +149,30 @@ export default function Terms() {
               will be uninterrupted, error-free, or free of harmful components.
               <br />
               <br />
-
               <h2 className="text-2xl font-bold">
                 10. Limitation of Liability
               </h2>
               <br />
               To the maximum extent permitted by applicable law, Gately and its
-              affiliates, directors, employees, and licensors shall not be liable
-              for any indirect, incidental, special, consequential, or punitive
-              damages arising out of or in connection with your use of the
-              Services, even if advised of the possibility of such damages. Our
-              total aggregate liability shall not exceed the greater of the
-              amount you paid us in the twelve months preceding the claim or
-              USD $100.
+              affiliates, directors, employees, and licensors shall not be
+              liable for any indirect, incidental, special, consequential, or
+              punitive damages arising out of or in connection with your use of
+              the Services, even if advised of the possibility of such damages.
+              Our total aggregate liability shall not exceed the greater of the
+              amount you paid us in the twelve months preceding the claim or USD
+              $100.
               <br />
               <br />
-
               <h2 className="text-2xl font-bold">11. Indemnification</h2>
               <br />
-              You agree to indemnify and hold harmless Gately and its
-              affiliates from any claims, damages, losses, and expenses
-              (including reasonable legal fees) arising out of your use of the
-              Services, your violation of these Terms, or your violation of any
+              You agree to indemnify and hold harmless Gately and its affiliates
+              from any claims, damages, losses, and expenses (including
+              reasonable legal fees) arising out of your use of the Services,
+              your violation of these Terms, or your violation of any
               third-party rights, including the privacy rights of visitors whose
               data you collect.
               <br />
               <br />
-
               <h2 className="text-2xl font-bold">12. Termination</h2>
               <br />
               We may suspend or terminate your access to the Services at any
@@ -190,10 +182,7 @@ export default function Terms() {
               continue to apply, including Sections 7, 9, 10, and 11.
               <br />
               <br />
-
-              <h2 className="text-2xl font-bold">
-                13. Changes to These Terms
-              </h2>
+              <h2 className="text-2xl font-bold">13. Changes to These Terms</h2>
               <br />
               We may update these Terms from time to time. We will notify
               subscribers via email of material changes. Continued use of the
@@ -201,7 +190,6 @@ export default function Terms() {
               revised Terms. We encourage you to review this page periodically.
               <br />
               <br />
-
               <h2 className="text-2xl font-bold">14. Governing Law</h2>
               <br />
               These Terms are governed by and construed in accordance with
@@ -210,7 +198,6 @@ export default function Terms() {
               relevant to Gately's registered place of business.
               <br />
               <br />
-
               <h2 className="text-2xl font-bold">15. Contact Us</h2>
               <br />
               If you have any questions about these Terms, please contact us at{" "}

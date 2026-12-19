@@ -23,8 +23,8 @@ export default function BlogPost({ slug }: Props) {
     return (
       <>
         <Header />
-        <div className="bg-gray-900 min-h-screen overflow-hidden flex flex-col justify-between">
-          <div className="relative isolate flex flex-1 items-center justify-center px-6 pt-32 pb-24">
+        <div className="flex min-h-screen flex-col justify-between overflow-hidden bg-gray-900">
+          <div className="relative isolate flex flex-1 items-center justify-center px-6 pb-24 pt-32">
             <BackgroundLayout />
             <div className="text-center">
               <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
@@ -53,39 +53,41 @@ export default function BlogPost({ slug }: Props) {
   const headings = post.content.flatMap((block) =>
     block.type === "heading" && block.text
       ? [{ id: headingId(block.text), text: block.text }]
-      : []
+      : [],
   );
 
   return (
     <>
       <Header />
 
-      <div className="bg-gray-900 min-h-screen flex flex-col justify-between">
+      <div className="flex min-h-screen flex-col justify-between bg-gray-900">
         <div className="relative isolate pt-12">
           <div className="py-16 sm:py-24">
             <div className="mx-auto max-w-3xl px-6 lg:px-8">
-
               {/* Back link */}
               <Link
                 to="/blog"
-                className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-emerald-400 transition-colors mb-10 group"
+                className="group mb-10 inline-flex items-center gap-2 text-sm text-gray-400 transition-colors hover:text-emerald-400"
               >
-                <ArrowLeftIcon className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" />
+                <ArrowLeftIcon className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
                 Back to blog
               </Link>
 
               {/* Category + date */}
-              <div className="flex items-center gap-3 mb-4">
-                <span className="inline-block px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold tracking-wide">
+              <div className="mb-4 flex items-center gap-3">
+                <span className="inline-block rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-semibold tracking-wide text-emerald-400">
                   {post.category.title}
                 </span>
-                <time dateTime={post.datetime} className="text-sm text-gray-500">
+                <time
+                  dateTime={post.datetime}
+                  className="text-sm text-gray-500"
+                >
                   {post.date}
                 </time>
               </div>
 
               {/* Title */}
-              <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl leading-snug">
+              <h1 className="text-3xl font-bold leading-snug tracking-tight text-white sm:text-4xl">
                 {post.title}
               </h1>
 
@@ -106,16 +108,16 @@ export default function BlogPost({ slug }: Props) {
               </div>
 
               {/* Cover image */}
-              <div className="mt-10 rounded-2xl overflow-hidden ring-1 ring-white/10">
+              <div className="mt-10 overflow-hidden rounded-2xl ring-1 ring-white/10">
                 <img
                   src={post.image}
                   alt={post.title}
-                  className="w-full aspect-[16/9] object-cover"
+                  className="aspect-[16/9] w-full object-cover"
                 />
               </div>
 
               {/* Description lead */}
-              <p className="mt-10 text-lg leading-8 text-gray-300 border-l-2 border-emerald-500 pl-5 italic">
+              <p className="mt-10 border-l-2 border-emerald-500 pl-5 text-lg italic leading-8 text-gray-300">
                 {post.description}
               </p>
 
@@ -141,7 +143,7 @@ export default function BlogPost({ slug }: Props) {
                           // The Header smooth-scrolls to the hash with an offset for the fixed header
                           hashScrollIntoView={false}
                           resetScroll={false}
-                          className="text-sm text-gray-400 hover:text-emerald-400 transition-colors"
+                          className="text-sm text-gray-400 transition-colors hover:text-emerald-400"
                         >
                           {heading.text}
                         </Link>
@@ -159,7 +161,7 @@ export default function BlogPost({ slug }: Props) {
                       <h2
                         key={i}
                         id={headingId(block.text)}
-                        className="text-xl font-bold text-white pt-4"
+                        className="pt-4 text-xl font-bold text-white"
                       >
                         {block.text}
                       </h2>
@@ -168,10 +170,7 @@ export default function BlogPost({ slug }: Props) {
 
                   if (block.type === "paragraph") {
                     return (
-                      <p
-                        key={i}
-                        className="text-base leading-8 text-gray-300"
-                      >
+                      <p key={i} className="text-base leading-8 text-gray-300">
                         {block.text}
                       </p>
                     );
@@ -183,9 +182,9 @@ export default function BlogPost({ slug }: Props) {
                         {block.items.map((item, j) => (
                           <li
                             key={j}
-                            className="flex items-start gap-3 text-base text-gray-300 leading-7"
+                            className="flex items-start gap-3 text-base leading-7 text-gray-300"
                           >
-                            <span className="mt-2 flex-shrink-0 w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                            <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-emerald-500" />
                             {item}
                           </li>
                         ))}
@@ -198,16 +197,15 @@ export default function BlogPost({ slug }: Props) {
               </div>
 
               {/* Bottom nav */}
-              <div className="mt-16 pt-8 border-t border-white/5 flex items-center justify-between">
+              <div className="mt-16 flex items-center justify-between border-t border-white/5 pt-8">
                 <Link
                   to="/blog"
-                  className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-emerald-400 transition-colors group"
+                  className="group inline-flex items-center gap-2 text-sm text-gray-400 transition-colors hover:text-emerald-400"
                 >
-                  <ArrowLeftIcon className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" />
+                  <ArrowLeftIcon className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
                   All posts
                 </Link>
               </div>
-
             </div>
           </div>
         </div>

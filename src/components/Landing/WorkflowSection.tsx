@@ -17,12 +17,14 @@ const steps = [
   {
     icon: ClipboardDocumentListIcon,
     title: "Fill Details & Screening",
-    description: "Complete a digital form with visitor info and screening questions.",
+    description:
+      "Complete a digital form with visitor info and screening questions.",
   },
   {
     icon: BellAlertIcon,
     title: "Host Notified",
-    description: "The host receives an instant notification about the visitor's arrival.",
+    description:
+      "The host receives an instant notification about the visitor's arrival.",
   },
   {
     icon: UserGroupIcon,
@@ -32,12 +34,14 @@ const steps = [
   {
     icon: ArrowRightStartOnRectangleIcon,
     title: "Checkout",
-    description: "Visitor checks out digitally, updating the on-site log in real time.",
+    description:
+      "Visitor checks out digitally, updating the on-site log in real time.",
   },
   {
     icon: StarIcon,
     title: "Submit Feedback",
-    description: "Visitors leave a quick rating to help improve the experience.",
+    description:
+      "Visitors leave a quick rating to help improve the experience.",
   },
 ];
 
@@ -71,16 +75,16 @@ export default function WorkflowSection() {
           {steps.map((step, index) => (
             <div
               key={step.title}
-              className="relative flex flex-col items-center text-center p-4 rounded-xl border border-white/5 bg-white/[0.03] hover:bg-emerald-950/40 hover:border-emerald-800/40 transition-all duration-200"
+              className="relative flex flex-col items-center rounded-xl border border-white/5 bg-white/[0.03] p-4 text-center transition-all duration-200 hover:border-emerald-800/40 hover:bg-emerald-950/40"
             >
-              <span className="absolute -top-3 left-1/2 -translate-x-1/2 text-[10px] font-bold text-emerald-400 bg-gray-900 px-2 rounded-full border border-emerald-500/30">
+              <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full border border-emerald-500/30 bg-gray-900 px-2 text-[10px] font-bold text-emerald-400">
                 {index + 1}
               </span>
-              <step.icon className="w-7 h-7 text-emerald-400 mb-3 mt-2" />
-              <h3 className="text-sm font-semibold text-white leading-snug">
+              <step.icon className="mb-3 mt-2 h-7 w-7 text-emerald-400" />
+              <h3 className="text-sm font-semibold leading-snug text-white">
                 {step.title}
               </h3>
-              <p className="mt-1.5 text-xs text-gray-400 leading-relaxed">
+              <p className="mt-1.5 text-xs leading-relaxed text-gray-400">
                 {step.description}
               </p>
             </div>

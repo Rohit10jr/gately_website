@@ -16,17 +16,14 @@ import { InstallSection } from "@components/Landing/InstallSection";
 import TestimonialSection from "./TestimonialSection";
 import Header from "@components/Layouts/Header";
 import Footer from "./Footer";
-import {
-  ShieldCheckIcon,
-  LockClosedIcon,
-} from "@heroicons/react/24/outline";
+import { ShieldCheckIcon, LockClosedIcon } from "@heroicons/react/24/outline";
 
 export const Landing = () => {
   return (
     <>
       <Header />
 
-      <div className="bg-gray-900 overflow-hidden">
+      <div className="overflow-hidden bg-gray-900">
         <div className="relative isolate pt-12">
           <BackgroundLayout />
           <div className="pt-24 sm:pt-20 lg:pt-24">
@@ -43,15 +40,15 @@ export const Landing = () => {
               </div>
 
               <div className="pb-6 sm:pb-12">
-                <div className="mx-auto max-w-7xl px-6 lg:px-8 flex gap-4 sm:gap-8 justify-center">
+                <div className="mx-auto flex max-w-7xl justify-center gap-4 px-6 sm:gap-8 lg:px-8">
                   <div className="flex gap-6">
-                    <div className="flex items-center gap-2 text-gray-400 text-sm border border-gray-700 px-4 py-2 rounded-lg">
-                      <ShieldCheckIcon className="w-5 h-5 text-emerald-400" />
+                    <div className="flex items-center gap-2 rounded-lg border border-gray-700 px-4 py-2 text-sm text-gray-400">
+                      <ShieldCheckIcon className="h-5 w-5 text-emerald-400" />
                       Secure by Design
                     </div>
 
-                    <div className="flex items-center gap-2 text-gray-400 text-sm border border-gray-700 px-4 py-2 rounded-lg">
-                      <LockClosedIcon className="w-5 h-5 text-emerald-400" />
+                    <div className="flex items-center gap-2 rounded-lg border border-gray-700 px-4 py-2 text-sm text-gray-400">
+                      <LockClosedIcon className="h-5 w-5 text-emerald-400" />
                       Privacy Focused
                     </div>
                   </div>
@@ -63,7 +60,7 @@ export const Landing = () => {
                 alt="Gately dashboard screenshot"
                 width={1344}
                 height={545}
-                className="mt-4 bg-white/5 ring-1 ring-white/10 rounded-xl shadow-2xl"
+                className="mt-4 rounded-xl bg-white/5 shadow-2xl ring-1 ring-white/10"
               />
             </div>
           </div>
@@ -114,7 +111,7 @@ export const Landing = () => {
               </div>
             </div>
             <div className="relative pt-16">
-              <div className="mx-auto max-w-4xl px-6 lg:px-8 flex justify-center">
+              <div className="mx-auto flex max-w-4xl justify-center px-6 lg:px-8">
                 <img
                   loading="lazy"
                   src={kiosk_image}
@@ -125,8 +122,6 @@ export const Landing = () => {
             </div>
           </div>
         </SquareBackground>
-
-
 
         <BackgroundHighlight>
           <div className="pt-48">
@@ -159,7 +154,7 @@ export const Landing = () => {
         <InstallSection />
 
         <SquareBackgroundInverted>
-          <div className="pt-24 pb-24">
+          <div className="pb-24 pt-24">
             <div className="mx-auto max-w-7xl px-6 lg:px-8">
               <div className="mx-auto max-w-2xl sm:text-center">
                 <EmailSignupForm

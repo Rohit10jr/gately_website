@@ -62,57 +62,51 @@ export default function TestimonialSection() {
     >
       {/* Subtle background glow */}
       <div className="pointer-events-none absolute inset-0 flex justify-center">
-        <div className="w-[40rem] h-[20rem] rounded-full bg-emerald-500/[0.07] blur-7xl" />
+        <div className="h-[20rem] w-[40rem] rounded-full bg-emerald-500/[0.07] blur-7xl" />
       </div>
 
-      <div className="mx-auto max-w-4xl px-6 lg:px-8 relative">
+      <div className="relative mx-auto max-w-4xl px-6 lg:px-8">
         {/* Top accent line */}
-        <div className="mx-auto w-16 h-px bg-gradient-to-r from-transparent via-emerald-500 to-transparent mb-12" />
+        <div className="mx-auto mb-12 h-px w-16 bg-gradient-to-r from-transparent via-emerald-500 to-transparent" />
 
-        <figure className="flex flex-col items-center text-center min-h-[280px] sm:min-h-[240px]">
+        <figure className="flex min-h-[280px] flex-col items-center text-center sm:min-h-[240px]">
           {/* Stars */}
-          <div className="flex gap-1 mb-8">
+          <div className="mb-8 flex gap-1">
             {Array.from({ length: t.stars }).map((_, i) => (
-              <StarIcon key={i} className="w-5 h-5 text-emerald-400" />
+              <StarIcon key={i} className="h-5 w-5 text-emerald-400" />
             ))}
           </div>
 
           {/* Quote — fade transition via key */}
-          <blockquote
-            key={active}
-            className="relative animate-fade-in"
-          >
+          <blockquote key={active} className="relative animate-fade-in">
             <span
               aria-hidden="true"
-              className="absolute -top-8 -left-4 text-6xl font-serif text-emerald-500/20 leading-none select-none"
+              className="absolute -left-4 -top-8 select-none font-serif text-6xl leading-none text-emerald-500/20"
             >
               &ldquo;
             </span>
-            <p className="text-xl sm:text-2xl font-medium leading-relaxed text-white tracking-tight">
+            <p className="text-xl font-medium leading-relaxed tracking-tight text-white sm:text-2xl">
               {t.quote}
             </p>
           </blockquote>
 
           {/* Divider */}
-          <div className="mt-10 w-12 h-px bg-white/10" />
+          <div className="mt-10 h-px w-12 bg-white/10" />
 
           {/* Author */}
           <figcaption
             key={`author-${active}`}
-            className="mt-8 flex flex-col items-center gap-1 animate-fade-in"
+            className="mt-8 flex animate-fade-in flex-col items-center gap-1"
           >
-            <div className="text-base font-semibold text-white">
-              {t.author}
-            </div>
+            <div className="text-base font-semibold text-white">{t.author}</div>
             <div className="text-sm text-gray-400">
-              {t.role},{" "}
-              <span className="text-emerald-400/80">{t.company}</span>
+              {t.role}, <span className="text-emerald-400/80">{t.company}</span>
             </div>
           </figcaption>
         </figure>
 
         {/* Indicator dots */}
-        <div className="flex justify-center gap-3 mt-10">
+        <div className="mt-10 flex justify-center gap-3">
           {testimonials.map((_, i) => (
             <button
               key={i}
@@ -128,7 +122,7 @@ export default function TestimonialSection() {
         </div>
 
         {/* Bottom accent line */}
-        <div className="mx-auto w-16 h-px bg-gradient-to-r from-transparent via-emerald-500 to-transparent mt-12" />
+        <div className="mx-auto mt-12 h-px w-16 bg-gradient-to-r from-transparent via-emerald-500 to-transparent" />
       </div>
     </div>
   );

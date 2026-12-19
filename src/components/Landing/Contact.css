@@ -9,12 +9,26 @@
   --react-international-phone-border-radius: 0;
   --react-international-phone-font-size: 0.875rem;
   --react-international-phone-country-selector-background-color: rgb(31 41 55);
-  --react-international-phone-country-selector-background-color-hover: rgb(55 65 81);
-  --react-international-phone-country-selector-arrow-color: rgba(255, 255, 255, 0.5);
+  --react-international-phone-country-selector-background-color-hover: rgb(
+    55 65 81
+  );
+  --react-international-phone-country-selector-arrow-color: rgba(
+    255,
+    255,
+    255,
+    0.5
+  );
   --react-international-phone-dropdown-item-background-color: rgb(31 41 55);
   --react-international-phone-dropdown-item-text-color: #ffffff;
-  --react-international-phone-selected-dropdown-item-background-color: rgb(55 65 81);
-  --react-international-phone-dropdown-item-dial-code-color: rgba(255, 255, 255, 0.45);
+  --react-international-phone-selected-dropdown-item-background-color: rgb(
+    55 65 81
+  );
+  --react-international-phone-dropdown-item-dial-code-color: rgba(
+    255,
+    255,
+    255,
+    0.45
+  );
   --react-international-phone-dropdown-shadow: 0 8px 32px rgba(0, 0, 0, 0.7);
 }
 
@@ -29,7 +43,7 @@
 /* Country selector button — rounded left side */
 .gately-phone-wrapper .react-international-phone-country-selector-button {
   border: none;
-  border-right: 1px solid rgba(255, 255, 255, 0.10);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 0.5rem 0 0 0.5rem;
   padding: 0 0.75rem;
   background-color: rgb(31 41 55);
@@ -82,26 +96,32 @@
   padding: 4px 0;
 }
 
-.gately-phone-wrapper .react-international-phone-country-selector-dropdown__list-item {
+.gately-phone-wrapper
+  .react-international-phone-country-selector-dropdown__list-item {
   color: #ffffff;
   padding: 6px 12px;
   font-size: 0.875rem;
 }
 
-.gately-phone-wrapper .react-international-phone-country-selector-dropdown__list-item:hover {
+.gately-phone-wrapper
+  .react-international-phone-country-selector-dropdown__list-item:hover {
   background-color: rgb(55 65 81);
   cursor: pointer;
 }
 
-.gately-phone-wrapper .react-international-phone-country-selector-dropdown__list-item--selected,
-.gately-phone-wrapper .react-international-phone-country-selector-dropdown__list-item--focused {
+.gately-phone-wrapper
+  .react-international-phone-country-selector-dropdown__list-item--selected,
+.gately-phone-wrapper
+  .react-international-phone-country-selector-dropdown__list-item--focused {
   background-color: rgb(55 65 81);
 }
 
-.gately-phone-wrapper .react-international-phone-country-selector-dropdown__list-item-country-name {
+.gately-phone-wrapper
+  .react-international-phone-country-selector-dropdown__list-item-country-name {
   color: #ffffff;
 }
 
-.gately-phone-wrapper .react-international-phone-country-selector-dropdown__list-item-dial-code {
+.gately-phone-wrapper
+  .react-international-phone-country-selector-dropdown__list-item-dial-code {
   color: rgba(255, 255, 255, 0.45);
 }
