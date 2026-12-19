@@ -6,6 +6,8 @@ Marketing site for **Gately**, a privacy-first visitor management system.
 Live at https://gately-website.vercel.app.
 
 Built with React 18, TypeScript, Vite, Tailwind CSS and TanStack Router.
+Light and dark theme: it follows the device setting until the visitor picks one
+with the toggle in the header (colour tokens in `src/index.css`).
 
 This is a demo site: forms (contact, newsletter, sign-up) only respond in the
 browser and never store or send data, and there is no analytics.

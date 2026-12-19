@@ -42,10 +42,10 @@ Every file has been walked through, in this order: root configs → build output
 | File | One line |
 |---|---|
 | `README.md` | Stack, scripts, structure, deployment, inspecting components |
-| `index.html` | The one HTML page; meta/SEO tags; favicon; loads `src/main.tsx` |
+| `index.html` | The one HTML page; theme script (sets `class="dark"` before first paint); meta/SEO tags; favicon; loads `src/main.tsx` |
 | `vite.config.ts` | Vite settings: port 3000, `host: true` (also reachable from other devices on the network), router plugin, React plugin, aliases via `resolve.tsconfigPaths` |
 | `tsconfig.json` | TypeScript rules + the only copy of the `@` / `@components` aliases; also checks `vite.config.ts` |
-| `tailwind.config.js` | Files to scan for classes + custom font / animations (`fade-in`, `logo-scroll`) / blur |
+| `tailwind.config.js` | Files to scan for classes + `darkMode: "class"` + theme colour tokens + custom font / animations (`fade-in`, `logo-scroll`) / blur |
 | `postcss.config.js` | Runs Tailwind + autoprefixer over CSS at build |
 | `eslint.config.js` | ESLint 10 flat config (standard Vite setup: recommended + TypeScript + hooks + react-refresh) |
 | `knip.json` | knip config (adds `docs/scripts/*.mjs` as entry files) |
@@ -173,7 +173,7 @@ Checked against `package.json` after the Vite 8 / ESLint 10 upgrade: 11 dependen
 | `main.tsx` | Entry: mounts `<App />` into `#root`, imports `index.css`, StrictMode |
 | `App.tsx` | Creates the router and renders `<RouterProvider>`; no other providers |
 | `routeTree.gen.ts` | Generated route map + route types |
-| `index.css` | Tailwind directives, page scrollbar colour, the background blob animation (`complex-animation`) |
+| `index.css` | Tailwind directives, theme colour tokens (light + dark values), page background and scrollbar colour, the background blob animation (`complex-animation`) |
 | `vite-env.d.ts` | Vite types (image imports, `import.meta.env`) |
 
 Folders: `routes/` (pages by URL), `components/` (UI), `assets/` (images).
@@ -228,16 +228,16 @@ Folders: `routes/` (pages by URL), `components/` (UI), `assets/` (images).
 | 173–260 | `declare module … FileRoutesByPath`: one entry per route file (id, path, fullPath, parent). Makes each route file's `createFileRoute("…")` string and its `useParams()` typed |
 | 262–306 | Assemble the real tree bottom-up and export `routeTree` |
 
-Parents: `rootRouteImport` = `__root.tsx` (top, Outlet + NotFound); `LandingRoute` = `_landing.tsx` (pathless group, no component); `LandingBlogRoute` = `_landing/blog.tsx` (`/blog` layout). `$slug` = dynamic URL segment. `blog.$slug.tsx`: the dot means "nested under blog" without a folder.
+Parents: `rootRouteImport` = `__root.tsx` (top, Outlet + NotFound); `LandingRoute` = `_landing.tsx` (pathless layout: Header + page + Footer via `SiteLayout`); `LandingBlogRoute` = `_landing/blog.tsx` (`/blog` layout). `$slug` = dynamic URL segment. `blog.$slug.tsx`: the dot means "nested under blog" without a folder.
 
 ### Route files (13)
 - Pattern (9 files): `createFileRoute("<id>")({ component: X })`. Route files only connect a URL to a component; pages live in `components/Landing/`.
 - `__root.tsx`: `component: Outlet`, `notFoundComponent: NotFound`.
-- `_landing.tsx`: pathless group, no component (passes through). Kept for grouping.
+- `_landing.tsx`: pathless layout; renders `<SiteLayout><Outlet /></SiteLayout>` (as found: no component, grouping only).
 - `_landing/blog.tsx`: `component: () => <Outlet />` (redundant but harmless; no component would do the same).
 - `_landing/blog/index.tsx`: id ends in `/` = index child of `/blog`.
 - `_landing/blog.$slug.tsx`: only route with logic; `Route.useParams()` → `<BlogPost slug={slug} />`; named function `BlogPostRoute` so DevTools shows a readable name.
-- Header/Footer are rendered by each page instead of once in `_landing` (duplication; see Possible improvements).
+- As found, Header/Footer were rendered by each page instead of once in `_landing`. Now `SiteLayout` (Layouts) renders them once (see "Layout and backgrounds" below).
 
 ### vite-env.d.ts
 - `/// <reference types="vite/client" />`: types only. Lets TypeScript accept image/CSS imports (`import x from "./a.png"` → URL string) and `import.meta.env` / `import.meta.hot`. Without it ~20 files fail `tsc`.
@@ -260,6 +260,7 @@ Parents: `rootRouteImport` = `__root.tsx` (top, Outlet + NotFound); `LandingRout
 - SVG pattern ids are page-global, so each component has its own long id.
 - **Self-closing vs wrapper:** `BackgroundLayout` only draws `absolute -z-10` layers and relies on its *parent* having `relative isolate` (content is a sibling). The other three render the `relative isolate` div themselves and put `{children}` inside. Wrapper style is safer (self-contained); likely copied from different Tailwind UI templates.
 - **Worked by accident:** the blob's motion class `complex-animation` lived in `Landing.css` (home only) yet moved on Blog and 404 too, only because routes aren't code-split. `sm:pt-35` was a no-op (Tailwind's scale jumps 32 → 36). The blob is copied in several files.
+- **Now merged** into one `DecorativeBackground` (see "Layout and backgrounds" below).
 
 ### Catalyst (`table.tsx` + `link.tsx`)
 - Catalyst = Tailwind UI's paid copy-in React kit. DataLine extended the table for SQL results (`autoAnimate`, `SimpleBar`, `maxRows`). Only use here: the home comparison table (10 static rows).
@@ -416,8 +417,40 @@ How they combine: an `interface`/`type` *defines* a shape → an *annotation* ap
 | `declare module "pkg" { … }` | Add to a library's types (module augmentation) | `Register` in App.tsx, `FileRoutesByPath` in routeTree.gen.ts |
 | `.d.ts` / `/// <reference …>` | Type-only files / pull in a set of types | vite-env.d.ts |
 
+## Layout and backgrounds (feat/layout-and-light-mode)
+
+### SiteLayout (Header + Footer once)
+- `components/Layouts/SiteLayout.tsx`: Header, then a `flex min-h-screen flex-col justify-between overflow-hidden bg-background` column holding the page and the Footer. The page's root element is a flex item of that column (`flex-1` fills a short page, as on Blog and the 404 page).
+- `routes/_landing.tsx` renders `<SiteLayout><Outlet /></SiteLayout>`, so the nine `_landing` pages (about, blog, blog post, contact, faq, pricing, privacy, terms) no longer import Header/Footer or a page wrapper.
+- The 404 page (`NotFound`) is rendered by `__root`, outside `_landing`, so it wraps itself in `SiteLayout`.
+- `/` (Landing) keeps its own Header and Footer on purpose: its Footer sits inside the last section's grid background (`DecorativeBackground` fading from the bottom right behind newsletter + Footer), which a shared layout can't reproduce. Moving it would change the look.
+- `/signup` stays outside both: no site Header/Footer.
+- `overflow-hidden` on the column now applies to every page (before: only Blog and the 404 pages). Privacy/Terms had `h-full` (content overflowed the wrapper; invisible because `<body>` was also gray-900); the layout's `min-h-screen` fixes that, which matters once the background is a theme colour.
+
+### DecorativeBackground (one component for the grid and the glow)
+Replaced `BackgroundLayout`, `BackgroundHighlight`, `SquareBackground`, `SquareBackgroundInverted` and the inline glow in About. It draws only absolute `-z-10` layers, so the parent needs `relative isolate` (callers of the old wrapper components now write that div themselves).
+
+| Prop | Values | Was |
+|---|---|---|
+| `grid` | `"fine"`: 100px cells, white/10 lines · `"coarse"`: 200px cells, white/5 lines · omitted: no grid | BackgroundLayout · SquareBackground(Inverted) |
+| `fadeFrom` | `"top-right"` (default) · `"bottom-right"` | mask of SquareBackgroundInverted |
+| `blob` | `"hero"`: animated, left of the hero · `"center"`: animated, centred 16rem down · `"top"`: static, top of About (opacity 25) · omitted: none | BackgroundLayout · BackgroundHighlight/SquareBackground · About |
+
+| Used on | Call |
+|---|---|
+| Home hero, Blog, 404, blog "Post not found" | `<DecorativeBackground grid="fine" blob="hero" />` |
+| Home feature 1 + comparison | `<DecorativeBackground blob="center" />` |
+| Home "Invite, Check-in…" | `<DecorativeBackground grid="coarse" blob="center" />` |
+| Home newsletter + Footer | `<DecorativeBackground grid="coarse" fadeFrom="bottom-right" />` |
+| About | `<DecorativeBackground blob="top" />` |
+
+SVG pattern ids come from `useId()` (colons stripped), so instances no longer need hand-written unique ids.
+
+**How "identical" was checked:** a script recorded every leaf element's position, size and computed colours (text, background, border, stroke, fill, mask, filter, opacity) on every page at 1400px and 390px, with animations paused, before and after each step. Tasks 1 and 2 matched exactly, apart from the generated pattern ids and two lazy images that hadn't loaded in the first home-page run. Dark mode after the light-mode change matched too, apart from the new toggle in the desktop Header.
+
 ## Page → component map
 - Static map: `node docs/scripts/route-map.mjs` → `docs/ROUTE_MAP.md` (follows imports from each route file). Re-run after adding or moving components.
+- Header/Footer for the `_landing` pages now hang off `_landing (pathless layout)` → `SiteLayout` in the map, not off each page; `/` and the 404 page still list them under their own tree.
 - Live tree: React DevTools → Components tab on the dev server (pointer to pick, search, `<>` view source, ⚙ filters to hide router internals, highlight updates).
 - The Network tab is no use for this: `autoCodeSplitting: false` loads every page's components on every page.
 
@@ -447,23 +480,39 @@ How they combine: an `interface`/`type` *defines* a shape → an *annotation* ap
 - Dev server keeps `host: true` (open the site from a phone on the same Wi-Fi). Its Vite 5 security holes were closed by upgrading to Vite 8, not by going local-only; `npm audit` = 0.
 - Kept on purpose: Caddyfile; home brand logos + placeholder testimonials; signup's fictional brands; react-scroll + hash scrolling; `useCallback` in TestimonialSection; Contact's cdnjs flags; `features.json` key `your_product`.
 
-## Light mode (planned)
-- **Approach: colour tokens (option B).** ~8 named colours (`background`, `surface`, `foreground`, `muted-foreground`, `border`, `accent`, …) defined once as CSS variables in `index.css` with a light and a dark value, exposed as Tailwind colours (`bg-background`, `text-foreground`, …). Components use the tokens; switching theme swaps the variables. Replaces the hard-coded dark colours in ~24 components and ~53 raw colour values.
-- **Dark mode = today's look, unchanged.** Light mode: off-white background (start with `#FAFAF9`, tune by eye), white surfaces, gray-900 text, gray-600 secondary text, gray-200 borders, emerald-600 accent (emerald-400 is too pale on white).
-- **Switching:** Tailwind `darkMode: "class"` + `class="dark"` on `<html>`; sun/moon toggle in the Header (desktop + mobile menu); first visit follows the device setting (`prefers-color-scheme`), the user's choice is remembered in `localStorage`; a small inline script in `index.html` sets the class before React loads (no flash).
-- **Images:** keep the current images (demo site). Dark dashboard screenshots stay in light mode, framed with a border/shadow. Logo strip: `brightness-0` (black) in light, `brightness-0 invert` (white) in dark. Kiosk / workflow / blog images work on both. Background grid and blob get lighter light-mode values.
-- **Signup page (`/signup`)** stays as it is (already light) in both themes; restyle it later.
-- Plan: one branch via an agent in a worktree, before/after screenshots of every page in both themes, contrast check in light mode.
+## Light mode
+- **Approach: colour tokens (option B).** Named colours defined once as CSS variables in `src/index.css` (`:root` = light, `.dark` = dark), written as `R G B` channels so Tailwind opacity modifiers work (`bg-surface/50`, `border-overlay/10`), and exposed in `tailwind.config.js` as `rgb(var(--x) / <alpha-value>)`. Components use the tokens; `dark:` pairs only for one-offs.
+- **Dark mode = the old look, unchanged** (fingerprint-checked on every page, see "Layout and backgrounds").
+
+| Token | Used for | Light | Dark (= old value) |
+|---|---|---|---|
+| `background` | page, inputs, mobile menu | `#FAFAF9` (250 250 249) | gray-900 |
+| `surface` | cards, table, image placeholder | white | gray-800 |
+| `foreground` | headings, main text | gray-900 | white |
+| `secondary-foreground` | body copy (was gray-300) | gray-700 | gray-300 |
+| `muted-foreground` | secondary text, icons (was gray-400) | gray-600 | gray-400 |
+| `subtle-foreground` | small print (was gray-500) | gray-600 | gray-500 |
+| `border` | solid borders (was gray-700) | gray-200 | gray-700 |
+| `overlay` | faint tints and lines (was `white/5`, `white/10`, …) | gray-900 | white |
+| `accent` | emerald text, icons, active states (was emerald-400) | emerald-700 | emerald-400 |
+| `accent-hover` | hover of accent links (was emerald-300) | emerald-800 | emerald-300 |
+
+- **Differences from the plan:** accent text is emerald-700, not emerald-600 (emerald-600 is 3.6:1 on `#FAFAF9`, below WCAG AA 4.5:1 for normal text). Light `subtle-foreground` is gray-600, not gray-500 (gray-500 is 4.2–4.4:1 on the tinted cards). The off-white `#FAFAF9` was kept as is.
+- **`dark:` pairs** (light first): emerald gradients and hovers on Contact, Pricing and Workflow cards (emerald-50 / emerald-200); FAQ dividers gray-200; comparison-table text zinc-600, "Coming soon" amber-700, dash gray-500; email button gray-900 with white text; Header "Get Started" border gray-300 and hover gray-100; logo-strip heading gray-900; blog author gray-800; Pricing "–20%" emerald-700 (emerald-100 on the selected green button).
+- **Switching:** `darkMode: "class"`; a classic (non-module) inline script at the top of `index.html`'s `<head>` sets `class="dark"` from `localStorage.theme`, else from `prefers-color-scheme`, before first paint. `ThemeToggle` (Layouts) is a sun/moon button in the desktop nav and a labelled row in the mobile menu; it saves the choice to `localStorage.theme`. All toggles share one state (`useSyncExternalStore`), and until the visitor picks a theme the page follows the device setting when it changes. `bg-gray-900` was removed from `<html>`/`<body>`; `index.css` sets their background from the `background` token.
+- **Images:** unchanged. Dashboard screenshots keep their ring + shadow frame (`ring-overlay/10`, `shadow-xl`/`2xl`). Logo strip `brightness-0 dark:invert`. Grid lines `gray-900/[0.07]` (fine) and `gray-900/5` (coarse), squares `gray-200/30`, blob opacity 10 (15 on About) in light.
+- **Contact.css:** the phone input reads `--phone-*` variables, light values on `.gately-phone-wrapper`, dark on `.dark .gately-phone-wrapper` (the old colours).
+- **`/signup`** uses its own fixed colours and no tokens, so it looks the same in both themes (fingerprint-checked in light and dark).
+- **Contrast (light):** all page text passes WCAG AA except white text on the emerald buttons, which is the same in dark mode and older than this change: emerald-600 buttons 3.8:1, emerald-500 ("Most Popular", "Contact Support", the GT avatar) 2.5:1.
 
 ## Possible improvements
 - Restyle the signup page (`/signup`) to match the rest of the site.
 - Storybook setup (`npm create storybook@latest`, current version).
 - Lint in CI (GitHub Actions), then a README badge.
 - Real Open Graph card image in `public/`, then re-add the image meta tags.
-- Merge the background components (and the inline copy in About) into one, e.g. `<DecorativeBackground grid blob fadeFrom="top-right" />`.
+- Button contrast: white on emerald-600 is 3.8:1 and on emerald-500 2.5:1 (both themes); emerald-700 buttons would pass AA.
 - WebP for `gately_workflow.png` (728 KB) and `kiosk.png` (376 KB).
 - Route code splitting (`autoCodeSplitting: true`) to shrink the bundle; check every page's styles still load.
-- Render Header/Footer once in the `_landing` layout instead of in each page.
 - One shared accordion for Pricing and FAQ.
 - Blog: discriminated union for content blocks; derive the display date from `datetime`.
 - Contact: self-host the flag images.
