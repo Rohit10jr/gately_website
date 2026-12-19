@@ -17,13 +17,15 @@ npm run dev             # http://localhost:3000
 
 ## Scripts
 
-| Command           | Description                                 |
-| ----------------- | ------------------------------------------- |
-| `npm run dev`     | Start the dev server                        |
-| `npm run build`   | Type-check and build to `dist`              |
-| `npm run preview` | Preview the production build                |
-| `npm run lint`    | Check code with ESLint                      |
-| `npm run knip`    | Find unused files, exports and dependencies |
+| Command                | Description                                             |
+| ---------------------- | ------------------------------------------------------- |
+| `npm run dev`          | Start the dev server                                    |
+| `npm run build`        | Type-check and build to `dist`                          |
+| `npm run preview`      | Preview the production build                            |
+| `npm run lint`         | Check code with ESLint                                  |
+| `npm run knip`         | Find unused files, exports and dependencies             |
+| `npm run format`       | Format all files with Prettier (sorts Tailwind classes) |
+| `npm run format:check` | Report files that aren't formatted                      |
 
 If `npm run knip` fails with "Array buffer allocation failed" (low memory), run
 it with `KNIP_DISABLE_RAW_TRANSFER=1` set.
