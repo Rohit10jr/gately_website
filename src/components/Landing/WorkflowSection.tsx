@@ -47,9 +47,6 @@ export default function WorkflowSection() {
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         {/* Header */}
         <div className="mx-auto max-w-2xl text-center">
-          {/* <p className="text-base font-semibold leading-7 text-emerald-400">
-            How It Works
-          </p> */}
           <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
             A seamless visitor journey, end to end
           </h2>
@@ -74,7 +71,7 @@ export default function WorkflowSection() {
           {steps.map((step, index) => (
             <div
               key={step.title}
-              className="group relative flex flex-col items-center text-center p-4 rounded-xl border border-white/5 bg-white/[0.03] hover:bg-emerald-950/40 hover:border-emerald-800/40 transition-all duration-200"
+              className="relative flex flex-col items-center text-center p-4 rounded-xl border border-white/5 bg-white/[0.03] hover:bg-emerald-950/40 hover:border-emerald-800/40 transition-all duration-200"
             >
               <span className="absolute -top-3 left-1/2 -translate-x-1/2 text-[10px] font-bold text-emerald-400 bg-gray-900 px-2 rounded-full border border-emerald-500/30">
                 {index + 1}

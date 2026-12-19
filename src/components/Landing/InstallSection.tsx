@@ -23,18 +23,18 @@ const highlights = [
 
 export const InstallSection = () => {
   return (
-    <div id="install" className="isolate mt-32 sm:mt-32">
+    <div id="install" className="isolate mt-32">
       <div className="mx-auto max-w-7xl sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-4xl flex-col gap-12 bg-white/5 px-6 py-16 ring-1 ring-white/10 sm:rounded-3xl sm:p-8 lg:mx-20 lg:max-w-none lg:flex-row lg:items-center lg:py-20 xl:gap-x-20 xl:px-20">
           <div className="hidden lg:flex flex-none">
             <Logo size="lg" showName={false} />
           </div>
           <div className="mt-4 lg:mt-0 flex w-full flex-col items-center lg:flex-auto lg:items-start">
-            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl text-center md:text-left">
+            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl text-center lg:text-left">
               <span className="text-emerald-400">Ready to modernise</span> your
               front desk?
             </h2>
-            <p className="mt-4 text-lg leading-8 text-gray-300 text-center md:text-left">
+            <p className="mt-4 text-lg leading-8 text-gray-300 text-center lg:text-left">
               Start managing visitors digitally in minutes — no complex setup, no
               hardware required.
             </p>
@@ -60,12 +60,6 @@ export const InstallSection = () => {
               >
                 Start Free Trial
               </Link>
-              {/* <Link
-                to="/contact"
-                className="rounded-lg border border-white/10 hover:border-white/20 bg-white/5 hover:bg-white/10 px-6 py-3 text-sm font-semibold text-white text-center transition-all duration-200"
-              >
-                Book a Demo
-              </Link> */}
             </div>
 
             <p className="mt-4 text-xs text-gray-500">
