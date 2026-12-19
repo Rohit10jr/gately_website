@@ -2,7 +2,7 @@ export default function Privacy() {
   return (
     <div className="relative isolate pt-12">
       <div className="py-24 sm:py-32">
-        <div className="text-md mx-auto max-w-7xl px-6 font-light text-foreground lg:px-8 lg:text-xl">
+        <div className="text-md mx-auto max-w-7xl px-6 font-light text-foreground sm:px-8 lg:px-16 lg:text-xl">
           <h1 className="text-3xl font-bold">Privacy Policy</h1>
           <br />
           <p>Effective Date: March 23, 2026</p>

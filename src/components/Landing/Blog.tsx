@@ -8,7 +8,7 @@ export default function Blog() {
       <DecorativeBackground grid="fine" blob="hero" />
 
       <div className="py-24 sm:py-32">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-16">
           <div className="mx-auto max-w-2xl text-center">
             <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
               Our latest blog posts

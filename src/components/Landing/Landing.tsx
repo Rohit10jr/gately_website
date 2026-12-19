@@ -24,7 +24,7 @@ export const Landing = () => {
         <div className="relative isolate pt-12">
           <DecorativeBackground grid="fine" blob="hero" />
           <div className="pt-24 sm:pt-20 lg:pt-24">
-            <div className="mx-auto max-w-7xl px-6 lg:px-8">
+            <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-16">
               <div className="mx-auto max-w-2xl py-12 text-center">
                 <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-6xl">
                   Your front desk just got smarter. Who’s visiting today?
@@ -68,7 +68,7 @@ export const Landing = () => {
         <div className="relative isolate">
           <DecorativeBackground blob="center" />
           <div className="overflow-hidden pt-32">
-            <div className="mx-auto max-w-7xl px-6 lg:px-8">
+            <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-16">
               <div className="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-2">
                 <div className="lg:pr-8 lg:pt-4">
                   <div className="lg:max-w-lg">
@@ -96,7 +96,7 @@ export const Landing = () => {
         <div className="relative isolate sm:mt-24">
           <DecorativeBackground grid="coarse" blob="center" />
           <div className="pt-16 lg:pt-8">
-            <div className="mx-auto max-w-7xl px-6 lg:px-8">
+            <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-16">
               <div className="mx-auto max-w-2xl sm:text-center">
                 <h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
                   Invite, Check-in, Notify, Done.
@@ -153,10 +153,10 @@ export const Landing = () => {
         {/* CTA section */}
         <InstallSection />
 
-        <div className="relative isolate px-6 sm:pt-8 lg:px-8">
+        <div className="relative isolate sm:pt-8">
           <DecorativeBackground grid="coarse" fadeFrom="bottom-right" />
           <div className="pb-24 pt-24">
-            <div className="mx-auto max-w-7xl px-6 lg:px-8">
+            <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-16">
               <div className="mx-auto max-w-2xl sm:text-center">
                 <EmailSignupForm
                   title="Stay informed."

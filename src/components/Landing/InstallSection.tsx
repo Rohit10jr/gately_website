@@ -24,7 +24,7 @@ const highlights = [
 export const InstallSection = () => {
   return (
     <div id="install" className="isolate mt-32">
-      <div className="mx-auto max-w-7xl sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl sm:px-8 lg:px-16">
         <div className="mx-auto flex max-w-4xl flex-col gap-12 bg-overlay/5 px-6 py-16 ring-1 ring-overlay/10 sm:rounded-3xl sm:p-8 lg:mx-20 lg:max-w-none lg:flex-row lg:items-center lg:py-20 xl:gap-x-20 xl:px-20">
           <div className="hidden flex-none lg:flex">
             <Logo size="lg" showName={false} />
