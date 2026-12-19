@@ -47,7 +47,7 @@ export default function Contact() {
   return (
     <div className="relative isolate pt-12">
       <div className="py-24 sm:py-32">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-16">
           {/* Page heading */}
           <div className="mb-12">
             <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">

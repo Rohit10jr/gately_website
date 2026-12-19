@@ -31,7 +31,7 @@ const GetStartedButton = ({
     className={`group flex w-fit rounded-xl border border-gray-300 p-1 transition-colors duration-150 hover:bg-gray-100 dark:border-gray-200 dark:hover:bg-gray-700 ${className}`}
   >
     <div className="flex items-center">
-      <div className="flex h-10 items-center rounded-md px-2 font-medium text-foreground">
+      <div className="flex h-10 items-center whitespace-nowrap rounded-md px-2 font-medium text-foreground">
         Get Started Free
       </div>
     </div>
@@ -77,7 +77,7 @@ const Header = () => {
   return (
     <header className="fixed inset-x-0 top-0 z-50 backdrop-blur-sm">
       <nav
-        className="flex items-center justify-between p-6 lg:px-8"
+        className="flex items-center justify-between p-6 sm:px-8 lg:px-16"
         aria-label="Global"
       >
         <div className="flex lg:flex-1">

@@ -82,7 +82,7 @@ export default function About() {
       </div>
 
       {/* Content section */}
-      <div className="mx-auto mt-20 max-w-7xl px-6 lg:px-8">
+      <div className="mx-auto mt-20 max-w-7xl px-6 sm:px-8 lg:px-16">
         <div className="mx-auto max-w-2xl lg:mx-0 lg:max-w-none">
           <div className="grid max-w-xl grid-cols-1 gap-10 text-base leading-7 text-secondary-foreground lg:max-w-none lg:grid-cols-2">
             {/* Two columns of two principles each */}
@@ -123,7 +123,7 @@ export default function About() {
       </div>
 
       {/* Values section */}
-      <div className="mx-auto mt-32 max-w-7xl px-6 sm:mt-40 lg:px-8">
+      <div className="mx-auto mt-32 max-w-7xl px-6 sm:mt-40 sm:px-8 lg:px-16">
         <div className="mx-auto max-w-2xl lg:mx-0">
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             Our values
@@ -150,7 +150,7 @@ export default function About() {
       </div>
 
       {/* Team section */}
-      <div className="mx-auto mb-40 mt-32 max-w-7xl px-6 sm:mt-40 lg:px-8">
+      <div className="mx-auto mb-40 mt-32 max-w-7xl px-6 sm:mt-40 sm:px-8 lg:px-16">
         <div className="mx-auto max-w-2xl lg:mx-0">
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             Our team
