@@ -1,19 +1,18 @@
-import "./Landing.css";
 import behanceUrl from "@/assets/svg/behance.svg";
 import midiUrl from "@/assets/svg/midi.svg";
 import pkgsrcUrl from "@/assets/svg/pkgsrc.svg";
-import shazam from "@/assets/svg/shazam.svg";
-import tower from "@/assets/svg/tower.svg";
-import dunzo from "@/assets/svg/dunzo.svg";
+import shazamUrl from "@/assets/svg/shazam.svg";
+import towerUrl from "@/assets/svg/tower.svg";
+import dunzoUrl from "@/assets/svg/dunzo.svg";
 import zenodoUrl from "@/assets/svg/zenodo.svg";
 
 const logos = [
   { src: behanceUrl, name: "Behance" },
   { src: midiUrl, name: "MIDI" },
   { src: pkgsrcUrl, name: "pkgsrc" },
-  { src: shazam, name: "shazam" },
-  { src: tower, name: "Tower" },
-  { src: dunzo, name: "Dunzo" },
+  { src: shazamUrl, name: "Shazam" },
+  { src: towerUrl, name: "Tower" },
+  { src: dunzoUrl, name: "Dunzo" },
   { src: zenodoUrl, name: "Zenodo" },
 ];
 
@@ -32,20 +31,7 @@ export const LogoCarousel = () => {
         {/* Right fade edge */}
         <div className="pointer-events-none absolute inset-y-0 right-0 w-24 z-10 bg-gradient-to-l from-gray-900 to-transparent" />
 
-        <div
-          className="flex w-max"
-          style={{
-            animation: "logo-scroll 30s linear infinite",
-          }}
-          onMouseEnter={(e) => {
-            (e.currentTarget as HTMLDivElement).style.animationPlayState =
-              "paused";
-          }}
-          onMouseLeave={(e) => {
-            (e.currentTarget as HTMLDivElement).style.animationPlayState =
-              "running";
-          }}
-        >
+        <div className="flex w-max animate-logo-scroll hover:[animation-play-state:paused] motion-reduce:animate-none">
           {duplicated.map(({ src, name }, index) => (
             <div
               key={`${name}-${index}`}

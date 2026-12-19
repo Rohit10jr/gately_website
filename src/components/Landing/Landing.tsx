@@ -5,7 +5,6 @@ import headline_image from "@/assets/images/gately_overview5.png";
 import kiosk_image from "@/assets/images/kiosk.png";
 import data_security_image from "@/assets/images/gately2.png";
 
-import "./Landing.css";
 import { EmailSignupForm } from "@/components/Landing/EmailSignupForm";
 import SquareBackground from "@components/Layouts/SquareBackground";
 import SquareBackgroundInverted from "@components/Layouts/SquareBackgroundInverted";
