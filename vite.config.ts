@@ -1,20 +1,21 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import { TanStackRouterVite } from "@tanstack/router-plugin/vite";
-import tsconfigPaths from "vite-tsconfig-paths";
+import { tanstackRouter } from "@tanstack/router-plugin/vite";
 
-// https://vitejs.dev/config/
+// https://vite.dev/config/
 export default defineConfig({
   server: {
     port: 3000,
     strictPort: true,
     host: true,
   },
+  resolve: {
+    // Path aliases (@, @components) come from tsconfig.json
+    tsconfigPaths: true,
+  },
   plugins: [
     // Generates src/routeTree.gen.ts from the files in src/routes
-    TanStackRouterVite({ target: "react", autoCodeSplitting: false }),
+    tanstackRouter({ target: "react", autoCodeSplitting: false }),
     react(),
-    // Path aliases (@, @components) come from tsconfig.json
-    tsconfigPaths(),
   ],
 });
