@@ -12,7 +12,7 @@ export default function Terms() {
             <div className="mx-auto max-w-7xl px-6 lg:px-8 text-white text-md lg:text-xl font-light">
               <h1 className="text-3xl font-bold">Terms and Conditions</h1>
               <br />
-              <h1>Effective Date: March 23, 2026</h1>
+              <p>Effective Date: March 23, 2026</p>
               <br />
               Welcome to Gately. By accessing or using our visitor management
               platform and related services ("Services"), you agree to be bound
@@ -33,7 +33,7 @@ export default function Terms() {
 
               <h2 className="text-2xl font-bold">2. Description of Services</h2>
               <br />
-              gately provides a privacy-first visitor management system that
+              Gately provides a privacy-first visitor management system that
               enables organisations to manage visitor check-ins, pre-registration,
               host notifications, access logs, and related front-desk workflows.
               The Services are provided as a hosted, cloud-based platform.
@@ -70,7 +70,7 @@ export default function Terms() {
               <h2 className="text-2xl font-bold">5. Visitor Data and Privacy</h2>
               <br />
               <strong className="font-bold">Data Controller:</strong> When you
-              use gately to collect visitor information, your organisation acts
+              use Gately to collect visitor information, your organisation acts
               as the data controller for that visitor data. You are responsible
               for ensuring your use of visitor data complies with applicable
               privacy laws, including obtaining any necessary consents from
@@ -78,7 +78,7 @@ export default function Terms() {
               <br />
               <br />
               <strong className="font-bold">Data Processor:</strong> To the
-              extent gately processes visitor personal data on your behalf, we
+              extent Gately processes visitor personal data on your behalf, we
               act as a data processor and will handle such data only in
               accordance with your instructions and applicable law.
               <br />
@@ -128,7 +128,7 @@ export default function Terms() {
               <br />
               All intellectual property rights in the Services, including
               software, designs, trademarks, and documentation, are owned by or
-              licensed to gately. These Terms do not grant you any ownership
+              licensed to Gately. These Terms do not grant you any ownership
               rights in the Services. You retain all rights in your own data and
               content that you input into the Services.
               <br />
@@ -159,7 +159,7 @@ export default function Terms() {
                 10. Limitation of Liability
               </h2>
               <br />
-              To the maximum extent permitted by applicable law, gately and its
+              To the maximum extent permitted by applicable law, Gately and its
               affiliates, directors, employees, and licensors shall not be liable
               for any indirect, incidental, special, consequential, or punitive
               damages arising out of or in connection with your use of the
@@ -172,7 +172,7 @@ export default function Terms() {
 
               <h2 className="text-2xl font-bold">11. Indemnification</h2>
               <br />
-              You agree to indemnify and hold harmless gately and its
+              You agree to indemnify and hold harmless Gately and its
               affiliates from any claims, damages, losses, and expenses
               (including reasonable legal fees) arising out of your use of the
               Services, your violation of these Terms, or your violation of any
@@ -207,7 +207,7 @@ export default function Terms() {
               These Terms are governed by and construed in accordance with
               applicable law. Any disputes arising under these Terms shall be
               subject to the exclusive jurisdiction of the competent courts
-              relevant to gately's registered place of business.
+              relevant to Gately's registered place of business.
               <br />
               <br />
 

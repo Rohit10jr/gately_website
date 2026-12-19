@@ -12,19 +12,19 @@ export default function Privacy() {
             <div className="mx-auto max-w-7xl px-6 lg:px-8 text-white text-md lg:text-xl font-light">
               <h1 className="text-3xl font-bold">Privacy Policy</h1>
               <br />
-              <h1>Effective Date: March 23, 2026</h1>
+              <p>Effective Date: March 23, 2026</p>
               <br />
-              Welcome to Gately ("gately," "we," "us," and/or "our"). This
+              Welcome to Gately ("Gately," "we," "us," and/or "our"). This
               Privacy Policy explains how we collect, use, and protect
               information in connection with our visitor management platform and
-              related services ("Services"). gately is designed with
+              related services ("Services"). Gately is designed with
               privacy-first principles — we collect only the data needed to
               provide the Services, and we never sell it.
               <br />
               <br />
               <strong className="font-bold">Data Controller:</strong> Your
               organisation acts as the data controller for visitor personal data
-              collected through the Services. gately acts as a data processor
+              collected through the Services. Gately acts as a data processor
               only to the extent described in this policy.
               <br />
               <br />
@@ -38,22 +38,15 @@ export default function Privacy() {
               <br />
               <br />
               <strong className="font-bold">Visitor Check-In Data:</strong> When
-              your organisation uses gately to manage visitor check-ins, the
+              your organisation uses Gately to manage visitor check-ins, the
               information collected from visitors (such as name, contact details,
-              host name, and visit purpose) is stored by gately on your
+              host name, and visit purpose) is stored by Gately on your
               organisation's behalf and used only to provide the Services to
               your organisation.
               <br />
               <br />
               <strong className="font-bold">Usage and Analytics:</strong> Our
               marketing website does not use analytics or tracking tools.
-              <br />
-              <br />
-              <strong className="font-bold">Error Reporting:</strong> If
-              enabled, we may collect error and diagnostic information through
-              crash reporting tools to help us improve the Services. This data
-              is only collected with your explicit consent and does not include
-              visitor personal data.
               <br />
               <br />
 
@@ -101,17 +94,17 @@ export default function Privacy() {
               <strong className="font-bold">Legal Requirements:</strong> We may
               disclose information if required to do so by law or in response to
               valid legal process, or where necessary to protect the rights,
-              property, or safety of gately, our users, or the public.
+              property, or safety of Gately, our users, or the public.
               <br />
               <br />
 
               <h2 className="text-2xl font-bold">Visitor Data Responsibility</h2>
               <br />
               Your organisation is responsible for ensuring that visitor data
-              collected through gately is handled in compliance with applicable
+              collected through Gately is handled in compliance with applicable
               data protection laws (including GDPR where relevant). This includes
               informing visitors about data collection, obtaining necessary
-              consents, and managing data retention periods. gately provides
+              consents, and managing data retention periods. Gately provides
               configuration tools to help you meet these obligations.
               <br />
               <br />

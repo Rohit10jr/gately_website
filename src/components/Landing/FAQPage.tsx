@@ -20,7 +20,7 @@ interface FAQSection {
   id: string;
   title: string;
   description: string;
-  icon: React.ForwardRefExoticComponent<React.SVGProps<SVGSVGElement> & { title?: string; titleId?: string }>;
+  icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
   faqs: FAQ[];
 }
 
@@ -199,13 +199,15 @@ const FAQPage = () => {
             </div>
 
             {/* Section tabs */}
-            <div className="mt-12 flex flex-wrap justify-center gap-3">
+            <div role="tablist" className="mt-12 flex flex-wrap justify-center gap-3">
               {faqSections.map((section) => {
                 const Icon = section.icon;
                 const isActive = activeSection === section.id;
                 return (
                   <button
                     key={section.id}
+                    role="tab"
+                    aria-selected={isActive}
                     onClick={() => setActiveSection(section.id)}
                     className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 border ${
                       isActive
@@ -243,6 +245,7 @@ const FAQPage = () => {
                   <div key={index} className="py-6">
                     <button
                       onClick={() => toggleFAQ(currentSection.id, index)}
+                      aria-expanded={isOpen}
                       className="group flex w-full items-center justify-between text-left"
                     >
                       <span className="text-lg font-semibold text-white group-hover:text-emerald-400 transition pr-4">
@@ -257,6 +260,7 @@ const FAQPage = () => {
                       />
                     </button>
                     <div
+                      aria-hidden={!isOpen}
                       className={`grid transition-all duration-300 ease-in-out ${
                         isOpen
                           ? "grid-rows-[1fr] opacity-100 mt-4"
