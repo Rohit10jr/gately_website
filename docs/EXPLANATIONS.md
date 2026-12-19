@@ -273,7 +273,7 @@ Parents: `rootRouteImport` = `__root.tsx` (top, Outlet + NotFound); `LandingRout
 ### ImageWithFallback
 - `<img>` that swaps to a grey placeholder (inline base64 SVG data URI) if loading fails: `onError` → `setDidError(true)` → re-render (event → state → re-render).
 - Props typed `React.ImgHTMLAttributes<HTMLImageElement>` = every valid `<img>` attribute; the generic types event handlers' element. `...rest` passes the remaining props through.
-- Only used on `/signup` for the bundled `kiosk.png`. Standard Figma Make helper.
+- Only used on `/signup` for the bundled `kiosk.webp`. Standard Figma Make helper.
 
 ### Header
 - Fixed blurred bar (`fixed top-0 z-50 backdrop-blur-sm`); desktop nav at `lg`+, mobile bar + hamburger below.
@@ -318,7 +318,7 @@ Order: Header → hero (`BackgroundLayout`, h1, 2 badges, dashboard screenshot) 
 - Pause on hover (as found): `onMouseEnter/Leave` set `e.currentTarget.style.animationPlayState` = `"paused"/"running"` (CSS `animation-play-state`). The browser freezes and resumes from the same point; JS only flips the switch. CSS-only equivalent: `hover:[animation-play-state:paused]`.
 
 ### WorkflowSection
-- `steps` array → `<h2>` + lazy-loaded illustration (`gately_workflow.png`, 728 KB, largest asset) + 6 cards (`grid-cols-2 sm:3 lg:6`) with a number badge on the border and `<h3>` titles.
+- `steps` array → `<h2>` + lazy-loaded illustration (`gately_workflow.webp`, 68 KB; was a 728 KB PNG) + 6 cards (`grid-cols-2 sm:3 lg:6`) with a number badge on the border and `<h3>` titles.
 - `<step.icon />`: JSX treats a dotted name as a component, so no `const Icon = step.icon` is needed.
 
 ### FeatureComparisonTable + features.json
@@ -428,7 +428,7 @@ How they combine: an `interface`/`type` *defines* a shape → an *annotation* ap
 - `assets/index-<hash>.css` (~62 KB, ~11 KB gzipped): all CSS.
 - Images get hashed names; tiny ones are inlined into the JS. `public/` files are copied as is.
 - Hash in the filename = content fingerprint → cache forever; a new deploy gets new names.
-- Whole site ≈ 2.2 MB; largest file `gately_workflow.png` (728 KB).
+- Whole site ≈ 0.9 MB (was 2.2 MB); the four large PNGs became WebP (1,278 KB → 165 KB).
 
 ## node_modules/
 - All installed packages (30 direct, several hundred in total). Gitignored; rebuild with `npm install` / `npm ci`.
@@ -461,7 +461,6 @@ How they combine: an `interface`/`type` *defines* a shape → an *annotation* ap
 - Lint in CI (GitHub Actions), then a README badge.
 - Real Open Graph card image in `public/`, then re-add the image meta tags.
 - Merge the background components (and the inline copy in About) into one, e.g. `<DecorativeBackground grid blob fadeFrom="top-right" />`.
-- WebP for `gately_workflow.png` (728 KB) and `kiosk.png` (376 KB).
 - Route code splitting (`autoCodeSplitting: true`) to shrink the bundle; check every page's styles still load.
 - Render Header/Footer once in the `_landing` layout instead of in each page.
 - One shared accordion for Pricing and FAQ.
