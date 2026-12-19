@@ -123,18 +123,20 @@ routes/index.tsx
 routes/signup.tsx
 └─ components/Landing/GetStarted.tsx
    ├─ components/Landing/ImageWithFallback.tsx
-   └─ components/Layouts/Logo.tsx
+   ├─ components/Layouts/Logo.tsx
+   ├─ components/Layouts/ThemeToggle.tsx
+   └─ components/Layouts/DecorativeBackground.tsx
 ```
 
 ## Component usage
 
 | Component | Used by routes |
 |---|---|
-| `components/Layouts/DecorativeBackground.tsx` | __root (wraps every page; imports the 404 page), /about, /blog/$slug, /blog, / |
+| `components/Layouts/DecorativeBackground.tsx` | __root (wraps every page; imports the 404 page), /about, /blog/$slug, /blog, /, /signup |
 | `components/Layouts/Logo.tsx` | __root (wraps every page; imports the 404 page), _landing (pathless layout, no URL), /, /signup |
+| `components/Layouts/ThemeToggle.tsx` | __root (wraps every page; imports the 404 page), _landing (pathless layout, no URL), /, /signup |
 | `components/Landing/Footer.tsx` | __root (wraps every page; imports the 404 page), _landing (pathless layout, no URL), / |
 | `components/Layouts/Header.tsx` | __root (wraps every page; imports the 404 page), _landing (pathless layout, no URL), / |
-| `components/Layouts/ThemeToggle.tsx` | __root (wraps every page; imports the 404 page), _landing (pathless layout, no URL), / |
 | `components/Landing/blogData.ts` | /blog/$slug, /blog |
 | `components/Layouts/SiteLayout.tsx` | __root (wraps every page; imports the 404 page), _landing (pathless layout, no URL) |
 | `components/Landing/About.tsx` | /about |
