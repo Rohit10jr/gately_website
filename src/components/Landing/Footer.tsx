@@ -79,7 +79,7 @@ export default function Footer() {
         </div>
         <div className="mt-16 border-t border-overlay/10 pt-8 sm:mt-20 lg:mt-24">
           <p className="text-sm leading-5 text-muted-foreground">
-            &copy; {new Date().getFullYear()} Gately I.N All rights reserved.
+            &copy; {new Date().getFullYear()} Gately. All rights reserved.
           </p>
         </div>
       </div>
