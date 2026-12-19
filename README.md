@@ -1,5 +1,7 @@
 # Gately Website
 
+[![CI](https://github.com/Rohit10jr/gately_website/actions/workflows/ci.yml/badge.svg)](https://github.com/Rohit10jr/gately_website/actions/workflows/ci.yml)
+
 Marketing site for **Gately**, a privacy-first visitor management system.
 Live at https://gately-website.vercel.app.
 
