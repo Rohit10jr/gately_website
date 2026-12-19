@@ -3,31 +3,22 @@ import { BackgroundLayout } from "../Layouts/BackgroundLayout";
 import Header from "../Layouts/Header";
 import Footer from "./Footer";
 import { blogPosts } from "./blogData";
-import blogHandshake from "@/assets/images/blog_Handshake.jpg";
-import blogKiosk from "@/assets/images/blog_Kiosk.jpg";
-import blogEntrance from "@/assets/images/blog_EntranceSketch.jpg";
-
-const blogImages: Record<number, string> = {
-  1: blogHandshake,
-  2: blogKiosk,
-  3: blogEntrance,
-};
 
 export default function Blog() {
   return (
     <>
       <Header />
 
-      <div className="bg-gray-900 overflow-hidden border-r border-white/5 flex flex-col min-h-screen">
+      <div className="bg-gray-900 overflow-hidden flex flex-col min-h-screen">
         <div className="relative isolate pt-12 flex-1">
           <BackgroundLayout />
 
           <div className="py-24 sm:py-32">
             <div className="mx-auto max-w-7xl px-6 lg:px-8">
               <div className="mx-auto max-w-2xl text-center">
-                <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
                   Our latest blog posts
-                </h2>
+                </h1>
                 <p className="mt-2 text-lg leading-8 text-gray-400">
                   Learn about all the ways Gately can help
                 </p>
@@ -39,10 +30,10 @@ export default function Blog() {
                     to="/blog/$slug"
                     params={{ slug: post.slug }}
                   >
-                    <article className="group flex flex-col items-start justify-between bg-gray-500/10 transition-colors duration-300 hover:bg-gray-200/10 rounded-2xl backdrop-blur-xs p-4">
+                    <article className="group flex flex-col items-start justify-between bg-gray-500/10 transition-colors duration-300 hover:bg-gray-200/10 rounded-2xl p-4">
                       <div className="relative w-full">
                         <img
-                          src={blogImages[post.id]}
+                          src={post.image}
                           alt={post.title}
                           className="aspect-[16/9] w-full rounded-2xl bg-gray-800 object-cover sm:aspect-[2/1] lg:aspect-[3/2]"
                         />
@@ -66,11 +57,12 @@ export default function Blog() {
                           </p>
                         </div>
                         <div className="relative mt-8 flex items-center gap-x-4">
-                          <img
-                            src={post.author.imageUrl}
-                            alt={post.author.name}
-                            className="h-10 w-10 rounded-full bg-gray-100"
-                          />
+                          <span
+                            aria-hidden="true"
+                            className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-emerald-500 text-sm font-semibold text-white"
+                          >
+                            {post.author.initials}
+                          </span>
                           <div className="text-sm leading-6">
                             <p className="font-semibold text-gray-300">
                               {post.author.name}

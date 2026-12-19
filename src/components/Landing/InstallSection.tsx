@@ -63,7 +63,7 @@ export const InstallSection = () => {
             </div>
 
             <p className="mt-4 text-xs text-gray-500">
-              No credit card required. 14-day free trial on all plans.
+              No credit card required. 14-day free Premium trial for every new account.
             </p>
           </div>
         </div>

@@ -20,7 +20,7 @@ interface FAQSection {
   id: string;
   title: string;
   description: string;
-  icon: React.ForwardRefExoticComponent<React.SVGProps<SVGSVGElement> & { title?: string; titleId?: string }>;
+  icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
   faqs: FAQ[];
 }
 
@@ -67,7 +67,7 @@ const faqSections: FAQSection[] = [
       {
         question: "What plans does Gately offer?",
         answer:
-          "We offer three plans: Basic (free for small teams), Premium (for growing businesses with advanced features), and Enterprise (for large organisations needing custom integrations, SLA guarantees, and dedicated support).",
+          "We offer three plans: Basic (for small offices getting started), Premium (for growing businesses with advanced features), and Enterprise (for large organisations needing custom integrations, SLA guarantees, and dedicated support).",
       },
       {
         question: "Is there a free trial?",
@@ -95,7 +95,7 @@ const faqSections: FAQSection[] = [
       {
         question: "How is visitor data kept secure?",
         answer:
-          "All data is encrypted in transit (TLS 1.3) and at rest (AES-256). Self-hosted deployments keep visitor data entirely on your infrastructure. We follow industry-standard security practices and conduct regular security audits.",
+          "All data is encrypted in transit (TLS 1.3) and at rest (AES-256). We follow industry-standard security practices and conduct regular security audits.",
       },
       {
         question: "Is Gately GDPR compliant?",
@@ -154,11 +154,6 @@ const faqSections: FAQSection[] = [
           "Enterprise includes everything in Premium plus dedicated account management, custom SLA, SSO/SAML support, advanced analytics, priority support, and custom integrations tailored to your organisation's needs.",
       },
       {
-        question: "Do you offer on-premise deployment?",
-        answer:
-          "Yes. Enterprise customers can deploy Gately on their own infrastructure for complete data sovereignty. We provide Docker-based deployment packages and assist with setup and ongoing maintenance.",
-      },
-      {
         question: "Is there a dedicated support channel for Enterprise?",
         answer:
           "Yes. Enterprise customers get a dedicated support engineer, a private Slack channel, and guaranteed response times defined in your SLA agreement. Phone support is also available.",
@@ -186,8 +181,8 @@ const FAQPage = () => {
     <>
       <Header />
 
-      <div className="bg-gray-900 border-r border-white/5 min-h-screen flex flex-col justify-between">
-        <div className="pt-40 lg:-mt-20">
+      <div className="bg-gray-900 min-h-screen flex flex-col justify-between">
+        <div className="pt-36">
           <div className="mx-auto max-w-6xl px-6 lg:px-8">
             {/* Heading */}
             <div className="text-center">
@@ -204,13 +199,15 @@ const FAQPage = () => {
             </div>
 
             {/* Section tabs */}
-            <div className="mt-12 flex flex-wrap justify-center gap-3">
+            <div role="tablist" className="mt-12 flex flex-wrap justify-center gap-3">
               {faqSections.map((section) => {
                 const Icon = section.icon;
                 const isActive = activeSection === section.id;
                 return (
                   <button
                     key={section.id}
+                    role="tab"
+                    aria-selected={isActive}
                     onClick={() => setActiveSection(section.id)}
                     className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 border ${
                       isActive
@@ -248,6 +245,7 @@ const FAQPage = () => {
                   <div key={index} className="py-6">
                     <button
                       onClick={() => toggleFAQ(currentSection.id, index)}
+                      aria-expanded={isOpen}
                       className="group flex w-full items-center justify-between text-left"
                     >
                       <span className="text-lg font-semibold text-white group-hover:text-emerald-400 transition pr-4">
@@ -262,6 +260,7 @@ const FAQPage = () => {
                       />
                     </button>
                     <div
+                      aria-hidden={!isOpen}
                       className={`grid transition-all duration-300 ease-in-out ${
                         isOpen
                           ? "grid-rows-[1fr] opacity-100 mt-4"

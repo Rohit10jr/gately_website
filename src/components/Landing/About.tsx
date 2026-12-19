@@ -18,8 +18,26 @@ const stats = [
   { label: "Setup time", value: "< 10 mins" },
   { label: "Manual work reduced", value: "80%" },
 ];
+const principles = [
+  {
+    icon: BoltIcon,
+    text: "We believe in focusing on what truly matters. When it comes to visitor management, it’s about creating a smooth, secure, and efficient experience— not dealing with manual processes or unnecessary complexity.",
+  },
+  {
+    icon: ClipboardDocumentCheckIcon,
+    text: "Our goal is to simplify how visitors are handled from entry to exit. Whether it’s quick check-ins, real-time tracking, or instant notifications, everything is designed to save time and improve the overall experience—without friction or delays.",
+  },
+  {
+    icon: ShieldCheckIcon,
+    text: "Security and reliability are at the core of what we build. We believe visitor data should be handled responsibly, with systems that give you full visibility and control while maintaining a professional and seamless front desk experience.",
+  },
+  {
+    icon: RocketLaunchIcon,
+    text: "We’re continuously improving and evolving the product, guided by real-world usage and feedback. While we’ve built a solid foundation, our focus remains on making visitor management faster, simpler, and more effective for every organization.",
+  },
+];
 const values = [
-    {
+  {
     name: "Security comes first.",
     description:
       "Every visitor interaction is designed with security in mind—giving you full visibility and control without slowing down the experience.",
@@ -69,9 +87,9 @@ export default function About() {
         {/* Header section */}
         <div className="px-6 pt-14 lg:px-8">
           <div className="mx-auto max-w-2xl pt-24 text-center sm:pt-40">
-            <h2 className="text-4xl font-bold tracking-tight text-white sm:text-6xl">
+            <h1 className="text-4xl font-bold tracking-tight text-white sm:text-6xl">
               We simplify how visitors are managed.
-            </h2>
+            </h1>
             <p className="mt-6 text-lg leading-8 text-gray-300">
               Gone are the days of paper registers and manual check-ins. Manage every visitor efficiently with a modern, streamlined system designed for speed, security, and a seamless front desk experience.
             </p>
@@ -83,52 +101,25 @@ export default function About() {
           <div className="mx-auto max-w-2xl lg:mx-0 lg:max-w-none">
             <div className="grid max-w-xl grid-cols-1 gap-10 text-base leading-7 text-gray-300 lg:max-w-none lg:grid-cols-2">
 
-              {/* LEFT COLUMN */}
-              <div className="space-y-10">
-                <div className="group flex gap-4 border-l border-gray-700 pl-4 transition-all duration-300 hover:border-emerald-400 hover:translate-x-1">
-                  <BoltIcon className="h-6 w-6 text-gray-400 mt-1 flex-shrink-0 transition group-hover:text-emerald-400" />
-                  <p className="transition group-hover:text-white">
-                    We believe in focusing on what truly matters. When it comes to visitor
-                    management, it’s about creating a smooth, secure, and efficient experience—
-                    not dealing with manual processes or unnecessary complexity.
-                  </p>
+              {/* Two columns of two principles each */}
+              {[principles.slice(0, 2), principles.slice(2)].map((column, columnIdx) => (
+                <div key={columnIdx} className="space-y-10">
+                  {column.map((principle) => (
+                    <div
+                      key={principle.text}
+                      className="group flex gap-4 border-l border-gray-700 pl-4 transition-all duration-300 hover:border-emerald-400 hover:translate-x-1"
+                    >
+                      <principle.icon className="h-6 w-6 text-gray-400 mt-1 flex-shrink-0 transition group-hover:text-emerald-400" />
+                      <p className="transition group-hover:text-white">
+                        {principle.text}
+                      </p>
+                    </div>
+                  ))}
                 </div>
-
-                <div className="group flex gap-4 border-l border-gray-700 pl-4 transition-all duration-300 hover:border-emerald-400 hover:translate-x-1">
-                  <ClipboardDocumentCheckIcon className="h-6 w-6 text-gray-400 mt-1 flex-shrink-0 transition group-hover:text-emerald-400" />
-                  <p className="transition group-hover:text-white">
-                    Our goal is to simplify how visitors are handled from entry to exit. Whether
-                    it’s quick check-ins, real-time tracking, or instant notifications, everything
-                    is designed to save time and improve the overall experience—without friction
-                    or delays.
-                  </p>
-                </div>
-              </div>
-
-              {/* RIGHT COLUMN */}
-              <div className="space-y-10">
-                <div className="group flex gap-4 border-l border-gray-700 pl-4 transition-all duration-300 hover:border-emerald-400 hover:translate-x-1">
-                  <ShieldCheckIcon className="h-6 w-6 text-gray-400 mt-1 flex-shrink-0 transition group-hover:text-emerald-400" />
-                  <p className="transition group-hover:text-white">
-                    Security and reliability are at the core of what we build. We believe visitor
-                    data should be handled responsibly, with systems that give you full visibility
-                    and control while maintaining a professional and seamless front desk experience.
-                  </p>
-                </div>
-
-                <div className="group flex gap-4 border-l border-gray-700 pl-4 transition-all duration-300 hover:border-emerald-400 hover:translate-x-1">
-                  <RocketLaunchIcon className="h-6 w-6 text-gray-400 mt-1 flex-shrink-0 transition group-hover:text-emerald-400" />
-                  <p className="transition group-hover:text-white">
-                    We’re continuously improving and evolving the product, guided by real-world
-                    usage and feedback. While we’ve built a solid foundation, our focus remains on
-                    making visitor management faster, simpler, and more effective for every
-                    organization.
-                  </p>
-                </div>
-              </div>
+              ))}
 
             </div>
-            <dl className="mt-16 grid grid-cols-1 gap-x-8 gap-y-12 sm:mt-20 sm:grid-cols-2 sm:gap-y-16 lg:mt-28 lg:grid-cols-4">
+            <dl className="mt-16 grid grid-cols-1 gap-x-8 gap-y-12 sm:mt-20 sm:grid-cols-2 sm:gap-y-16 lg:mt-28 lg:grid-cols-3">
               {stats.map((stat, statIdx) => (
                 <div
                   key={statIdx}
@@ -161,7 +152,7 @@ export default function About() {
               <div key={value.name} className="relative pl-9">
                 <dt className="inline font-semibold text-white">
                   <value.icon
-                    className="absolute left-1 top-1 h-5 w-5 text-indigo-500"
+                    className="absolute left-1 top-1 h-5 w-5 text-emerald-400"
                     aria-hidden="true"
                   />
                   {value.name}
@@ -173,7 +164,7 @@ export default function About() {
         </div>
 
         {/* Team section */}
-        <div className="mx-auto mt-32  mb-40 max-w-7xl px-6 sm:mt-40 lg:px-8">
+        <div className="mx-auto mt-32 mb-40 max-w-7xl px-6 sm:mt-40 lg:px-8">
           <div className="mx-auto max-w-2xl lg:mx-0">
             <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
               Our team

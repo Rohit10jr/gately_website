@@ -1,18 +1,37 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { useId, useState } from "react";
+import { motion, AnimatePresence, MotionConfig } from "motion/react";
+import { Link } from "@tanstack/react-router";
 import { ImageWithFallback } from "./ImageWithFallback";
+import { Logo } from "../Layouts/Logo";
 import kiosk from "@/assets/images/kiosk.png";
 import { Shield, Users, QrCode, BarChart3, Eye, EyeOff, Hexagon, Triangle, Circle, Square } from "lucide-react";
 
+const strengthStyles = {
+  weak: { label: "Weak", bar: "bg-red-400", text: "text-red-400" },
+  good: { label: "Good", bar: "bg-amber-400", text: "text-amber-400" },
+  strong: { label: "Strong", bar: "bg-emerald-500", text: "text-emerald-500" },
+};
 
-export default function App() {
+export default function GetStarted() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <GetStartedPage />
+    </MotionConfig>
+  );
+}
+
+function GetStartedPage() {
+  const id = useId();
+  const firstNameId = `${id}-first-name`;
+  const lastNameId = `${id}-last-name`;
+  const emailId = `${id}-email`;
+  const passwordId = `${id}-password`;
   const [isLogin, setIsLogin] = useState(false);
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const passwordStrength = Math.min(100, (password.length / 8) * 100);
 
-  const strengthColor = passwordStrength < 40 ? "bg-red-400" : passwordStrength < 80 ? "bg-amber-400" : "bg-emerald-500";
-  const strengthText = passwordStrength === 0 ? "" : passwordStrength < 40 ? "Weak" : passwordStrength < 80 ? "Good" : "Strong";
+  const strength = strengthStyles[passwordStrength < 40 ? "weak" : passwordStrength < 80 ? "good" : "strong"];
 
   const handleToggle = () => {
     setIsLogin(!isLogin);
@@ -21,7 +40,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#fafafa] flex flex-col font-sans text-neutral-900 overflow-x-hidden">
+    <div className="min-h-screen bg-[#fafafa] flex flex-col text-neutral-900 overflow-x-hidden">
       
       {/* HERO SECTION (Split Layout) */}
       <section className="relative flex flex-col lg:flex-row min-h-screen">
@@ -36,12 +55,9 @@ export default function App() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="flex items-center gap-2.5 mb-8">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 to-blue-600 flex items-center justify-center shadow-md">
-                <Shield className="w-5 h-5 text-white" strokeWidth={2.5} />
-              </div>
-              <span className="text-xl font-bold tracking-tight text-neutral-900">Gately</span>
-            </div>
+            <Link to="/" className="mb-8 inline-flex">
+              <Logo nameClassName="text-neutral-900" />
+            </Link>
 
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-8">
               Welcome visitors.{" "}
@@ -50,7 +66,7 @@ export default function App() {
                 Not Risks.
               </span>
             </h1>
-            <p className="text-muted-foreground text-lg max-w-xl leading-relaxed mb-12">
+            <p className="text-neutral-500 text-lg max-w-xl leading-relaxed mb-12">
               A smarter front desk that streamlines check-ins, enhances security, and creates effortless visitor experiences.
             </p>
 
@@ -61,7 +77,7 @@ export default function App() {
                 transition={{ duration: 0.5, delay: 0.3 }}
               >
                  {/* Features */}
-                  <div className="grid grid-cols-2 gap-3 pt-4" id="features">
+                  <div className="grid grid-cols-2 gap-3 pt-4">
                     {[
                       { icon: QrCode, label: "QR Check-in", desc: "Contactless entry" },
                       { icon: Users, label: "Pre-registration", desc: "Invite ahead" },
@@ -139,7 +155,7 @@ export default function App() {
                   {isLogin ? "Welcome back" : "Create your account"}
                 </h2>
                 <p className="text-neutral-500 text-sm">
-                  {isLogin ? "Log in to manage your visitors." : "Start your 14-day free trial. No credit card required."}
+                  {isLogin ? "Log in to manage your visitors." : "Start your 14-day free Premium trial. No credit card required."}
                 </p>
               </motion.div>
             </AnimatePresence>
@@ -189,37 +205,39 @@ export default function App() {
                 {!isLogin && (
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1">
-                      <label className="text-xs font-semibold text-neutral-600">First Name</label>
-                      <input type="text" className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-colors bg-neutral-50/50 focus:bg-white text-sm" placeholder="Jane" />
+                      <label htmlFor={firstNameId} className="text-xs font-semibold text-neutral-600">First Name</label>
+                      <input id={firstNameId} type="text" autoComplete="given-name" className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-colors bg-neutral-50/50 focus:bg-white text-sm" placeholder="Jane" />
                     </div>
                     <div className="space-y-1">
-                      <label className="text-xs font-semibold text-neutral-600">Last Name</label>
-                      <input type="text" className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-colors bg-neutral-50/50 focus:bg-white text-sm" placeholder="Doe" />
+                      <label htmlFor={lastNameId} className="text-xs font-semibold text-neutral-600">Last Name</label>
+                      <input id={lastNameId} type="text" autoComplete="family-name" className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-colors bg-neutral-50/50 focus:bg-white text-sm" placeholder="Doe" />
                     </div>
                   </div>
                 )}
 
                 {/* Email */}
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-neutral-600">{isLogin ? "Email" : "Work Email"}</label>
-                  <input type="email" className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-colors bg-neutral-50/50 focus:bg-white text-sm" placeholder="jane@company.com" />
+                  <label htmlFor={emailId} className="text-xs font-semibold text-neutral-600">{isLogin ? "Email" : "Work Email"}</label>
+                  <input id={emailId} type="email" autoComplete="email" className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-colors bg-neutral-50/50 focus:bg-white text-sm" placeholder="jane@company.com" />
                 </div>
 
                 {/* Password */}
                 <div className="space-y-1">
                   <div className="flex justify-between items-center">
-                    <label className="text-xs font-semibold text-neutral-600">Password</label>
+                    <label htmlFor={passwordId} className="text-xs font-semibold text-neutral-600">Password</label>
                     {isLogin ? (
                       <a href="#" className="text-xs text-violet-600 font-medium hover:underline">Forgot password?</a>
                     ) : (
                       password.length > 0 && (
-                        <span className={`text-xs font-semibold ${strengthColor.replace('bg-', 'text-')}`}>{strengthText}</span>
+                        <span className={`text-xs font-semibold ${strength.text}`}>{strength.label}</span>
                       )
                     )}
                   </div>
                   <div className="relative">
                     <input
+                      id={passwordId}
                       type={showPassword ? "text" : "password"}
+                      autoComplete={isLogin ? "current-password" : "new-password"}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       className="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-colors bg-neutral-50/50 focus:bg-white text-sm"
@@ -228,6 +246,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
+                      aria-label={showPassword ? "Hide password" : "Show password"}
                       className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-600 transition-colors"
                     >
                       {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -237,7 +256,7 @@ export default function App() {
                   {!isLogin && password.length > 0 && (
                     <div className="h-1.5 w-full rounded-full bg-neutral-100 overflow-hidden">
                       <motion.div
-                        className={`h-full rounded-full ${strengthColor}`}
+                        className={`h-full rounded-full ${strength.bar}`}
                         initial={{ width: 0 }}
                         animate={{ width: `${passwordStrength}%` }}
                         transition={{ duration: 0.3 }}
@@ -264,8 +283,8 @@ export default function App() {
               {!isLogin && (
                 <p className="mt-4 text-xs text-neutral-400 leading-relaxed">
                   By signing up, you agree to our{" "}
-                  <a href="#" className="text-violet-600 font-medium hover:underline">Terms</a> and{" "}
-                  <a href="#" className="text-violet-600 font-medium hover:underline">Privacy Policy</a>.
+                  <Link to="/terms" className="text-violet-600 font-medium hover:underline">Terms</Link> and{" "}
+                  <Link to="/privacy" className="text-violet-600 font-medium hover:underline">Privacy Policy</Link>.
                 </p>
               )}
             </div>
@@ -314,17 +333,17 @@ export default function App() {
           className="text-center max-w-3xl mb-8 relative z-10"
         >
           <h2 className="text-3xl lg:text-4xl font-bold mb-4 tracking-tight"><span className="text-neutral-900">Your reception, </span><span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-violet-600 to-fuchsia-600">reimagined.</span></h2>
-          <p className="text-lg text-muted-foreground">Provide a modern, intuitive check-in experience that reflects the innovation of your brand.</p>
+          <p className="text-lg text-neutral-500">Provide a modern, intuitive check-in experience that reflects the innovation of your brand.</p>
         </motion.div>
       </section>
 
-      <footer className="border-t border-border px-6 md:px-12 py-6">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
-          <p>© 2026 Gately. All rights reserved.</p>
+      <footer className="border-t border-neutral-200 px-6 md:px-12 py-6">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+          <p>© {new Date().getFullYear()} Gately. All rights reserved.</p>
           <div className="flex gap-4">
-            <a href="#" className="hover:text-foreground transition-colors">Privacy</a>
-            <a href="#" className="hover:text-foreground transition-colors">Terms</a>
-            <a href="#" className="hover:text-foreground transition-colors">faq</a>
+            <Link to="/privacy" className="hover:text-neutral-900 transition-colors">Privacy</Link>
+            <Link to="/terms" className="hover:text-neutral-900 transition-colors">Terms</Link>
+            <Link to="/faq" className="hover:text-neutral-900 transition-colors">faq</Link>
           </div>
         </div>
       </footer>

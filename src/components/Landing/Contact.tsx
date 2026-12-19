@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { PhoneInput } from "react-international-phone";
 import "react-international-phone/style.css";
 import Header from "../Layouts/Header";
@@ -34,6 +34,12 @@ const fieldCls =
 export default function Contact() {
   const [phone, setPhone] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const id = useId();
+  const firstNameId = `${id}-first-name`;
+  const lastNameId = `${id}-last-name`;
+  const emailId = `${id}-email`;
+  const phoneId = `${id}-phone`;
+  const messageId = `${id}-message`;
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -44,7 +50,7 @@ export default function Contact() {
     <>
       <Header />
 
-      <div className="bg-gray-900 border-r border-white/5 min-h-screen flex flex-col justify-between">
+      <div className="bg-gray-900 min-h-screen flex flex-col justify-between">
         <div className="relative isolate pt-12">
           <div className="py-24 sm:py-32">
             <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -77,11 +83,10 @@ export default function Contact() {
                         <EnvelopeIcon className="w-7 h-7 text-emerald-400" />
                       </div>
                       <h2 className="text-xl font-semibold text-white mb-2">
-                        Message received
+                        Thanks for reaching out
                       </h2>
                       <p className="text-gray-400">
-                        Thanks for reaching out. We'll get back to you within
-                        one business day.
+                        This is a demo form, so your message wasn't sent anywhere.
                       </p>
                     </div>
                   ) : (
@@ -90,22 +95,28 @@ export default function Contact() {
                       {/* First + Last name */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                          <label className="block text-sm font-medium text-gray-300 mb-1">
+                          <label htmlFor={firstNameId} className="block text-sm font-medium text-gray-300 mb-1">
                             First name <span className="text-emerald-400">*</span>
                           </label>
                           <input
+                            id={firstNameId}
+                            name="firstName"
                             type="text"
+                            autoComplete="given-name"
                             required
                             placeholder="Jane"
                             className={fieldCls}
                           />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-gray-300 mb-1">
+                          <label htmlFor={lastNameId} className="block text-sm font-medium text-gray-300 mb-1">
                             Last name <span className="text-emerald-400">*</span>
                           </label>
                           <input
+                            id={lastNameId}
+                            name="lastName"
                             type="text"
+                            autoComplete="family-name"
                             required
                             placeholder="Smith"
                             className={fieldCls}
@@ -115,11 +126,14 @@ export default function Contact() {
 
                       {/* Business email */}
                       <div>
-                        <label className="block text-sm font-medium text-gray-300 mb-1">
+                        <label htmlFor={emailId} className="block text-sm font-medium text-gray-300 mb-1">
                           Business email <span className="text-emerald-400">*</span>
                         </label>
                         <input
+                          id={emailId}
+                          name="email"
                           type="email"
+                          autoComplete="email"
                           required
                           placeholder="jane@company.com"
                           className={fieldCls}
@@ -128,7 +142,7 @@ export default function Contact() {
 
                       {/* Phone number */}
                       <div>
-                        <label className="block text-sm font-medium text-gray-300 mb-1">
+                        <label htmlFor={phoneId} className="block text-sm font-medium text-gray-300 mb-1">
                           Phone number
                         </label>
                         <div className="gately-phone-wrapper rounded-lg border border-white/10 transition focus-within:ring-2 focus-within:ring-emerald-500 focus-within:border-transparent">
@@ -139,16 +153,19 @@ export default function Contact() {
                             className="gately-phone-input"
                             inputClassName="gately-phone-input__input"
                             placeholder="Your number here"
+                            inputProps={{ id: phoneId, name: "phone", autoComplete: "tel" }}
                           />
                         </div>
                       </div>
 
                       {/* Message */}
                       <div>
-                        <label className="block text-sm font-medium text-gray-300 mb-1">
+                        <label htmlFor={messageId} className="block text-sm font-medium text-gray-300 mb-1">
                           Message
                         </label>
                         <textarea
+                          id={messageId}
+                          name="message"
                           rows={4}
                           placeholder="How can we help you?"
                           className={`${fieldCls} resize-none`}
@@ -197,7 +214,7 @@ export default function Contact() {
                           className="group flex items-start gap-4 p-4 rounded-xl border border-white/5 bg-white/[0.03] hover:bg-emerald-950/60 hover:border-emerald-800/50 transition-all duration-200"
                         >
                           <div className="flex-shrink-0 mt-0.5 w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center group-hover:bg-emerald-500/20 transition-colors">
-                            <option.icon className="w-4.5 h-4.5 w-[18px] h-[18px] text-emerald-400" />
+                            <option.icon className="w-[18px] h-[18px] text-emerald-400" />
                           </div>
                           <div className="flex-1 min-w-0">
                             <p className="text-sm font-semibold text-white">

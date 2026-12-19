@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "@tanstack/react-router";
 import Header from "../Layouts/Header";
 import Footer from "./Footer";
 import { CheckIcon, MinusIcon } from "@heroicons/react/24/solid";
@@ -14,7 +15,7 @@ const plans = [
     yearlyPrice: 23,
     description: "Perfect for small offices and single-location teams getting started with digital check-ins.",
     cta: "Get Started",
-    ctaHref: "/signup",
+    ctaHref: "/signup" as const,
     featured: false,
     features: [
       "Up to 100 visitors / month",
@@ -33,7 +34,7 @@ const plans = [
     yearlyPrice: 63,
     description: "Designed for growing businesses that need advanced workflows, integrations, and multi-location support.",
     cta: "Get Started",
-    ctaHref: "/signup",
+    ctaHref: "/signup" as const,
     featured: true,
     features: [
       "Unlimited visitors",
@@ -54,7 +55,7 @@ const plans = [
     yearlyPrice: null,
     description: "For large organisations that need custom SLAs, dedicated onboarding, and enterprise-grade security.",
     cta: "Contact Sales",
-    ctaHref: "/contact",
+    ctaHref: "/contact" as const,
     featured: false,
     features: [
       "Unlimited everything",
@@ -92,11 +93,11 @@ const tableFeatures = [
 const faqs = [
   {
     question: "Can I change my plan later?",
-    answer: "Yes. You can upgrade or downgrade at any time from your account settings. Changes take effect at the start of your next billing cycle.",
+    answer: "Yes. You can upgrade or downgrade at any time from your account settings. Upgrades take effect immediately; downgrades take effect at the end of your current billing cycle.",
   },
   {
     question: "Is there a free trial?",
-    answer: "We offer a 14-day free trial on the Premium plan — no credit card required. You'll have full access to all Premium features during the trial.",
+    answer: "Yes. Every new account starts with a 14-day free trial of the Premium plan — no credit card required.",
   },
   {
     question: "What counts as a 'visitor'?",
@@ -105,10 +106,6 @@ const faqs = [
   {
     question: "How does yearly billing work?",
     answer: "When you choose yearly billing you pay for 12 months upfront and receive roughly 20% off compared to the monthly rate. You can cancel at any time but refunds are not issued for unused months.",
-  },
-  {
-    question: "Do you support self-hosted deployments?",
-    answer: "Yes. Gately is designed for self-hosting. Your visitor data stays entirely on your infrastructure — we never store or access it.",
   },
   {
     question: "What payment methods do you accept?",
@@ -132,6 +129,7 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
     <div className="border-b border-white/5 last:border-0">
       <button
         onClick={() => setOpen(!open)}
+        aria-expanded={open}
         className="flex w-full items-center justify-between py-5 text-left gap-4 group"
       >
         <span className="text-sm font-medium text-white group-hover:text-emerald-300 transition-colors">
@@ -159,7 +157,7 @@ export default function Pricing() {
     <>
       <Header />
 
-      <div className="bg-gray-900 border-r border-white/5 min-h-screen flex flex-col justify-between">
+      <div className="bg-gray-900 min-h-screen flex flex-col justify-between">
         <div className="relative isolate pt-12 overflow-hidden">
 
           {/* Background decoration */}
@@ -183,6 +181,7 @@ export default function Pricing() {
             <div className="mt-8 inline-flex items-center gap-3 bg-gray-800/60 border border-white/10 rounded-full px-2 py-1.5">
               <button
                 onClick={() => setYearly(false)}
+                aria-pressed={!yearly}
                 className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200 ${
                   !yearly
                     ? "bg-emerald-600 text-white shadow"
@@ -193,6 +192,7 @@ export default function Pricing() {
               </button>
               <button
                 onClick={() => setYearly(true)}
+                aria-pressed={yearly}
                 className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200 ${
                   yearly
                     ? "bg-emerald-600 text-white shadow"
@@ -247,9 +247,9 @@ export default function Pricing() {
                         <span className="text-4xl font-bold text-white">Custom</span>
                       )}
                     </div>
-                    {plan.monthlyPrice !== null && yearly && (
+                    {yearly && plan.yearlyPrice !== null && (
                       <p className="mt-1 text-xs text-emerald-400">
-                        Billed ${(plan.yearlyPrice! * 12)} / year
+                        Billed ${plan.yearlyPrice * 12} / year
                       </p>
                     )}
 
@@ -272,8 +272,8 @@ export default function Pricing() {
                     </ul>
 
                     {/* CTA */}
-                    <a
-                      href={plan.ctaHref}
+                    <Link
+                      to={plan.ctaHref}
                       className={`mt-8 block w-full text-center rounded-lg py-3 text-sm font-semibold transition-all duration-200 ${
                         plan.featured
                           ? "bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-900/40"
@@ -281,7 +281,7 @@ export default function Pricing() {
                       }`}
                     >
                       {plan.cta}
-                    </a>
+                    </Link>
                   </div>
                 </div>
               ))}
@@ -304,12 +304,13 @@ export default function Pricing() {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b border-white/10 bg-gray-800/60">
-                      <th className="text-left py-4 px-6 text-gray-400 font-medium w-1/2">
+                      <th scope="col" className="text-left py-4 px-6 text-gray-400 font-medium w-1/2">
                         Feature
                       </th>
                       {plans.map((p) => (
                         <th
                           key={p.name}
+                          scope="col"
                           className={`py-4 px-4 font-semibold text-center ${p.featured ? "text-emerald-400" : "text-white"}`}
                         >
                           {p.name}
@@ -325,7 +326,7 @@ export default function Pricing() {
                           i % 2 === 0 ? "bg-transparent" : "bg-white/[0.015]"
                         }`}
                       >
-                        <td className="py-3.5 px-6 text-gray-300">{row.label}</td>
+                        <th scope="row" className="py-3.5 px-6 text-gray-300 text-left font-normal">{row.label}</th>
                         <td className="py-3.5 px-4 text-center">
                           <CellValue value={row.basic} />
                         </td>
@@ -352,9 +353,9 @@ export default function Pricing() {
                 </h2>
                 <p className="mt-2 text-gray-400 text-sm">
                   Still have questions?{" "}
-                  <a href="/contact" className="text-emerald-400 hover:text-emerald-300 underline transition-colors">
+                  <Link to="/contact" className="text-emerald-400 hover:text-emerald-300 underline transition-colors">
                     Reach out to our team.
-                  </a>
+                  </Link>
                 </p>
               </div>
 
