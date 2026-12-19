@@ -10,16 +10,12 @@ const cellClassName =
 const FeatureComparisonTable = () => {
   const renderEntry = (input: boolean | string | undefined) => {
     if (input === true) {
-      return (
-        <CheckCircleIcon className="text-emerald-500 w-6 h-6 mx-auto" />
-      );
+      return <CheckCircleIcon className="mx-auto h-6 w-6 text-emerald-500" />;
     }
 
     if (typeof input === "string") {
       return (
-        <span className="text-xs text-amber-400 font-medium">
-          {input}
-        </span>
+        <span className="text-xs font-medium text-amber-400">{input}</span>
       );
     }
 
@@ -28,7 +24,7 @@ const FeatureComparisonTable = () => {
 
   return (
     <div className="flex justify-center">
-      <div className="bg-gray-800 rounded-xl border border-gray-700 overflow-x-auto grow">
+      <div className="grow overflow-x-auto rounded-xl border border-gray-700 bg-gray-800">
         <table className="min-w-full whitespace-nowrap text-left text-sm/6">
           <thead className="text-gray-400">
             <tr>

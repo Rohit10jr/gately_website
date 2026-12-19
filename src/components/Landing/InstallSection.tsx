@@ -26,17 +26,17 @@ export const InstallSection = () => {
     <div id="install" className="isolate mt-32">
       <div className="mx-auto max-w-7xl sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-4xl flex-col gap-12 bg-white/5 px-6 py-16 ring-1 ring-white/10 sm:rounded-3xl sm:p-8 lg:mx-20 lg:max-w-none lg:flex-row lg:items-center lg:py-20 xl:gap-x-20 xl:px-20">
-          <div className="hidden lg:flex flex-none">
+          <div className="hidden flex-none lg:flex">
             <Logo size="lg" showName={false} />
           </div>
-          <div className="mt-4 lg:mt-0 flex w-full flex-col items-center lg:flex-auto lg:items-start">
-            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl text-center lg:text-left">
+          <div className="mt-4 flex w-full flex-col items-center lg:mt-0 lg:flex-auto lg:items-start">
+            <h2 className="text-center text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-left">
               <span className="text-emerald-400">Ready to modernise</span> your
               front desk?
             </h2>
-            <p className="mt-4 text-lg leading-8 text-gray-300 text-center lg:text-left">
-              Start managing visitors digitally in minutes — no complex setup, no
-              hardware required.
+            <p className="mt-4 text-center text-lg leading-8 text-gray-300 lg:text-left">
+              Start managing visitors digitally in minutes — no complex setup,
+              no hardware required.
             </p>
 
             {/* Highlights */}
@@ -46,24 +46,25 @@ export const InstallSection = () => {
                   key={item.text}
                   className="flex items-center gap-2 text-sm text-gray-300"
                 >
-                  <item.icon className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                  <item.icon className="h-4 w-4 flex-shrink-0 text-emerald-400" />
                   {item.text}
                 </div>
               ))}
             </div>
 
             {/* CTAs */}
-            <div className="mt-8 flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+            <div className="mt-8 flex w-full flex-col gap-4 sm:w-auto sm:flex-row">
               <Link
                 to="/signup"
-                className="rounded-lg bg-emerald-600 hover:bg-emerald-500 px-6 py-3 text-sm font-semibold text-white text-center transition-colors duration-200 shadow-lg shadow-emerald-600/20"
+                className="rounded-lg bg-emerald-600 px-6 py-3 text-center text-sm font-semibold text-white shadow-lg shadow-emerald-600/20 transition-colors duration-200 hover:bg-emerald-500"
               >
                 Start Free Trial
               </Link>
             </div>
 
             <p className="mt-4 text-xs text-gray-500">
-              No credit card required. 14-day free Premium trial for every new account.
+              No credit card required. 14-day free Premium trial for every new
+              account.
             </p>
           </div>
         </div>

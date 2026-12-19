@@ -8,8 +8,8 @@ export default function NotFound() {
   return (
     <>
       <Header />
-      <div className="bg-gray-900 min-h-screen overflow-hidden flex flex-col justify-between">
-        <div className="relative isolate flex flex-1 items-center justify-center px-6 pt-32 pb-24">
+      <div className="flex min-h-screen flex-col justify-between overflow-hidden bg-gray-900">
+        <div className="relative isolate flex flex-1 items-center justify-center px-6 pb-24 pt-32">
           <BackgroundLayout />
           <div className="text-center">
             <p className="text-7xl font-bold tracking-tight text-emerald-400 sm:text-9xl">

@@ -6,10 +6,10 @@ export default function Privacy() {
     <>
       <Header />
 
-      <div className="bg-gray-900 h-full flex flex-col justify-between">
+      <div className="flex h-full flex-col justify-between bg-gray-900">
         <div className="relative isolate pt-12">
           <div className="py-24 sm:py-32">
-            <div className="mx-auto max-w-7xl px-6 lg:px-8 text-white text-md lg:text-xl font-light">
+            <div className="text-md mx-auto max-w-7xl px-6 font-light text-white lg:px-8 lg:text-xl">
               <h1 className="text-3xl font-bold">Privacy Policy</h1>
               <br />
               <p>Effective Date: March 23, 2026</p>
@@ -28,7 +28,6 @@ export default function Privacy() {
               only to the extent described in this policy.
               <br />
               <br />
-
               <h2 className="text-2xl font-bold">Information We Collect</h2>
               <br />
               <strong className="font-bold">Voluntarily Provided:</strong> We
@@ -39,8 +38,8 @@ export default function Privacy() {
               <br />
               <strong className="font-bold">Visitor Check-In Data:</strong> When
               your organisation uses Gately to manage visitor check-ins, the
-              information collected from visitors (such as name, contact details,
-              host name, and visit purpose) is stored by Gately on your
+              information collected from visitors (such as name, contact
+              details, host name, and visit purpose) is stored by Gately on your
               organisation's behalf and used only to provide the Services to
               your organisation.
               <br />
@@ -49,17 +48,16 @@ export default function Privacy() {
               marketing website does not use analytics or tracking tools.
               <br />
               <br />
-
-              <h2 className="text-2xl font-bold">How We Use Your Information</h2>
+              <h2 className="text-2xl font-bold">
+                How We Use Your Information
+              </h2>
               <br />
               We use the information we collect to:
               <br />
               <br />
-              <ul className="list-disc list-inside space-y-2 ml-4">
+              <ul className="ml-4 list-inside list-disc space-y-2">
                 <li>Provide, operate, and improve the Services.</li>
-                <li>
-                  Respond to your support requests and enquiries.
-                </li>
+                <li>Respond to your support requests and enquiries.</li>
                 <li>
                   Send you product updates and relevant communications (only
                   where you have subscribed or consented).
@@ -68,12 +66,9 @@ export default function Privacy() {
                   Analyse anonymous usage patterns to improve the user
                   experience.
                 </li>
-                <li>
-                  Comply with legal obligations where applicable.
-                </li>
+                <li>Comply with legal obligations where applicable.</li>
               </ul>
               <br />
-
               <h2 className="text-2xl font-bold">
                 Data Sharing and Disclosure
               </h2>
@@ -97,18 +92,18 @@ export default function Privacy() {
               property, or safety of Gately, our users, or the public.
               <br />
               <br />
-
-              <h2 className="text-2xl font-bold">Visitor Data Responsibility</h2>
+              <h2 className="text-2xl font-bold">
+                Visitor Data Responsibility
+              </h2>
               <br />
               Your organisation is responsible for ensuring that visitor data
               collected through Gately is handled in compliance with applicable
-              data protection laws (including GDPR where relevant). This includes
-              informing visitors about data collection, obtaining necessary
-              consents, and managing data retention periods. Gately provides
-              configuration tools to help you meet these obligations.
+              data protection laws (including GDPR where relevant). This
+              includes informing visitors about data collection, obtaining
+              necessary consents, and managing data retention periods. Gately
+              provides configuration tools to help you meet these obligations.
               <br />
               <br />
-
               <h2 className="text-2xl font-bold">Data Security</h2>
               <br />
               We employ industry-standard security measures to protect the
@@ -116,7 +111,6 @@ export default function Privacy() {
               organisation's behalf.
               <br />
               <br />
-
               <h2 className="text-2xl font-bold">Data Retention</h2>
               <br />
               We retain your account information for as long as your account is
@@ -126,7 +120,6 @@ export default function Privacy() {
               retention is managed by your organisation.
               <br />
               <br />
-
               <h2 className="text-2xl font-bold">Your Rights</h2>
               <br />
               Depending on your location, you may have rights regarding your
@@ -142,16 +135,14 @@ export default function Privacy() {
               . We will respond within the timeframe required by applicable law.
               <br />
               <br />
-
               <h2 className="text-2xl font-bold">Changes to This Policy</h2>
               <br />
               We may update this Privacy Policy from time to time. We will
-              notify subscribers of material changes via email. We encourage
-              you to review this page periodically to stay informed about how we
+              notify subscribers of material changes via email. We encourage you
+              to review this page periodically to stay informed about how we
               protect your information.
               <br />
               <br />
-
               <h2 className="text-2xl font-bold">Contact Us</h2>
               <br />
               If you have questions about this Privacy Policy or our data

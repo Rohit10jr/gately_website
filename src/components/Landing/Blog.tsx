@@ -9,8 +9,8 @@ export default function Blog() {
     <>
       <Header />
 
-      <div className="bg-gray-900 overflow-hidden flex flex-col min-h-screen">
-        <div className="relative isolate pt-12 flex-1">
+      <div className="flex min-h-screen flex-col overflow-hidden bg-gray-900">
+        <div className="relative isolate flex-1 pt-12">
           <BackgroundLayout />
 
           <div className="py-24 sm:py-32">
@@ -30,7 +30,7 @@ export default function Blog() {
                     to="/blog/$slug"
                     params={{ slug: post.slug }}
                   >
-                    <article className="group flex flex-col items-start justify-between bg-gray-500/10 transition-colors duration-300 hover:bg-gray-200/10 rounded-2xl p-4">
+                    <article className="group flex flex-col items-start justify-between rounded-2xl bg-gray-500/10 p-4 transition-colors duration-300 hover:bg-gray-200/10">
                       <div className="relative w-full">
                         <img
                           src={post.image}
@@ -49,7 +49,7 @@ export default function Blog() {
                           </time>
                         </div>
                         <div className="relative">
-                          <h3 className="mt-3 text-lg font-semibold leading-6 text-white group-hover:text-emerald-300 transition-colors">
+                          <h3 className="mt-3 text-lg font-semibold leading-6 text-white transition-colors group-hover:text-emerald-300">
                             {post.title}
                           </h3>
                           <p className="mt-5 line-clamp-3 text-sm leading-6 text-gray-300">

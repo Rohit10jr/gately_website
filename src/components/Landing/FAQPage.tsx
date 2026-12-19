@@ -28,7 +28,8 @@ const faqSections: FAQSection[] = [
   {
     id: "visitor-management",
     title: "Visitor Management",
-    description: "Everything about managing visitors, check-ins, and workflows.",
+    description:
+      "Everything about managing visitors, check-ins, and workflows.",
     icon: UserGroupIcon,
     faqs: [
       {
@@ -181,7 +182,7 @@ const FAQPage = () => {
     <>
       <Header />
 
-      <div className="bg-gray-900 min-h-screen flex flex-col justify-between">
+      <div className="flex min-h-screen flex-col justify-between bg-gray-900">
         <div className="pt-36">
           <div className="mx-auto max-w-6xl px-6 lg:px-8">
             {/* Heading */}
@@ -192,14 +193,17 @@ const FAQPage = () => {
               <h1 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
                 Frequently Asked Questions
               </h1>
-              <p className="mt-4 text-lg text-gray-400 max-w-2xl mx-auto">
+              <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-400">
                 Find answers to common questions about Gately's visitor
                 management platform, pricing, security, and more.
               </p>
             </div>
 
             {/* Section tabs */}
-            <div role="tablist" className="mt-12 flex flex-wrap justify-center gap-3">
+            <div
+              role="tablist"
+              className="mt-12 flex flex-wrap justify-center gap-3"
+            >
               {faqSections.map((section) => {
                 const Icon = section.icon;
                 const isActive = activeSection === section.id;
@@ -209,13 +213,13 @@ const FAQPage = () => {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveSection(section.id)}
-                    className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 border ${
+                    className={`flex items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium transition-all duration-200 ${
                       isActive
-                        ? "bg-emerald-500/10 border-emerald-500/40 text-emerald-400"
-                        : "bg-gray-800/50 border-white/5 text-gray-400 hover:text-white hover:border-white/10"
+                        ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-400"
+                        : "border-white/5 bg-gray-800/50 text-gray-400 hover:border-white/10 hover:text-white"
                     }`}
                   >
-                    <Icon className="w-4 h-4" />
+                    <Icon className="h-4 w-4" />
                     {section.title}
                   </button>
                 );
@@ -223,9 +227,9 @@ const FAQPage = () => {
             </div>
 
             {/* Active section header */}
-            <div className="mt-12 flex items-center gap-3 pb-6 border-b border-gray-800">
-              <div className="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
-                <currentSection.icon className="w-5 h-5 text-emerald-400" />
+            <div className="mt-12 flex items-center gap-3 border-b border-gray-800 pb-6">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-emerald-500/20 bg-emerald-500/10">
+                <currentSection.icon className="h-5 w-5 text-emerald-400" />
               </div>
               <div>
                 <h2 className="text-xl font-semibold text-white">
@@ -248,7 +252,7 @@ const FAQPage = () => {
                       aria-expanded={isOpen}
                       className="group flex w-full items-center justify-between text-left"
                     >
-                      <span className="text-lg font-semibold text-white group-hover:text-emerald-400 transition pr-4">
+                      <span className="pr-4 text-lg font-semibold text-white transition group-hover:text-emerald-400">
                         {faq.question}
                       </span>
                       <ChevronDownIcon
@@ -263,12 +267,12 @@ const FAQPage = () => {
                       aria-hidden={!isOpen}
                       className={`grid transition-all duration-300 ease-in-out ${
                         isOpen
-                          ? "grid-rows-[1fr] opacity-100 mt-4"
+                          ? "mt-4 grid-rows-[1fr] opacity-100"
                           : "grid-rows-[0fr] opacity-0"
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <p className="text-gray-400 leading-7">{faq.answer}</p>
+                        <p className="leading-7 text-gray-400">{faq.answer}</p>
                       </div>
                     </div>
                   </div>
@@ -277,11 +281,11 @@ const FAQPage = () => {
             </div>
 
             {/* CTA */}
-            <div className="mt-16 text-center py-5 pb-10">
+            <div className="mt-16 py-5 pb-10 text-center">
               <p className="text-gray-400">Still have questions?</p>
               <Link
                 to="/contact"
-                className="inline-block mt-4 px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-white rounded-lg transition"
+                className="mt-4 inline-block rounded-lg bg-emerald-500 px-6 py-3 text-white transition hover:bg-emerald-400"
               >
                 Contact Support
               </Link>

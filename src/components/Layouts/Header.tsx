@@ -27,21 +27,21 @@ const GetStartedButton = ({
   <Link
     to="/signup"
     onClick={onClick}
-    className={`flex group border rounded-xl transition-colors w-fit p-1 hover:bg-gray-700 duration-150 ${className}`}
+    className={`group flex w-fit rounded-xl border p-1 transition-colors duration-150 hover:bg-gray-700 ${className}`}
   >
     <div className="flex items-center">
-      <div className="flex h-10 items-center rounded-md font-medium text-white px-2">
+      <div className="flex h-10 items-center rounded-md px-2 font-medium text-white">
         Get Started Free
       </div>
     </div>
-    <div className="flex h-10 w-10 items-center pr-2 justify-center">
+    <div className="flex h-10 w-10 items-center justify-center pr-2">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         fill="none"
         viewBox="0 0 24 24"
         strokeWidth={2}
         stroke="currentColor"
-        className="w-6 h-6 text-gray-300 group-hover:text-white transition"
+        className="h-6 w-6 text-gray-300 transition group-hover:text-white"
       >
         <path
           strokeLinecap="round"
@@ -74,13 +74,13 @@ const Header = () => {
   }, [location]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 backdrop-blur-sm ">
+    <header className="fixed inset-x-0 top-0 z-50 backdrop-blur-sm">
       <nav
         className="flex items-center justify-between p-6 lg:px-8"
         aria-label="Global"
       >
         <div className="flex lg:flex-1">
-          <Link to="/" className="-m-1.5 p-1.5 flex">
+          <Link to="/" className="-m-1.5 flex p-1.5">
             <Logo />
           </Link>
         </div>
@@ -101,7 +101,7 @@ const Header = () => {
           </button>
         </div>
 
-        <div className="hidden lg:flex lg:flex-1 lg:gap-x-12 lg:justify-end items-center lg:mr-12">
+        <div className="hidden items-center lg:mr-12 lg:flex lg:flex-1 lg:justify-end lg:gap-x-12">
           {navigation.map((item) => (
             <Link
               key={item.name}
