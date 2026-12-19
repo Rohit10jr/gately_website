@@ -14,8 +14,9 @@ export default defineConfig({
     tsconfigPaths: true,
   },
   plugins: [
-    // Generates src/routeTree.gen.ts from the files in src/routes
-    tanstackRouter({ target: "react", autoCodeSplitting: false }),
+    // Generates src/routeTree.gen.ts from the files in src/routes, and
+    // splits each route's component into its own chunk loaded on visit
+    tanstackRouter({ target: "react", autoCodeSplitting: true }),
     react(),
   ],
 });
