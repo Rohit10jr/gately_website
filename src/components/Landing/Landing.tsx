@@ -1,14 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { BackgroundLayout } from "@components/Layouts/BackgroundLayout";
+import { DecorativeBackground } from "@components/Layouts/DecorativeBackground";
 
 import headline_image from "@/assets/images/gately_overview5.png";
 import kiosk_image from "@/assets/images/kiosk.png";
 import data_security_image from "@/assets/images/gately2.png";
 
 import { EmailSignupForm } from "@/components/Landing/EmailSignupForm";
-import SquareBackground from "@components/Layouts/SquareBackground";
-import SquareBackgroundInverted from "@components/Layouts/SquareBackgroundInverted";
-import BackgroundHighlight from "@components/Layouts/BackgroundHighlight";
 import FeatureComparisonTable from "./FeatureComparisonTable";
 import WorkflowSection from "./WorkflowSection";
 import { LogoCarousel } from "./LogoCarousel";
@@ -25,7 +22,7 @@ export const Landing = () => {
 
       <div className="overflow-hidden bg-gray-900">
         <div className="relative isolate pt-12">
-          <BackgroundLayout />
+          <DecorativeBackground grid="fine" blob="hero" />
           <div className="pt-24 sm:pt-20 lg:pt-24">
             <div className="mx-auto max-w-7xl px-6 lg:px-8">
               <div className="mx-auto max-w-2xl py-12 text-center">
@@ -68,7 +65,8 @@ export const Landing = () => {
 
         <LogoCarousel />
 
-        <BackgroundHighlight>
+        <div className="relative isolate">
+          <DecorativeBackground blob="center" />
           <div className="overflow-hidden pt-32">
             <div className="mx-auto max-w-7xl px-6 lg:px-8">
               <div className="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-2">
@@ -91,11 +89,12 @@ export const Landing = () => {
               </div>
             </div>
           </div>
-        </BackgroundHighlight>
+        </div>
 
         <WorkflowSection />
 
-        <SquareBackground>
+        <div className="relative isolate sm:mt-24">
+          <DecorativeBackground grid="coarse" blob="center" />
           <div className="pt-16 lg:pt-8">
             <div className="mx-auto max-w-7xl px-6 lg:px-8">
               <div className="mx-auto max-w-2xl sm:text-center">
@@ -121,9 +120,10 @@ export const Landing = () => {
               </div>
             </div>
           </div>
-        </SquareBackground>
+        </div>
 
-        <BackgroundHighlight>
+        <div className="relative isolate">
+          <DecorativeBackground blob="center" />
           <div className="pt-48">
             <div className="mx-auto max-w-6xl px-6 lg:px-8">
               <div className="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-2">
@@ -146,14 +146,15 @@ export const Landing = () => {
               </div>
             </div>
           </div>
-        </BackgroundHighlight>
+        </div>
 
         <TestimonialSection />
 
         {/* CTA section */}
         <InstallSection />
 
-        <SquareBackgroundInverted>
+        <div className="relative isolate px-6 sm:pt-8 lg:px-8">
+          <DecorativeBackground grid="coarse" fadeFrom="bottom-right" />
           <div className="pb-24 pt-24">
             <div className="mx-auto max-w-7xl px-6 lg:px-8">
               <div className="mx-auto max-w-2xl sm:text-center">
@@ -166,7 +167,7 @@ export const Landing = () => {
           </div>
 
           <Footer />
-        </SquareBackgroundInverted>
+        </div>
       </div>
     </>
   );

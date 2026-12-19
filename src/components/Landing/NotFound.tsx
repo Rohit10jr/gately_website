@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeftIcon } from "@heroicons/react/24/outline";
-import { BackgroundLayout } from "../Layouts/BackgroundLayout";
+import { DecorativeBackground } from "../Layouts/DecorativeBackground";
 import { SiteLayout } from "../Layouts/SiteLayout";
 
 // Rendered by __root (outside the _landing layout), so it wraps itself in SiteLayout
@@ -8,7 +8,7 @@ export default function NotFound() {
   return (
     <SiteLayout>
       <div className="relative isolate flex flex-1 items-center justify-center px-6 pb-24 pt-32">
-        <BackgroundLayout />
+        <DecorativeBackground grid="fine" blob="hero" />
         <div className="text-center">
           <p className="text-7xl font-bold tracking-tight text-emerald-400 sm:text-9xl">
             404

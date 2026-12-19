@@ -1,11 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { BackgroundLayout } from "../Layouts/BackgroundLayout";
+import { DecorativeBackground } from "../Layouts/DecorativeBackground";
 import { blogPosts } from "./blogData";
 
 export default function Blog() {
   return (
     <div className="relative isolate flex-1 pt-12">
-      <BackgroundLayout />
+      <DecorativeBackground grid="fine" blob="hero" />
 
       <div className="py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { BackgroundLayout } from "../Layouts/BackgroundLayout";
+import { DecorativeBackground } from "../Layouts/DecorativeBackground";
 import { getPostBySlug } from "./blogData";
 import { ArrowLeftIcon } from "@heroicons/react/24/outline";
 
@@ -20,7 +20,7 @@ export default function BlogPost({ slug }: Props) {
   if (!post) {
     return (
       <div className="relative isolate flex flex-1 items-center justify-center px-6 pb-24 pt-32">
-        <BackgroundLayout />
+        <DecorativeBackground grid="fine" blob="hero" />
         <div className="text-center">
           <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
             Post not found
