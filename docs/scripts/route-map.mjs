@@ -97,8 +97,9 @@ const sections = routeFiles.map((f) => {
   return `### \`${urlFor(f)}\`\n\n\`\`\`\n${lines.join("\n")}\n\`\`\``;
 });
 
-const allComponents = walk(path.join(src, "components")).filter((f) =>
-  /\.tsx?$/.test(f),
+// Storybook stories sit next to their components but no route imports them
+const allComponents = walk(path.join(src, "components")).filter(
+  (f) => /\.tsx?$/.test(f) && !/\.stories\.tsx?$/.test(f),
 );
 const unreached = allComponents.filter((f) => !reached.has(f)).map(rel);
 const usage = allComponents
