@@ -1,6 +1,15 @@
 # Gately Website
 
 [![CI](https://github.com/Rohit10jr/gately_website/actions/workflows/ci.yml/badge.svg)](https://github.com/Rohit10jr/gately_website/actions/workflows/ci.yml)
+[![Deployed on Vercel](https://img.shields.io/badge/deployed%20on-Vercel-000000?logo=vercel&logoColor=white)](https://gately-website.vercel.app)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+[![React 18](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Vite 8](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vite.dev)
+[![Tailwind CSS 3](https://img.shields.io/badge/Tailwind%20CSS-3-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![TanStack Router](https://img.shields.io/badge/TanStack%20Router-1-FF4154)](https://tanstack.com/router)
+[![Storybook 11](https://img.shields.io/badge/Storybook-11-FF4785?logo=storybook&logoColor=white)](https://storybook.js.org)
 
 Marketing site for **Gately**, a privacy-first visitor management system.
 Live at https://gately-website.vercel.app.
