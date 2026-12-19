@@ -1,17 +1,9 @@
 import { Link } from "@tanstack/react-router";
+import { BackgroundLayout } from "../Layouts/BackgroundLayout";
 import Header from "../Layouts/Header";
 import Footer from "./Footer";
 import { getPostBySlug } from "./blogData";
-import blogHandshake from "@/assets/images/blog_Handshake.jpg";
-import blogKiosk from "@/assets/images/blog_Kiosk.jpg";
-import blogEntrance from "@/assets/images/blog_EntranceSketch.jpg";
 import { ArrowLeftIcon } from "@heroicons/react/24/outline";
-
-const blogImages: Record<number, string> = {
-  1: blogHandshake,
-  2: blogKiosk,
-  3: blogEntrance,
-};
 
 interface Props {
   slug: string;
@@ -31,14 +23,28 @@ export default function BlogPost({ slug }: Props) {
     return (
       <>
         <Header />
-        <div className="bg-gray-900 min-h-screen flex flex-col items-center justify-center text-white border-r border-white/5">
-          <p className="text-2xl font-semibold mb-4">Post not found</p>
-          <Link
-            to="/blog"
-            className="text-emerald-400 hover:text-emerald-300 underline text-sm"
-          >
-            Back to blog
-          </Link>
+        <div className="bg-gray-900 min-h-screen overflow-hidden flex flex-col justify-between border-r border-white/5">
+          <div className="relative isolate flex flex-1 items-center justify-center px-6 pt-32 pb-24">
+            <BackgroundLayout />
+            <div className="text-center">
+              <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                Post not found
+              </h1>
+              <p className="mt-6 text-lg leading-8 text-gray-300">
+                Sorry, we couldn't find the blog post you're looking for.
+              </p>
+              <div className="mt-10 flex items-center justify-center">
+                <Link
+                  to="/blog"
+                  className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-500"
+                >
+                  <ArrowLeftIcon className="h-4 w-4" />
+                  Back to blog
+                </Link>
+              </div>
+            </div>
+          </div>
+          <Footer />
         </div>
       </>
     );
@@ -101,7 +107,7 @@ export default function BlogPost({ slug }: Props) {
               {/* Cover image */}
               <div className="mt-10 rounded-2xl overflow-hidden ring-1 ring-white/10">
                 <img
-                  src={blogImages[post.id]}
+                  src={post.image}
                   alt={post.title}
                   className="w-full aspect-[16/9] object-cover"
                 />

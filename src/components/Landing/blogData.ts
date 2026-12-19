@@ -1,3 +1,7 @@
+import blogHandshake from "@/assets/images/blog_Handshake.jpg";
+import blogKiosk from "@/assets/images/blog_Kiosk.jpg";
+import blogEntrance from "@/assets/images/blog_EntranceSketch.jpg";
+
 interface BlogContentBlock {
   type: "paragraph" | "heading" | "list";
   text?: string;
@@ -11,15 +15,15 @@ export interface BlogPost {
   description: string;
   date: string;
   datetime: string;
-  category: { title: string; href: string };
-  author: { name: string; role: string; href: string; imageUrl: string };
+  image: string;
+  category: { title: string };
+  author: { name: string; role: string; imageUrl: string };
   content: BlogContentBlock[];
 }
 
 const authorGately = {
   name: "Gately Team",
   role: "Product Team",
-  href: "#",
   imageUrl:
     "https://ui-avatars.com/api/?name=Gately+Team&background=10b981&color=fff",
 };
@@ -33,7 +37,8 @@ export const blogPosts: BlogPost[] = [
       "Discover how switching from manual logbooks to digital visitor management improves security, efficiency, and visitor experience.",
     date: "Jan 10, 2026",
     datetime: "2026-01-10",
-    category: { title: "Comparison", href: "#" },
+    image: blogHandshake,
+    category: { title: "Comparison" },
     author: authorGately,
     content: [
       {
@@ -109,7 +114,8 @@ export const blogPosts: BlogPost[] = [
       "Learn how QR codes, self-service kiosks, and automated workflows reduce wait times and streamline front desk operations.",
     date: "Jan 18, 2026",
     datetime: "2026-01-18",
-    category: { title: "Guide", href: "#" },
+    image: blogKiosk,
+    category: { title: "Guide" },
     author: authorGately,
     content: [
       {
@@ -205,7 +211,8 @@ export const blogPosts: BlogPost[] = [
       "See how real-time visitor tracking, notifications, and access control help create a safer and more secure workplace.",
     date: "Jan 25, 2026",
     datetime: "2026-01-25",
-    category: { title: "Security", href: "#" },
+    image: blogEntrance,
+    category: { title: "Security" },
     author: authorGately,
     content: [
       {
