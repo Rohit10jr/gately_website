@@ -70,10 +70,10 @@ export default function About() {
       {/* Header section */}
       <div className="px-6 pt-14 lg:px-8">
         <div className="mx-auto max-w-2xl pt-24 text-center sm:pt-40">
-          <h1 className="text-4xl font-bold tracking-tight text-white sm:text-6xl">
+          <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-6xl">
             We simplify how visitors are managed.
           </h1>
-          <p className="mt-6 text-lg leading-8 text-gray-300">
+          <p className="mt-6 text-lg leading-8 text-secondary-foreground">
             Gone are the days of paper registers and manual check-ins. Manage
             every visitor efficiently with a modern, streamlined system designed
             for speed, security, and a seamless front desk experience.
@@ -84,7 +84,7 @@ export default function About() {
       {/* Content section */}
       <div className="mx-auto mt-20 max-w-7xl px-6 lg:px-8">
         <div className="mx-auto max-w-2xl lg:mx-0 lg:max-w-none">
-          <div className="grid max-w-xl grid-cols-1 gap-10 text-base leading-7 text-gray-300 lg:max-w-none lg:grid-cols-2">
+          <div className="grid max-w-xl grid-cols-1 gap-10 text-base leading-7 text-secondary-foreground lg:max-w-none lg:grid-cols-2">
             {/* Two columns of two principles each */}
             {[principles.slice(0, 2), principles.slice(2)].map(
               (column, columnIdx) => (
@@ -92,10 +92,10 @@ export default function About() {
                   {column.map((principle) => (
                     <div
                       key={principle.text}
-                      className="group flex gap-4 border-l border-gray-700 pl-4 transition-all duration-300 hover:translate-x-1 hover:border-emerald-400"
+                      className="group flex gap-4 border-l border-border pl-4 transition-all duration-300 hover:translate-x-1 hover:border-accent"
                     >
-                      <principle.icon className="mt-1 h-6 w-6 flex-shrink-0 text-gray-400 transition group-hover:text-emerald-400" />
-                      <p className="transition group-hover:text-white">
+                      <principle.icon className="mt-1 h-6 w-6 flex-shrink-0 text-muted-foreground transition group-hover:text-accent" />
+                      <p className="transition group-hover:text-foreground">
                         {principle.text}
                       </p>
                     </div>
@@ -108,12 +108,12 @@ export default function About() {
             {stats.map((stat, statIdx) => (
               <div
                 key={statIdx}
-                className="flex flex-col-reverse gap-y-3 border-l border-white/20 pl-6"
+                className="flex flex-col-reverse gap-y-3 border-l border-overlay/20 pl-6"
               >
-                <dt className="text-base leading-7 text-gray-300">
+                <dt className="text-base leading-7 text-secondary-foreground">
                   {stat.label}
                 </dt>
-                <dd className="text-3xl font-semibold tracking-tight text-white">
+                <dd className="text-3xl font-semibold tracking-tight text-foreground">
                   {stat.value}
                 </dd>
               </div>
@@ -125,20 +125,20 @@ export default function About() {
       {/* Values section */}
       <div className="mx-auto mt-32 max-w-7xl px-6 sm:mt-40 lg:px-8">
         <div className="mx-auto max-w-2xl lg:mx-0">
-          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             Our values
           </h2>
-          <p className="mt-6 text-lg leading-8 text-gray-300">
+          <p className="mt-6 text-lg leading-8 text-secondary-foreground">
             More than a roadmap, our values define how we build and where we’re
             headed—guiding every decision we make along the way.
           </p>
         </div>
-        <dl className="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-8 text-base leading-7 text-gray-300 sm:grid-cols-2 lg:mx-0 lg:max-w-none lg:gap-x-16">
+        <dl className="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-8 text-base leading-7 text-secondary-foreground sm:grid-cols-2 lg:mx-0 lg:max-w-none lg:gap-x-16">
           {values.map((value) => (
             <div key={value.name} className="relative pl-9">
-              <dt className="inline font-semibold text-white">
+              <dt className="inline font-semibold text-foreground">
                 <value.icon
-                  className="absolute left-1 top-1 h-5 w-5 text-emerald-400"
+                  className="absolute left-1 top-1 h-5 w-5 text-accent"
                   aria-hidden="true"
                 />
                 {value.name}
@@ -152,16 +152,16 @@ export default function About() {
       {/* Team section */}
       <div className="mx-auto mb-40 mt-32 max-w-7xl px-6 sm:mt-40 lg:px-8">
         <div className="mx-auto max-w-2xl lg:mx-0">
-          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             Our team
           </h2>
-          <p className="mt-6 text-lg leading-8 text-gray-300">
+          <p className="mt-6 text-lg leading-8 text-secondary-foreground">
             We’re a focused team building modern solutions to simplify visitor
             management. Our approach combines thoughtful design, practical
             workflows, and a commitment to delivering a seamless experience for
             every organization.
           </p>
-          <p className="mt-6 text-lg leading-8 text-gray-300">
+          <p className="mt-6 text-lg leading-8 text-secondary-foreground">
             While we may be small, we move fast and are continuously improving
             the product based on real-world needs to ensure it remains simple,
             reliable, and effective.

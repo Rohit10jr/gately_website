@@ -31,7 +31,8 @@ const columns: { title: string; className?: string; links: FooterLink[] }[] = [
   },
 ];
 
-const linkClassName = "text-sm leading-6 text-gray-300 hover:text-white";
+const linkClassName =
+  "text-sm leading-6 text-secondary-foreground hover:text-foreground";
 
 export default function Footer() {
   return (
@@ -43,7 +44,7 @@ export default function Footer() {
         <div className="xl:grid xl:grid-cols-3 xl:gap-8">
           <div className="space-y-8">
             <Logo />
-            <p className="text-sm leading-6 text-gray-300">
+            <p className="text-sm leading-6 text-secondary-foreground">
               Simplifying every visitor experience.
             </p>
           </div>
@@ -52,7 +53,7 @@ export default function Footer() {
               {columns.map((column) => (
                 <div key={column.title} className={column.className}>
                   <div>
-                    <h3 className="text-sm font-semibold leading-6 text-white">
+                    <h3 className="text-sm font-semibold leading-6 text-foreground">
                       {column.title}
                     </h3>
                     <ul role="list" className="mt-6 space-y-4">
@@ -76,8 +77,8 @@ export default function Footer() {
             </div>
           </div>
         </div>
-        <div className="mt-16 border-t border-white/10 pt-8 sm:mt-20 lg:mt-24">
-          <p className="text-sm leading-5 text-gray-400">
+        <div className="mt-16 border-t border-overlay/10 pt-8 sm:mt-20 lg:mt-24">
+          <p className="text-sm leading-5 text-muted-foreground">
             &copy; {new Date().getFullYear()} Gately I.N All rights reserved.
           </p>
         </div>

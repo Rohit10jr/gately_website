@@ -11,8 +11,12 @@ import { useId } from "react";
 //           "top" = static, centred at the very top (About)
 
 const gridSettings = {
-  fine: { size: 100, y: -1, stroke: "stroke-white/10" },
-  coarse: { size: 200, y: 0, stroke: "stroke-white/5" },
+  fine: {
+    size: 100,
+    y: -1,
+    stroke: "stroke-gray-900/[0.07] dark:stroke-white/10",
+  },
+  coarse: { size: 200, y: 0, stroke: "stroke-gray-900/5 dark:stroke-white/5" },
 };
 
 const fadeMasks = {
@@ -26,17 +30,17 @@ const blobSettings = {
   hero: {
     container:
       "absolute left-[calc(50%-4rem)] top-10 -z-10 transform-gpu blur-3xl sm:left-[calc(50%-18rem)] lg:left-48 lg:top-[calc(50%-30rem)] xl:left-[calc(50%-24rem)]",
-    shape: "complex-animation opacity-20",
+    shape: "complex-animation opacity-10 dark:opacity-20",
   },
   center: {
     container:
       "absolute inset-x-0 top-10 -z-10 flex transform-gpu justify-center pt-64 blur-3xl",
-    shape: "complex-animation flex-none opacity-20",
+    shape: "complex-animation flex-none opacity-10 dark:opacity-20",
   },
   top: {
     container:
       "absolute inset-x-0 top-4 -z-10 flex transform-gpu justify-center overflow-hidden blur-3xl",
-    shape: "flex-none opacity-25",
+    shape: "flex-none opacity-15 dark:opacity-25",
   },
 };
 
@@ -75,7 +79,11 @@ export const DecorativeBackground = ({
               <path d="M.5 200V.5H200" fill="none" />
             </pattern>
           </defs>
-          <svg x="50%" y={g.y} className="overflow-visible fill-gray-800/20">
+          <svg
+            x="50%"
+            y={g.y}
+            className="overflow-visible fill-gray-200/30 dark:fill-gray-800/20"
+          >
             <path
               d="M-200 0h201v201h-201Z M600 0h201v201h-201Z M-400 600h201v201h-201Z M200 800h201v201h-201Z"
               strokeWidth={0}

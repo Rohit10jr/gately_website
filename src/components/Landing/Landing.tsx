@@ -20,16 +20,16 @@ export const Landing = () => {
     <>
       <Header />
 
-      <div className="overflow-hidden bg-gray-900">
+      <div className="overflow-hidden bg-background">
         <div className="relative isolate pt-12">
           <DecorativeBackground grid="fine" blob="hero" />
           <div className="pt-24 sm:pt-20 lg:pt-24">
             <div className="mx-auto max-w-7xl px-6 lg:px-8">
               <div className="mx-auto max-w-2xl py-12 text-center">
-                <h1 className="text-3xl font-bold tracking-tight text-white sm:text-6xl">
+                <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-6xl">
                   Your front desk just got smarter. Who’s visiting today?
                 </h1>
-                <p className="mt-6 text-lg leading-8 text-gray-300">
+                <p className="mt-6 text-lg leading-8 text-secondary-foreground">
                   A modern, privacy-first visitor management system built for
                   seamless check-ins and secure access. Manage every visitor
                   efficiently—right from your device, no complexity.
@@ -39,13 +39,13 @@ export const Landing = () => {
               <div className="pb-6 sm:pb-12">
                 <div className="mx-auto flex max-w-7xl justify-center gap-4 px-6 sm:gap-8 lg:px-8">
                   <div className="flex gap-6">
-                    <div className="flex items-center gap-2 rounded-lg border border-gray-700 px-4 py-2 text-sm text-gray-400">
-                      <ShieldCheckIcon className="h-5 w-5 text-emerald-400" />
+                    <div className="flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm text-muted-foreground">
+                      <ShieldCheckIcon className="h-5 w-5 text-accent" />
                       Secure by Design
                     </div>
 
-                    <div className="flex items-center gap-2 rounded-lg border border-gray-700 px-4 py-2 text-sm text-gray-400">
-                      <LockClosedIcon className="h-5 w-5 text-emerald-400" />
+                    <div className="flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm text-muted-foreground">
+                      <LockClosedIcon className="h-5 w-5 text-accent" />
                       Privacy Focused
                     </div>
                   </div>
@@ -57,7 +57,7 @@ export const Landing = () => {
                 alt="Gately dashboard screenshot"
                 width={1344}
                 height={545}
-                className="mt-4 rounded-xl bg-white/5 shadow-2xl ring-1 ring-white/10"
+                className="mt-4 rounded-xl bg-overlay/5 shadow-2xl ring-1 ring-overlay/10"
               />
             </div>
           </div>
@@ -72,10 +72,10 @@ export const Landing = () => {
               <div className="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-2">
                 <div className="lg:pr-8 lg:pt-4">
                   <div className="lg:max-w-lg">
-                    <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                    <h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
                       Runs your front desk. Seamlessly.
                     </h2>
-                    <p className="mt-6 text-lg leading-8 text-gray-300">
+                    <p className="mt-6 text-lg leading-8 text-secondary-foreground">
                       Handle every visitor check-in and log without manual work
                       or messy registers.
                     </p>
@@ -84,7 +84,7 @@ export const Landing = () => {
                 <img
                   src={data_security_image}
                   alt="Gately visitor log screenshot"
-                  className="w-[40rem] max-w-none rounded-xl shadow-xl ring-1 ring-white/10 sm:w-[57rem] md:-ml-4 lg:-ml-0"
+                  className="w-[40rem] max-w-none rounded-xl shadow-xl ring-1 ring-overlay/10 sm:w-[57rem] md:-ml-4 lg:-ml-0"
                 />
               </div>
             </div>
@@ -98,10 +98,10 @@ export const Landing = () => {
           <div className="pt-16 lg:pt-8">
             <div className="mx-auto max-w-7xl px-6 lg:px-8">
               <div className="mx-auto max-w-2xl sm:text-center">
-                <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                <h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
                   Invite, Check-in, Notify, Done.
                 </h2>
-                <p className="mt-6 text-lg leading-8 text-gray-300">
+                <p className="mt-6 text-lg leading-8 text-secondary-foreground">
                   From arrival to host notification, every step is handled
                   instantly.
                   <br />
@@ -128,10 +128,10 @@ export const Landing = () => {
             <div className="mx-auto max-w-6xl px-6 lg:px-8">
               <div className="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-2">
                 <div className="lg:max-w-md">
-                  <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                  <h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
                     How do we compare?
                   </h2>
-                  <p className="mt-6 text-lg leading-8 text-gray-300">
+                  <p className="mt-6 text-lg leading-8 text-secondary-foreground">
                     Choosing the right visitor management solution matters, so
                     we’ve made the comparison simple.
                     <br />

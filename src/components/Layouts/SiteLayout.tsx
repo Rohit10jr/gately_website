@@ -6,7 +6,7 @@ import Footer from "@components/Landing/Footer";
 export const SiteLayout = ({ children }: { children: React.ReactNode }) => (
   <>
     <Header />
-    <div className="flex min-h-screen flex-col justify-between overflow-hidden bg-gray-900">
+    <div className="flex min-h-screen flex-col justify-between overflow-hidden bg-background">
       {children}
       <Footer />
     </div>

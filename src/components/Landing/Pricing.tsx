@@ -163,30 +163,32 @@ const faqs = [
 
 function CellValue({ value }: { value: boolean | string }) {
   if (value === true)
-    return <CheckIcon className="mx-auto h-5 w-5 text-emerald-400" />;
+    return <CheckIcon className="mx-auto h-5 w-5 text-accent" />;
   if (value === false)
-    return <MinusIcon className="mx-auto h-4 w-4 text-gray-600" />;
-  return <span className="text-sm text-gray-300">{value}</span>;
+    return (
+      <MinusIcon className="mx-auto h-4 w-4 text-gray-400 dark:text-gray-600" />
+    );
+  return <span className="text-sm text-secondary-foreground">{value}</span>;
 }
 
 function FaqItem({ question, answer }: { question: string; answer: string }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="border-b border-white/5 last:border-0">
+    <div className="border-b border-overlay/5 last:border-0">
       <button
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         className="group flex w-full items-center justify-between gap-4 py-5 text-left"
       >
-        <span className="text-sm font-medium text-white transition-colors group-hover:text-emerald-300">
+        <span className="text-sm font-medium text-foreground transition-colors group-hover:text-accent-hover">
           {question}
         </span>
         <ChevronDownIcon
-          className={`h-4 w-4 flex-shrink-0 text-gray-400 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+          className={`h-4 w-4 flex-shrink-0 text-muted-foreground transition-transform duration-200 ${open ? "rotate-180" : ""}`}
         />
       </button>
       {open && (
-        <p className="pb-5 pr-8 text-sm leading-relaxed text-gray-400">
+        <p className="pb-5 pr-8 text-sm leading-relaxed text-muted-foreground">
           {answer}
         </p>
       )}
@@ -208,26 +210,26 @@ export default function Pricing() {
 
       {/* ── Hero ── */}
       <section className="px-6 pb-16 pt-24 text-center">
-        <span className="mb-4 inline-block rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-emerald-400">
+        <span className="mb-4 inline-block rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-accent">
           Pricing
         </span>
-        <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
+        <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
           Simple, transparent pricing
         </h1>
-        <p className="mx-auto mt-4 max-w-xl text-lg text-gray-400">
+        <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">
           No hidden fees. No per-visitor surprises. Pick the plan that fits your
           team and scale as you grow.
         </p>
 
         {/* Billing toggle */}
-        <div className="mt-8 inline-flex items-center gap-3 rounded-full border border-white/10 bg-gray-800/60 px-2 py-1.5">
+        <div className="mt-8 inline-flex items-center gap-3 rounded-full border border-overlay/10 bg-surface/60 px-2 py-1.5">
           <button
             onClick={() => setYearly(false)}
             aria-pressed={!yearly}
             className={`rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-200 ${
               !yearly
                 ? "bg-emerald-600 text-white shadow"
-                : "text-gray-400 hover:text-white"
+                : "text-muted-foreground hover:text-foreground"
             }`}
           >
             Monthly
@@ -238,11 +240,13 @@ export default function Pricing() {
             className={`rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-200 ${
               yearly
                 ? "bg-emerald-600 text-white shadow"
-                : "text-gray-400 hover:text-white"
+                : "text-muted-foreground hover:text-foreground"
             }`}
           >
             Yearly
-            <span className="ml-2 text-xs font-semibold text-emerald-300">
+            <span
+              className={`ml-2 text-xs font-semibold dark:text-emerald-300 ${yearly ? "text-emerald-100" : "text-emerald-700"}`}
+            >
               –20%
             </span>
           </button>
@@ -257,8 +261,8 @@ export default function Pricing() {
               key={plan.name}
               className={`relative flex flex-col rounded-2xl border transition-all duration-300 hover:-translate-y-1 ${
                 plan.featured
-                  ? "border-emerald-600/50 bg-gradient-to-b from-emerald-950/80 to-gray-900 shadow-[0_0_40px_-8px_rgba(16,185,129,0.25)]"
-                  : "border-white/10 bg-gray-800/40 hover:border-white/20"
+                  ? "border-emerald-600/50 bg-gradient-to-b from-emerald-50 to-background shadow-[0_0_40px_-8px_rgba(16,185,129,0.25)] dark:from-emerald-950/80"
+                  : "border-overlay/10 bg-surface/40 hover:border-overlay/20"
               }`}
             >
               {/* Badge */}
@@ -273,7 +277,7 @@ export default function Pricing() {
               <div className="flex flex-1 flex-col p-8">
                 {/* Plan name */}
                 <p
-                  className={`text-sm font-semibold uppercase tracking-widest ${plan.featured ? "text-emerald-400" : "text-gray-400"}`}
+                  className={`text-sm font-semibold uppercase tracking-widest ${plan.featured ? "text-accent" : "text-muted-foreground"}`}
                 >
                   {plan.name}
                 </p>
@@ -282,31 +286,33 @@ export default function Pricing() {
                 <div className="mt-4 flex items-end gap-1">
                   {plan.monthlyPrice !== null ? (
                     <>
-                      <span className="text-4xl font-bold text-white">
+                      <span className="text-4xl font-bold text-foreground">
                         ${yearly ? plan.yearlyPrice : plan.monthlyPrice}
                       </span>
-                      <span className="mb-1.5 text-sm text-gray-400">/mo</span>
+                      <span className="mb-1.5 text-sm text-muted-foreground">
+                        /mo
+                      </span>
                     </>
                   ) : (
-                    <span className="text-4xl font-bold text-white">
+                    <span className="text-4xl font-bold text-foreground">
                       Custom
                     </span>
                   )}
                 </div>
                 {yearly && plan.yearlyPrice !== null && (
-                  <p className="mt-1 text-xs text-emerald-400">
+                  <p className="mt-1 text-xs text-accent">
                     Billed ${plan.yearlyPrice * 12} / year
                   </p>
                 )}
 
                 {/* Description */}
-                <p className="mt-4 text-sm leading-relaxed text-gray-400">
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
                   {plan.description}
                 </p>
 
                 {/* Divider */}
                 <div
-                  className={`my-6 border-t ${plan.featured ? "border-emerald-800/40" : "border-white/5"}`}
+                  className={`my-6 border-t ${plan.featured ? "border-emerald-200 dark:border-emerald-800/40" : "border-overlay/5"}`}
                 />
 
                 {/* Features */}
@@ -314,9 +320,11 @@ export default function Pricing() {
                   {plan.features.map((feat) => (
                     <li key={feat} className="flex items-start gap-2.5">
                       <CheckIcon
-                        className={`mt-0.5 h-4 w-4 flex-shrink-0 ${plan.featured ? "text-emerald-400" : "text-gray-500"}`}
+                        className={`mt-0.5 h-4 w-4 flex-shrink-0 ${plan.featured ? "text-accent" : "text-subtle-foreground"}`}
                       />
-                      <span className="text-sm text-gray-300">{feat}</span>
+                      <span className="text-sm text-secondary-foreground">
+                        {feat}
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -327,7 +335,7 @@ export default function Pricing() {
                   className={`mt-8 block w-full rounded-lg py-3 text-center text-sm font-semibold transition-all duration-200 ${
                     plan.featured
                       ? "bg-emerald-600 text-white shadow-lg shadow-emerald-900/40 hover:bg-emerald-500"
-                      : "border border-white/10 bg-white/5 text-white hover:border-white/20 hover:bg-white/10"
+                      : "border border-overlay/10 bg-overlay/5 text-foreground hover:border-overlay/20 hover:bg-overlay/10"
                   }`}
                 >
                   {plan.cta}
@@ -342,21 +350,21 @@ export default function Pricing() {
       <section className="px-6 pb-24">
         <div className="mx-auto max-w-5xl">
           <div className="mb-10 text-center">
-            <h2 className="text-2xl font-bold text-white sm:text-3xl">
+            <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
               Compare plans
             </h2>
-            <p className="mt-2 text-sm text-gray-400">
+            <p className="mt-2 text-sm text-muted-foreground">
               A full breakdown of what's included in each tier.
             </p>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-white/10">
+          <div className="overflow-x-auto rounded-2xl border border-overlay/10">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-white/10 bg-gray-800/60">
+                <tr className="border-b border-overlay/10 bg-surface/60">
                   <th
                     scope="col"
-                    className="w-1/2 px-6 py-4 text-left font-medium text-gray-400"
+                    className="w-1/2 px-6 py-4 text-left font-medium text-muted-foreground"
                   >
                     Feature
                   </th>
@@ -364,7 +372,7 @@ export default function Pricing() {
                     <th
                       key={p.name}
                       scope="col"
-                      className={`px-4 py-4 text-center font-semibold ${p.featured ? "text-emerald-400" : "text-white"}`}
+                      className={`px-4 py-4 text-center font-semibold ${p.featured ? "text-accent" : "text-foreground"}`}
                     >
                       {p.name}
                     </th>
@@ -375,20 +383,20 @@ export default function Pricing() {
                 {tableFeatures.map((row, i) => (
                   <tr
                     key={row.label}
-                    className={`border-b border-white/5 transition-colors last:border-0 hover:bg-white/[0.02] ${
-                      i % 2 === 0 ? "bg-transparent" : "bg-white/[0.015]"
+                    className={`border-b border-overlay/5 transition-colors last:border-0 hover:bg-overlay/[0.02] ${
+                      i % 2 === 0 ? "bg-transparent" : "bg-overlay/[0.015]"
                     }`}
                   >
                     <th
                       scope="row"
-                      className="px-6 py-3.5 text-left font-normal text-gray-300"
+                      className="px-6 py-3.5 text-left font-normal text-secondary-foreground"
                     >
                       {row.label}
                     </th>
                     <td className="px-4 py-3.5 text-center">
                       <CellValue value={row.basic} />
                     </td>
-                    <td className="bg-emerald-950/20 px-4 py-3.5 text-center">
+                    <td className="bg-emerald-50/60 px-4 py-3.5 text-center dark:bg-emerald-950/20">
                       <CellValue value={row.premium} />
                     </td>
                     <td className="px-4 py-3.5 text-center">
@@ -406,21 +414,21 @@ export default function Pricing() {
       <section className="px-6 pb-32">
         <div className="mx-auto max-w-3xl">
           <div className="mb-10 text-center">
-            <h2 className="text-2xl font-bold text-white sm:text-3xl">
+            <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
               Frequently asked questions
             </h2>
-            <p className="mt-2 text-sm text-gray-400">
+            <p className="mt-2 text-sm text-muted-foreground">
               Still have questions?{" "}
               <Link
                 to="/contact"
-                className="text-emerald-400 underline transition-colors hover:text-emerald-300"
+                className="text-accent underline transition-colors hover:text-accent-hover"
               >
                 Reach out to our team.
               </Link>
             </p>
           </div>
 
-          <div className="divide-y divide-white/5 rounded-2xl border border-white/10 bg-gray-800/30 px-6">
+          <div className="divide-y divide-overlay/5 rounded-2xl border border-overlay/10 bg-surface/30 px-6">
             {faqs.map((faq) => (
               <FaqItem
                 key={faq.question}

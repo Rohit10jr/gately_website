@@ -4,8 +4,24 @@ import forms from "@tailwindcss/forms";
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  // dark: styles apply when <html> has class="dark" (set by the script in index.html)
+  darkMode: "class",
   theme: {
     extend: {
+      // Theme tokens; values per theme in src/index.css
+      colors: {
+        background: "rgb(var(--background) / <alpha-value>)",
+        surface: "rgb(var(--surface) / <alpha-value>)",
+        foreground: "rgb(var(--foreground) / <alpha-value>)",
+        "secondary-foreground":
+          "rgb(var(--secondary-foreground) / <alpha-value>)",
+        "muted-foreground": "rgb(var(--muted-foreground) / <alpha-value>)",
+        "subtle-foreground": "rgb(var(--subtle-foreground) / <alpha-value>)",
+        border: "rgb(var(--border) / <alpha-value>)",
+        overlay: "rgb(var(--overlay) / <alpha-value>)",
+        accent: "rgb(var(--accent) / <alpha-value>)",
+        "accent-hover": "rgb(var(--accent-hover) / <alpha-value>)",
+      },
       fontFamily: {
         sans: ["Inter var", ...defaultTheme.fontFamily.sans],
       },

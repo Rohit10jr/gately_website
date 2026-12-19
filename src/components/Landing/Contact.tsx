@@ -27,7 +27,7 @@ const helpOptions = [
 ];
 
 const fieldCls =
-  "w-full rounded-lg bg-gray-900 border border-white/10 px-4 py-2.5 text-white placeholder-gray-500 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition";
+  "w-full rounded-lg bg-background border border-overlay/10 px-4 py-2.5 text-foreground placeholder-gray-500 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition";
 
 export default function Contact() {
   const [phone, setPhone] = useState("");
@@ -50,14 +50,14 @@ export default function Contact() {
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           {/* Page heading */}
           <div className="mb-12">
-            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
               Talk to our team
             </h1>
-            <p className="mt-4 text-lg text-gray-400">
+            <p className="mt-4 text-lg text-muted-foreground">
               Want to know more? Contact us at{" "}
               <a
                 href="mailto:support@gately.app"
-                className="text-emerald-400 transition-colors hover:text-emerald-300"
+                className="text-accent transition-colors hover:text-accent-hover"
               >
                 support@gately.app
               </a>{" "}
@@ -68,16 +68,16 @@ export default function Contact() {
           {/* Two-column layout */}
           <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-2">
             {/* Left — Contact form */}
-            <div className="rounded-2xl border border-white/10 bg-gray-800/50 p-8">
+            <div className="rounded-2xl border border-overlay/10 bg-surface/50 p-8">
               {submitted ? (
                 <div className="flex flex-col items-center justify-center py-16 text-center">
                   <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/10">
-                    <EnvelopeIcon className="h-7 w-7 text-emerald-400" />
+                    <EnvelopeIcon className="h-7 w-7 text-accent" />
                   </div>
-                  <h2 className="mb-2 text-xl font-semibold text-white">
+                  <h2 className="mb-2 text-xl font-semibold text-foreground">
                     Thanks for reaching out
                   </h2>
-                  <p className="text-gray-400">
+                  <p className="text-muted-foreground">
                     This is a demo form, so your message wasn't sent anywhere.
                   </p>
                 </div>
@@ -88,9 +88,9 @@ export default function Contact() {
                     <div>
                       <label
                         htmlFor={firstNameId}
-                        className="mb-1 block text-sm font-medium text-gray-300"
+                        className="mb-1 block text-sm font-medium text-secondary-foreground"
                       >
-                        First name <span className="text-emerald-400">*</span>
+                        First name <span className="text-accent">*</span>
                       </label>
                       <input
                         id={firstNameId}
@@ -105,9 +105,9 @@ export default function Contact() {
                     <div>
                       <label
                         htmlFor={lastNameId}
-                        className="mb-1 block text-sm font-medium text-gray-300"
+                        className="mb-1 block text-sm font-medium text-secondary-foreground"
                       >
-                        Last name <span className="text-emerald-400">*</span>
+                        Last name <span className="text-accent">*</span>
                       </label>
                       <input
                         id={lastNameId}
@@ -125,9 +125,9 @@ export default function Contact() {
                   <div>
                     <label
                       htmlFor={emailId}
-                      className="mb-1 block text-sm font-medium text-gray-300"
+                      className="mb-1 block text-sm font-medium text-secondary-foreground"
                     >
-                      Business email <span className="text-emerald-400">*</span>
+                      Business email <span className="text-accent">*</span>
                     </label>
                     <input
                       id={emailId}
@@ -144,11 +144,11 @@ export default function Contact() {
                   <div>
                     <label
                       htmlFor={phoneId}
-                      className="mb-1 block text-sm font-medium text-gray-300"
+                      className="mb-1 block text-sm font-medium text-secondary-foreground"
                     >
                       Phone number
                     </label>
-                    <div className="gately-phone-wrapper rounded-lg border border-white/10 transition focus-within:border-transparent focus-within:ring-2 focus-within:ring-emerald-500">
+                    <div className="gately-phone-wrapper rounded-lg border border-overlay/10 transition focus-within:border-transparent focus-within:ring-2 focus-within:ring-emerald-500">
                       <PhoneInput
                         defaultCountry="us"
                         value={phone}
@@ -169,7 +169,7 @@ export default function Contact() {
                   <div>
                     <label
                       htmlFor={messageId}
-                      className="mb-1 block text-sm font-medium text-gray-300"
+                      className="mb-1 block text-sm font-medium text-secondary-foreground"
                     >
                       Message
                     </label>
@@ -193,7 +193,7 @@ export default function Contact() {
             </div>
 
             {/* Right — Help panel */}
-            <div className="relative flex flex-col overflow-hidden rounded-2xl border border-emerald-900/40 bg-gradient-to-br from-emerald-950/70 via-gray-900 to-gray-900">
+            <div className="relative flex flex-col overflow-hidden rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 via-background to-background dark:border-emerald-900/40 dark:from-emerald-950/70">
               {/* Decorative glow */}
               <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl" />
               <div className="pointer-events-none absolute -bottom-16 -left-16 h-48 w-48 rounded-full bg-emerald-700/10 blur-2xl" />
@@ -201,16 +201,16 @@ export default function Contact() {
               <div className="relative z-10 flex flex-1 flex-col p-8">
                 {/* Header */}
                 <div className="mb-8">
-                  <span className="mb-3 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-emerald-400">
+                  <span className="mb-3 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-accent">
                     <EnvelopeIcon className="h-3.5 w-3.5" />
                     Support
                   </span>
-                  <h2 className="text-2xl font-bold leading-snug tracking-tight text-white sm:text-3xl">
+                  <h2 className="text-2xl font-bold leading-snug tracking-tight text-foreground sm:text-3xl">
                     We're here whenever
                     <br />
                     you need us.
                   </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-gray-400">
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                     Whether you're setting up for the first time or scaling
                     across locations — our team and resources have you covered.
                   </p>
@@ -230,19 +230,19 @@ export default function Contact() {
                           ? "noopener noreferrer"
                           : undefined
                       }
-                      className="group flex items-start gap-4 rounded-xl border border-white/5 bg-white/[0.03] p-4 transition-all duration-200 hover:border-emerald-800/50 hover:bg-emerald-950/60"
+                      className="group flex items-start gap-4 rounded-xl border border-overlay/5 bg-overlay/[0.03] p-4 transition-all duration-200 hover:border-emerald-200 hover:bg-emerald-50 dark:hover:border-emerald-800/50 dark:hover:bg-emerald-950/60"
                     >
                       <div className="mt-0.5 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border border-emerald-500/20 bg-emerald-500/10 transition-colors group-hover:bg-emerald-500/20">
-                        <option.icon className="h-[18px] w-[18px] text-emerald-400" />
+                        <option.icon className="h-[18px] w-[18px] text-accent" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-semibold text-white">
+                        <p className="text-sm font-semibold text-foreground">
                           {option.title}
                         </p>
-                        <p className="mt-0.5 text-xs leading-relaxed text-gray-400">
+                        <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
                           {option.description}
                         </p>
-                        <span className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-emerald-400 transition-colors group-hover:text-emerald-300">
+                        <span className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-accent transition-colors group-hover:text-accent-hover">
                           {option.link}
                           <ArrowRightIcon className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
                         </span>
@@ -252,11 +252,11 @@ export default function Contact() {
                 </div>
 
                 {/* Bottom trust strip */}
-                <div className="mt-6 flex items-center gap-3 border-t border-white/5 pt-6">
+                <div className="mt-6 flex items-center gap-3 border-t border-overlay/5 pt-6">
                   <div className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-subtle-foreground">
                     Average response time{" "}
-                    <span className="font-medium text-gray-300">
+                    <span className="font-medium text-secondary-foreground">
                       under 4 hours
                     </span>{" "}
                     · Mon – Fri

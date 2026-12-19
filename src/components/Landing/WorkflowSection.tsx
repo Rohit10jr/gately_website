@@ -51,10 +51,10 @@ export default function WorkflowSection() {
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         {/* Header */}
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             A seamless visitor journey, end to end
           </h2>
-          <p className="mt-6 text-lg leading-8 text-gray-300">
+          <p className="mt-6 text-lg leading-8 text-secondary-foreground">
             From arrival to departure, every step is automated and effortless —
             for your visitors and your team.
           </p>
@@ -75,16 +75,16 @@ export default function WorkflowSection() {
           {steps.map((step, index) => (
             <div
               key={step.title}
-              className="relative flex flex-col items-center rounded-xl border border-white/5 bg-white/[0.03] p-4 text-center transition-all duration-200 hover:border-emerald-800/40 hover:bg-emerald-950/40"
+              className="relative flex flex-col items-center rounded-xl border border-overlay/5 bg-overlay/[0.03] p-4 text-center transition-all duration-200 hover:border-emerald-200 hover:bg-emerald-50 dark:hover:border-emerald-800/40 dark:hover:bg-emerald-950/40"
             >
-              <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full border border-emerald-500/30 bg-gray-900 px-2 text-[10px] font-bold text-emerald-400">
+              <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full border border-emerald-500/30 bg-background px-2 text-[10px] font-bold text-accent">
                 {index + 1}
               </span>
-              <step.icon className="mb-3 mt-2 h-7 w-7 text-emerald-400" />
-              <h3 className="text-sm font-semibold leading-snug text-white">
+              <step.icon className="mb-3 mt-2 h-7 w-7 text-accent" />
+              <h3 className="text-sm font-semibold leading-snug text-foreground">
                 {step.title}
               </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-gray-400">
+              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
                 {step.description}
               </p>
             </div>

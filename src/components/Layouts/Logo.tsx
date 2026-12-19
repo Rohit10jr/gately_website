@@ -6,7 +6,7 @@ const markSizes = {
 export const Logo = ({
   size = "sm",
   showName = true,
-  nameClassName = "text-white",
+  nameClassName = "text-foreground",
 }: {
   size?: keyof typeof markSizes;
   showName?: boolean;
