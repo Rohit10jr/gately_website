@@ -1,0 +1,3 @@
+# The TanStack Router plugin writes this file with LF endings on every
+# build; keep it LF on checkout so it doesn't show as modified.
+src/routeTree.gen.ts text eol=lf
