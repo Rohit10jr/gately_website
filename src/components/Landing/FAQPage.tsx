@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import {
-  ChevronDownIcon,
   UserGroupIcon,
   CreditCardIcon,
   ShieldCheckIcon,
   CogIcon,
   BuildingOffice2Icon,
 } from "@heroicons/react/24/outline";
+import { Accordion } from "../Layouts/Accordion";
 
 interface FAQ {
   question: string;
@@ -163,16 +163,10 @@ const faqSections: FAQSection[] = [
 
 const FAQPage = () => {
   const [activeSection, setActiveSection] = useState(faqSections[0].id);
-  const [openItems, setOpenItems] = useState<Record<string, number | null>>({
-    [faqSections[0].id]: 0,
+  // Open question per tab, remembered when switching tabs; the first one starts open
+  const [openItems, setOpenItems] = useState<Record<string, number[]>>({
+    [faqSections[0].id]: [0],
   });
-
-  const toggleFAQ = (sectionId: string, index: number) => {
-    setOpenItems((prev) => ({
-      ...prev,
-      [sectionId]: prev[sectionId] === index ? null : index,
-    }));
-  };
 
   const currentSection = faqSections.find((s) => s.id === activeSection)!;
 
@@ -236,45 +230,14 @@ const FAQPage = () => {
         </div>
 
         {/* FAQ Accordion */}
-        <div className="divide-y divide-gray-200 dark:divide-gray-800">
-          {currentSection.faqs.map((faq, index) => {
-            const isOpen = openItems[currentSection.id] === index;
-            return (
-              <div key={index} className="py-6">
-                <button
-                  onClick={() => toggleFAQ(currentSection.id, index)}
-                  aria-expanded={isOpen}
-                  className="group flex w-full items-center justify-between text-left"
-                >
-                  <span className="pr-4 text-lg font-semibold text-foreground transition group-hover:text-accent">
-                    {faq.question}
-                  </span>
-                  <ChevronDownIcon
-                    className={`h-5 w-5 flex-shrink-0 text-muted-foreground transition-all duration-300 ${
-                      isOpen
-                        ? "rotate-180 text-accent"
-                        : "group-hover:text-accent"
-                    }`}
-                  />
-                </button>
-                <div
-                  aria-hidden={!isOpen}
-                  className={`grid transition-all duration-300 ease-in-out ${
-                    isOpen
-                      ? "mt-4 grid-rows-[1fr] opacity-100"
-                      : "grid-rows-[0fr] opacity-0"
-                  }`}
-                >
-                  <div className="overflow-hidden">
-                    <p className="leading-7 text-muted-foreground">
-                      {faq.answer}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        <Accordion
+          items={currentSection.faqs}
+          variant="plain"
+          open={openItems[currentSection.id] ?? []}
+          onOpenChange={(open) =>
+            setOpenItems((prev) => ({ ...prev, [currentSection.id]: open }))
+          }
+        />
 
         {/* CTA */}
         <div className="mt-16 py-5 pb-10 text-center">

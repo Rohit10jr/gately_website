@@ -353,7 +353,7 @@ Order: Header → hero (`BackgroundLayout`, h1, 2 badges, dashboard screenshot) 
 
 ### Pricing
 - Data: `plans` (Basic $29 / Premium $79 / Enterprise custom), `tableFeatures`, `faqs`. One state `yearly` drives every card's price + "Billed $X / year" (`{a && b && <p/>}`).
-- `CellValue`: `=== true` → ✓, `=== false` → −, else the string (TS narrows the last case to `string`). `FaqItem`: its own `open` state per item.
+- `CellValue`: `=== true` → ✓, `=== false` → −, else the string (TS narrows the last case to `string`). `FaqItem` (as found): its own `open` state per item. Now the shared `Accordion` (see "Shared accordion" below).
 - `plan.yearlyPrice!` = non-null assertion.
 - As found: self-hosting FAQ answer; trial wording differing from other pages; `<a>` CTAs; no `aria-pressed` / `aria-expanded`; table labels not `<th scope="row">`.
 
@@ -364,8 +364,8 @@ Order: Header → hero (`BackgroundLayout`, h1, 2 badges, dashboard screenshot) 
 
 ### FAQPage
 - `interface FAQ` / `FAQSection` describe object shapes (types only); `faqSections: FAQSection[]` makes tsc check all entries.
-- `activeSection` (tab) + `openItems: Record<string, number | null>` = one open question per category, remembered per tab; initial `{ [faqSections[0].id]: 0 }` (computed key) opens the first question. `toggleFAQ`: `{ ...prev, [sectionId]: same ? null : index }`.
-- Smooth open/close: `grid-rows-[0fr] ↔ [1fr]` + an `overflow-hidden` child (animates to the natural height, which `height: auto` can't).
+- `activeSection` (tab) + `openItems` = one open question per category, remembered per tab; the initial value uses a computed key (`{ [faqSections[0].id]: … }`) to open the first question. As found: `Record<string, number | null>` and a `toggleFAQ` doing `{ ...prev, [sectionId]: same ? null : index }`; now `Record<string, number[]>` passed to the shared `Accordion` as `open` / `onOpenChange`.
+- Smooth open/close: `grid-rows-[0fr] ↔ [1fr]` + an `overflow-hidden` child (animates to the natural height, which `height: auto` can't). Now inside `Accordion`'s `"plain"` variant.
 - As found: content contradicting Pricing (Basic "free", trial, self-hosting, plan-change timing); no tab/accordion ARIA.
 
 ### Blog / BlogPost / blogData
@@ -400,7 +400,7 @@ Order: Header → hero (`BackgroundLayout`, h1, 2 badges, dashboard screenshot) 
 | **Type annotation** `name: Type` | *Applies* a type to one variable, parameter or return value. Not a definition, just a label. | `const faqSections: FAQSection[] = […]` (FAQPage) · `(props: React.ImgHTMLAttributes<HTMLImageElement>)` (ImageWithFallback) · `(input: boolean \| string)` (renderEntry) | You want TS to check a value against a known type instead of guessing from it |
 | **`interface`** | *Defines* a named object shape. Can be extended (`extends`) and re-opened/merged. | `interface FAQ { question: string; answer: string }` · `interface BlogPost {…}` · router's `interface Register` (declaration merging, App.tsx) | Describing object shapes, especially ones others may extend |
 | **`type`** alias | *Defines* a name for any type: object shapes **and** unions, primitives, tuples, functions. Can't be re-opened. | `type NavigationItem = { name: string; href: string }` (Header) · `"paragraph" \| "heading" \| "list"` (blog block type) | Unions, combinations, or when you don't need merging. For plain object shapes, `type` and `interface` are interchangeable. |
-| **`Record<K, V>`** | A built-in *generic type*: "an object whose keys are `K` and values are `V`", for objects used as lookup tables/dictionaries with keys not known up front. | `useState<Record<string, number \| null>>` (FAQPage: category id → open index) | Map-like objects with arbitrary keys of one type. For a fixed set of named fields, use an interface/type instead. |
+| **`Record<K, V>`** | A built-in *generic type*: "an object whose keys are `K` and values are `V`", for objects used as lookup tables/dictionaries with keys not known up front. | `useState<Record<string, number[]>>` (FAQPage: category id → open indexes) | Map-like objects with arbitrary keys of one type. For a fixed set of named fields, use an interface/type instead. |
 
 How they combine: an `interface`/`type` *defines* a shape → an *annotation* applies it (`const x: FAQ = …`) → `Record` builds a dictionary of shapes (`Record<string, FAQ>`).
 
@@ -448,9 +448,25 @@ SVG pattern ids come from `useId()` (colons stripped), so instances no longer ne
 
 **How "identical" was checked:** a script recorded every leaf element's position, size and computed colours (text, background, border, stroke, fill, mask, filter, opacity) on every page at 1400px and 390px, with animations paused, before and after each step. Tasks 1 and 2 matched exactly, apart from the generated pattern ids and two lazy images that hadn't loaded in the first home-page run. Dark mode after the light-mode change matched too, apart from the new toggle in the desktop Header.
 
+### Shared accordion (Pricing + FAQ)
+`components/Layouts/Accordion.tsx` replaced Pricing's `FaqItem` and FAQPage's inline list. Each question is a `<button>` with `aria-expanded` and `aria-controls`; its answer is a `role="region"` with `aria-labelledby` pointing back at the button; ids come from `useId()`. Native buttons give Tab / Enter / Space for free.
+
+| Prop | Values | Pricing | FAQ page |
+|---|---|---|---|
+| `items` | `{ question, answer }[]` | `faqs` | the active tab's `faqs` |
+| `variant` | `"card"`: rounded bordered box, small text, answer appears at once (closed answers get `hidden`) · `"plain"`: divided list, large questions, answer slides open (grid-rows animation, `aria-hidden` when closed) | `"card"` | `"plain"` |
+| `multiple` | several answers open at once; default: opening one closes the other | yes | no |
+| `open` + `onOpenChange` | open indexes kept by the caller; leave both out and the list keeps its own state, all closed at first | — | per-tab memory, first question open |
+
+- Uncontrolled toggling uses an updater (`setOwnOpen(prev => …)`), so two clicks before a re-render both count (the first version read `open` from the render and lost one of them).
+- Items keep index keys: when the FAQ tab changes, the same elements get new text, so an open answer slides shut instead of vanishing (as before).
+- Checked identical with the same fingerprint script: `/pricing` and `/faq`, dark and light, 1400px and 390px, initially and after opening/closing items and switching tabs (36 states), apart from the generated ids.
+- Neither page had `prefers-reduced-motion` handling before, and none was added.
+
 ## Page → component map
 - Static map: `node docs/scripts/route-map.mjs` → `docs/ROUTE_MAP.md` (follows imports from each route file). Re-run after adding or moving components.
 - Header/Footer for the `_landing` pages now hang off `_landing (pathless layout)` → `SiteLayout` in the map, not off each page; `/` and the 404 page still list them under their own tree.
+- `Accordion` (Layouts) appears under both `/pricing` and `/faq`.
 - Live tree: React DevTools → Components tab on the dev server (pointer to pick, search, `<>` view source, ⚙ filters to hide router internals, highlight updates).
 - With `autoCodeSplitting: true`, the Network tab also shows it: each page's code arrives as its own chunk (`about-<hash>.js`, …) the first time you visit it.
 
@@ -508,9 +524,7 @@ SVG pattern ids come from `useId()` (colons stripped), so instances no longer ne
 ## Possible improvements
 - Restyle the signup page (`/signup`) to match the rest of the site.
 - Storybook setup (`npm create storybook@latest`, current version).
-- Lint in CI (GitHub Actions), then a README badge.
 - Real Open Graph card image in `public/`, then re-add the image meta tags.
 - Button contrast: white on emerald-600 is 3.8:1 and on emerald-500 2.5:1 (both themes); emerald-700 buttons would pass AA.
-- One shared accordion for Pricing and FAQ.
 - Blog: discriminated union for content blocks; derive the display date from `datetime`.
 - Contact: self-host the flag images.

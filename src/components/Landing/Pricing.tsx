@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { CheckIcon, MinusIcon } from "@heroicons/react/24/solid";
-import { ChevronDownIcon } from "@heroicons/react/24/outline";
+import { Accordion } from "../Layouts/Accordion";
 
 // ─── Plan data ────────────────────────────────────────────────────────────────
 
@@ -169,31 +169,6 @@ function CellValue({ value }: { value: boolean | string }) {
       <MinusIcon className="mx-auto h-4 w-4 text-gray-400 dark:text-gray-600" />
     );
   return <span className="text-sm text-secondary-foreground">{value}</span>;
-}
-
-function FaqItem({ question, answer }: { question: string; answer: string }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="border-b border-overlay/5 last:border-0">
-      <button
-        onClick={() => setOpen(!open)}
-        aria-expanded={open}
-        className="group flex w-full items-center justify-between gap-4 py-5 text-left"
-      >
-        <span className="text-sm font-medium text-foreground transition-colors group-hover:text-accent-hover">
-          {question}
-        </span>
-        <ChevronDownIcon
-          className={`h-4 w-4 flex-shrink-0 text-muted-foreground transition-transform duration-200 ${open ? "rotate-180" : ""}`}
-        />
-      </button>
-      {open && (
-        <p className="pb-5 pr-8 text-sm leading-relaxed text-muted-foreground">
-          {answer}
-        </p>
-      )}
-    </div>
-  );
 }
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
@@ -428,15 +403,7 @@ export default function Pricing() {
             </p>
           </div>
 
-          <div className="divide-y divide-overlay/5 rounded-2xl border border-overlay/10 bg-surface/30 px-6">
-            {faqs.map((faq) => (
-              <FaqItem
-                key={faq.question}
-                question={faq.question}
-                answer={faq.answer}
-              />
-            ))}
-          </div>
+          <Accordion items={faqs} variant="card" multiple />
         </div>
       </section>
     </div>
