@@ -17,15 +17,14 @@ export interface BlogPost {
   datetime: string;
   image: string;
   category: { title: string };
-  author: { name: string; role: string; imageUrl: string };
+  author: { name: string; role: string; initials: string };
   content: BlogContentBlock[];
 }
 
 const authorGately = {
   name: "Gately Team",
   role: "Product Team",
-  imageUrl:
-    "https://ui-avatars.com/api/?name=Gately+Team&background=10b981&color=fff",
+  initials: "GT",
 };
 
 export const blogPosts: BlogPost[] = [

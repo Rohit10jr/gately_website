@@ -57,11 +57,12 @@ export default function Blog() {
                           </p>
                         </div>
                         <div className="relative mt-8 flex items-center gap-x-4">
-                          <img
-                            src={post.author.imageUrl}
-                            alt={post.author.name}
-                            className="h-10 w-10 rounded-full bg-gray-100"
-                          />
+                          <span
+                            aria-hidden="true"
+                            className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-emerald-500 text-sm font-semibold text-white"
+                          >
+                            {post.author.initials}
+                          </span>
                           <div className="text-sm leading-6">
                             <p className="font-semibold text-gray-300">
                               {post.author.name}

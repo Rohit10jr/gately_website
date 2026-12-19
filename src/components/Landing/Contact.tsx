@@ -83,11 +83,10 @@ export default function Contact() {
                         <EnvelopeIcon className="w-7 h-7 text-emerald-400" />
                       </div>
                       <h2 className="text-xl font-semibold text-white mb-2">
-                        Message received
+                        Thanks for reaching out
                       </h2>
                       <p className="text-gray-400">
-                        Thanks for reaching out. We'll get back to you within
-                        one business day.
+                        This is a demo form, so your message wasn't sent anywhere.
                       </p>
                     </div>
                   ) : (

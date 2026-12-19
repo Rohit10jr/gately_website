@@ -2,6 +2,7 @@ import { useId, useState } from "react";
 import { motion, AnimatePresence, MotionConfig } from "motion/react";
 import { Link } from "@tanstack/react-router";
 import { ImageWithFallback } from "./ImageWithFallback";
+import { Logo } from "../Layouts/Logo";
 import kiosk from "@/assets/images/kiosk.png";
 import { Shield, Users, QrCode, BarChart3, Eye, EyeOff, Hexagon, Triangle, Circle, Square } from "lucide-react";
 
@@ -54,11 +55,8 @@ function GetStartedPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <Link to="/" className="flex items-center gap-2.5 mb-8">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 to-blue-600 flex items-center justify-center shadow-md">
-                <Shield className="w-5 h-5 text-white" strokeWidth={2.5} />
-              </div>
-              <span className="text-xl font-bold tracking-tight text-neutral-900">Gately</span>
+            <Link to="/" className="mb-8 inline-flex">
+              <Logo nameClassName="text-neutral-900" />
             </Link>
 
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-8">
@@ -157,7 +155,7 @@ function GetStartedPage() {
                   {isLogin ? "Welcome back" : "Create your account"}
                 </h2>
                 <p className="text-neutral-500 text-sm">
-                  {isLogin ? "Log in to manage your visitors." : "Start your 14-day free trial. No credit card required."}
+                  {isLogin ? "Log in to manage your visitors." : "Start your 14-day free Premium trial. No credit card required."}
                 </p>
               </motion.div>
             </AnimatePresence>

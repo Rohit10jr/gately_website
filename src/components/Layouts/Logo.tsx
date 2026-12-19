@@ -6,9 +6,11 @@ const markSizes = {
 export const Logo = ({
   size = "sm",
   showName = true,
+  nameClassName = "text-white",
 }: {
   size?: keyof typeof markSizes;
   showName?: boolean;
+  nameClassName?: string;
 }) => (
   <span className="flex items-center gap-2">
     <span
@@ -18,7 +20,7 @@ export const Logo = ({
       G
     </span>
     {showName && (
-      <span className="text-lg font-bold tracking-tight text-white">
+      <span className={`text-lg font-bold tracking-tight ${nameClassName}`}>
         Gately
       </span>
     )}
