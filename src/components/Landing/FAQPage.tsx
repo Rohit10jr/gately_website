@@ -67,7 +67,7 @@ const faqSections: FAQSection[] = [
       {
         question: "What plans does Gately offer?",
         answer:
-          "We offer three plans: Basic (free for small teams), Premium (for growing businesses with advanced features), and Enterprise (for large organisations needing custom integrations, SLA guarantees, and dedicated support).",
+          "We offer three plans: Basic (for small offices getting started), Premium (for growing businesses with advanced features), and Enterprise (for large organisations needing custom integrations, SLA guarantees, and dedicated support).",
       },
       {
         question: "Is there a free trial?",
@@ -95,7 +95,7 @@ const faqSections: FAQSection[] = [
       {
         question: "How is visitor data kept secure?",
         answer:
-          "All data is encrypted in transit (TLS 1.3) and at rest (AES-256). Self-hosted deployments keep visitor data entirely on your infrastructure. We follow industry-standard security practices and conduct regular security audits.",
+          "All data is encrypted in transit (TLS 1.3) and at rest (AES-256). We follow industry-standard security practices and conduct regular security audits.",
       },
       {
         question: "Is Gately GDPR compliant?",
@@ -152,11 +152,6 @@ const faqSections: FAQSection[] = [
         question: "What does the Enterprise plan include?",
         answer:
           "Enterprise includes everything in Premium plus dedicated account management, custom SLA, SSO/SAML support, advanced analytics, priority support, and custom integrations tailored to your organisation's needs.",
-      },
-      {
-        question: "Do you offer on-premise deployment?",
-        answer:
-          "Yes. Enterprise customers can deploy Gately on their own infrastructure for complete data sovereignty. We provide Docker-based deployment packages and assist with setup and ongoing maintenance.",
       },
       {
         question: "Is there a dedicated support channel for Enterprise?",

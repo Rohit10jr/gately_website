@@ -92,11 +92,11 @@ const tableFeatures = [
 const faqs = [
   {
     question: "Can I change my plan later?",
-    answer: "Yes. You can upgrade or downgrade at any time from your account settings. Changes take effect at the start of your next billing cycle.",
+    answer: "Yes. You can upgrade or downgrade at any time from your account settings. Upgrades take effect immediately; downgrades take effect at the end of your current billing cycle.",
   },
   {
     question: "Is there a free trial?",
-    answer: "We offer a 14-day free trial on the Premium plan — no credit card required. You'll have full access to all Premium features during the trial.",
+    answer: "Yes. Every new account starts with a 14-day free trial of the Premium plan — no credit card required.",
   },
   {
     question: "What counts as a 'visitor'?",
@@ -105,10 +105,6 @@ const faqs = [
   {
     question: "How does yearly billing work?",
     answer: "When you choose yearly billing you pay for 12 months upfront and receive roughly 20% off compared to the monthly rate. You can cancel at any time but refunds are not issued for unused months.",
-  },
-  {
-    question: "Do you support self-hosted deployments?",
-    answer: "Yes. Gately is designed for self-hosting. Your visitor data stays entirely on your infrastructure — we never store or access it.",
   },
   {
     question: "What payment methods do you accept?",
