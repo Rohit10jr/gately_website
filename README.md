@@ -54,6 +54,7 @@ src/
   components/   Landing pages, layouts and shared UI
   assets/       Images and SVGs
 public/         Files served as-is (favicon)
+docs/           Codebase walkthrough (EXPLANATIONS.md), page → component map (ROUTE_MAP.md)
 ```
 
 ## Deployment

@@ -22,9 +22,6 @@ dist-ssr
 # Storybook build output
 storybook-static
 
-# Personal working notes (cleanup plan, explanations)
-docs
-
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
