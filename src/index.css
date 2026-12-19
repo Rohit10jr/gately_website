@@ -3,51 +3,46 @@
 @tailwind utilities;
 
 :root {
-  --gradient-x: 0;
-  --gradient-y: 0;
-}
-
-.border-gradient {
-  position: relative;
-}
-
-.border-gradient::before {
-  content: "";
-  position: absolute;
-  top: -4px;
-  left: -4px;
-  right: -4px;
-  bottom: -4px;
-  z-index: -1;
-  background: radial-gradient(
-    circle,
-    rgba(255, 255, 255, 0.3),
-    rgba(255, 255, 255, 0.1)
-  );
-  background-size: 100% 100%;
-  background-position: var(--gradient-x, 50%) var(--gradient-y, 50%);
-  background-repeat: stretch;
-}
-
-/* For Webkit-based browsers (Chrome, Safari and Opera) */
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
-}
-
-/* For IE, Edge and Firefox */
-.scrollbar-hide {
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
-}
-
-:root {
   scrollbar-color: rgba(255, 255, 255, 0.3) rgba(31, 41, 55, 0);
 }
 
-.simplebar-scrollbar::before {
-  background-color: rgba(255, 255, 255, 0.3);
+/* Animated background blob, used by Landing and Layouts backgrounds */
+@keyframes smoothAnimation {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  10% {
+    transform: translate3d(100px, -150px, 0) rotate(3deg);
+  }
+  20% {
+    transform: translate3d(60px, 100px, 0) rotate(6deg);
+  }
+  30% {
+    transform: translate3d(100px, 60px, 0) rotate(-3deg);
+  }
+  40% {
+    transform: translate3d(0, 100px, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate3d(-100px, 150px, 0) rotate(3deg);
+  }
+  60% {
+    transform: translate3d(-60px, -100px, 0) rotate(6deg);
+  }
+  70% {
+    transform: translate3d(-100px, -60px, 0) rotate(-3deg);
+  }
+  80% {
+    transform: translate3d(0, -100px, 0) rotate(-6deg);
+  }
+  90% {
+    transform: translate3d(100px, -150px, 0) rotate(3deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
 }
 
-.simplebar-track {
-  margin: 2px;
+.complex-animation {
+  animation: smoothAnimation 32s infinite ease-in-out;
 }

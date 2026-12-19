@@ -1,32 +1,67 @@
-import { Dialog } from "@headlessui/react";
+import { Dialog, DialogPanel } from "@headlessui/react";
 import { Logo } from "./Logo";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { scroller } from "react-scroll";
 
+type NavigationItem = {
+  name: string;
+  href: string;
+};
+
+const navigation: NavigationItem[] = [
+  { name: "Home", href: "/" },
+  { name: "Blog", href: "/blog" },
+  { name: "About", href: "/about" },
+  { name: "FAQ", href: "/faq" },
+];
+
+const GetStartedButton = ({
+  className = "",
+  onClick,
+}: {
+  className?: string;
+  onClick?: () => void;
+}) => (
+  <Link
+    to="/signup"
+    onClick={onClick}
+    className={`flex group border rounded-xl transition-colors w-fit p-1 hover:bg-gray-700 duration-150 ${className}`}
+  >
+    <div className="flex items-center">
+      <div className="flex h-10 items-center rounded-md font-medium text-white px-2">
+        Get Started Free
+      </div>
+    </div>
+    <div className="flex h-10 w-10 items-center pr-2 justify-center">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        strokeWidth={2}
+        stroke="currentColor"
+        className="w-6 h-6 text-gray-300 group-hover:text-white transition"
+      >
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
+        />
+      </svg>
+    </div>
+  </Link>
+);
+
 const Header = () => {
-  type NavigationItem = {
-    id: string;
-    name: string;
-    href: string;
-  };
-
-  const navigation: NavigationItem[] = [
-    { name: "Home", href: "/", id: "home" },
-    // { name: "Install", id: "install", href: "/#install" },
-    { name: "Blog", id: "blog", href: "/blog" },
-    { name: "About", id: "about", href: "/about" },
-    { name: "FAQ", href: "/faq", id: "faq" },
-  ];
-
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const location = useLocation();
 
   useEffect(() => {
     if (location.hash) {
-      const elemId = location.hash.substring(1);
+      // TanStack's location.hash has no leading "#"
+      const elemId = location.hash;
       setTimeout(() => {
         scroller.scrollTo(elemId, {
           duration: 500,
@@ -35,8 +70,6 @@ const Header = () => {
           smooth: "easeInOutQuart",
         });
       }, 100);
-    } else {
-      window.scrollTo(0, 0);
     }
   }, [location]);
 
@@ -47,41 +80,16 @@ const Header = () => {
         aria-label="Global"
       >
         <div className="flex lg:flex-1">
-          <a href="/" className="-m-1.5 p-1.5 flex">
+          <Link to="/" className="-m-1.5 p-1.5 flex">
             <Logo />
-          </a>
+          </Link>
         </div>
 
         {/* Mobile menu button */}
 
         <div className="flex lg:hidden">
           <div className="text-md mx-3 px-3 py-2 text-base font-semibold leading-7">
-            <Link
-              to="/signup"
-              className="flex group border rounded-xl transition-colors w-fit p-1 hover:bg-gray-700 duration-150"
-            >
-              <div className="flex items-center">
-                <div className="flex h-10 items-center rounded-md font-medium text-white px-2">
-                   Get Started Free
-                </div>
-              </div>
-              <div className="flex h-10 w-10 items-center pr-2 justify-center">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth={2}
-                  stroke="currentColor"
-                  className="w-6 h-6 text-gray-300 group-hover:text-white transition"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
-                  />
-                </svg>
-              </div>
-            </Link>
+            <GetStartedButton />
           </div>
           <button
             type="button"
@@ -94,47 +102,17 @@ const Header = () => {
         </div>
 
         <div className="hidden lg:flex lg:flex-1 lg:gap-x-12 lg:justify-end items-center lg:mr-12">
+          {navigation.map((item) => (
+            <Link
+              key={item.name}
+              to={item.href}
+              className="text-md font-medium leading-6 text-white"
+            >
+              {item.name}
+            </Link>
+          ))}
 
-          {navigation.map((item) => {
-            return (
-              <Link
-                key={item.name}
-                to={item.href}
-                className="text-md font-medium leading-6 text-white"
-              >
-                {item.name}
-              </Link>
-            );
-          })}
-          
-          <Link
-            to="/signup"
-            className="flex group border rounded-xl transition-colors w-fit shrink-0 p-1 hover:bg-gray-700 duration-150"
-          >
-            <div className="flex items-center">
-              <div className="flex h-10 items-center rounded-md font-medium text-white px-2">
-                Get Started Free
-              </div>
-            </div>
-            <div className="flex h-10 w-10 items-center pr-2 justify-center">
-              <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth={2}
-                  stroke="currentColor"
-                  className="w-6 h-6 text-gray-300 group-hover:text-white transition"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
-                  />
-                </svg>
-            </div>
-          </Link>
-
-
+          <GetStartedButton className="shrink-0" />
         </div>
       </nav>
 
@@ -145,38 +123,17 @@ const Header = () => {
         onClose={setMobileMenuOpen}
       >
         <div className="fixed inset-0 z-50" />
-        <Dialog.Panel className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-gray-900 px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-white/10">
+        <DialogPanel className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-gray-900 px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-white/10">
           <div className="flex items-center justify-between">
-            <a href="#" className="-m-1.5 p-1.5">
+            <Link
+              to="/"
+              className="-m-1.5 p-1.5"
+              onClick={() => setMobileMenuOpen(false)}
+            >
               <Logo />
-            </a>
+            </Link>
             <div className="text-md -mx-3 px-3 py-2 text-base font-semibold leading-7">
-              <Link
-                to="/signup"
-                className="flex group border rounded-xl transition-colors w-fit p-1 hover:bg-gray-700 duration-150"
-              >
-                <div className="flex items-center">
-                  <div className="flex h-10 items-center rounded-md font-medium text-white px-2">
-                      Get Started Free
-                  </div>
-                </div>
-                <div className="flex h-10 w-10 items-center pr-2 justify-center">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth={2}
-                  stroke="currentColor"
-                  className="w-6 h-6 text-gray-300 group-hover:text-white transition"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
-                  />
-                </svg>
-                </div>
-              </Link>
+              <GetStartedButton onClick={() => setMobileMenuOpen(false)} />
             </div>
             <button
               type="button"
@@ -190,29 +147,20 @@ const Header = () => {
           <div className="mt-6 flow-root">
             <div className="-my-6 divide-y divide-gray-500/25">
               <div className="space-y-2 py-6">
-                {navigation.map((item) => {
-                  return (
-                    <a
-                      key={item.name}
-                      href={item.href}
-                      className="text-md -mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-white hover:bg-gray-800"
-                    >
-                      {item.name}
-                    </a>
-                  );
-                })}
-              </div>
-              {/* <div className="py-6">
-                  <a
-                    href="#"
-                    className="-mx-3 block rounded-lg px-3 py-2.5 text-base font-semibold leading-7 text-white hover:bg-gray-800"
+                {navigation.map((item) => (
+                  <Link
+                    key={item.name}
+                    to={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="text-md -mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-white hover:bg-gray-800"
                   >
-                    Log in
-                  </a>
-                </div> */}
+                    {item.name}
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
-        </Dialog.Panel>
+        </DialogPanel>
       </Dialog>
     </header>
   );

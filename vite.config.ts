@@ -14,7 +14,7 @@ export default defineConfig({
     // Generates src/routeTree.gen.ts from the files in src/routes
     TanStackRouterVite({ target: "react", autoCodeSplitting: false }),
     react(),
-    // Path aliases (@, @components, @catalyst) come from tsconfig.json
+    // Path aliases (@, @components) come from tsconfig.json
     tsconfigPaths(),
   ],
 });

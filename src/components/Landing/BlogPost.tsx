@@ -17,6 +17,13 @@ interface Props {
   slug: string;
 }
 
+// Anchor id for a heading, e.g. "Pre-Registration and QR Codes" -> "pre-registration-and-qr-codes"
+const headingId = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
 export default function BlogPost({ slug }: Props) {
   const post = getPostBySlug(slug);
 
@@ -36,6 +43,12 @@ export default function BlogPost({ slug }: Props) {
       </>
     );
   }
+
+  const headings = post.content.flatMap((block) =>
+    block.type === "heading" && block.text
+      ? [{ id: headingId(block.text), text: block.text }]
+      : []
+  );
 
   return (
     <>
@@ -99,13 +112,46 @@ export default function BlogPost({ slug }: Props) {
                 {post.description}
               </p>
 
+              {/* On this page */}
+              {headings.length > 0 && (
+                <nav
+                  aria-labelledby="on-this-page"
+                  className="mt-10 rounded-xl border border-white/10 bg-white/[2.5%] px-5 py-4"
+                >
+                  <p
+                    id="on-this-page"
+                    className="text-xs font-semibold uppercase tracking-wide text-gray-500"
+                  >
+                    On this page
+                  </p>
+                  <ul className="mt-3 space-y-2">
+                    {headings.map((heading) => (
+                      <li key={heading.id}>
+                        <Link
+                          to="/blog/$slug"
+                          params={{ slug }}
+                          hash={heading.id}
+                          // The Header smooth-scrolls to the hash with an offset for the fixed header
+                          hashScrollIntoView={false}
+                          resetScroll={false}
+                          className="text-sm text-gray-400 hover:text-emerald-400 transition-colors"
+                        >
+                          {heading.text}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              )}
+
               {/* Content blocks */}
               <div className="mt-10 space-y-6">
                 {post.content.map((block, i) => {
-                  if (block.type === "heading") {
+                  if (block.type === "heading" && block.text) {
                     return (
                       <h2
                         key={i}
+                        id={headingId(block.text)}
                         className="text-xl font-bold text-white pt-4"
                       >
                         {block.text}
