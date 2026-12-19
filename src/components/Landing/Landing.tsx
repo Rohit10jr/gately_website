@@ -16,7 +16,6 @@ import { LogoCarousel } from "./LogoCarousel";
 import { InstallSection } from "@components/Landing/InstallSection";
 import TestimonialSection from "./TestimonialSection";
 import Header from "@components/Layouts/Header";
-import { Element } from "react-scroll";
 import Footer from "./Footer";
 import {
   ShieldCheckIcon,
@@ -158,9 +157,7 @@ export const Landing = () => {
         <TestimonialSection />
 
         {/* CTA section */}
-        <Element name="install">
-          <InstallSection></InstallSection>
-        </Element>
+        <InstallSection />
 
         <SquareBackgroundInverted>
           <div className="pt-24 pb-24">
