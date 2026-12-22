@@ -84,7 +84,7 @@ src/
   assets/       Images and SVGs
 public/         Files served as-is (favicon)
 .storybook/     Storybook config (stories sit next to their components)
-docs/           Codebase walkthrough (EXPLANATIONS.md), page → component map (ROUTE_MAP.md)
+docs/           Page → component map (ROUTE_MAP.md)
 ```
 
 ## Deployment
